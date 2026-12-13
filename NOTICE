@@ -1,0 +1,21 @@
+Energy-Aware IoT Cryptographic Framework
+
+Copyright 2026 Debajyoti Biswas
+(original framework contributions)
+
+The original software contributions are licensed
+under the Apache License, Version 2.0.
+
+Third-party material is not relicensed by this notice.
+Applicable third-party copyright and licensing terms
+remain in effect.
+
+The auxiliary generator incorporates TinyMT32 and
+XORShift32 algorithmic operations. The exact historical
+source provenance of the TinyMT32 routines is uncertain.
+
+Relevant upstream copyright and license notices are
+preserved in the LICENSES directory.
+
+See THIRD_PARTY_NOTICES.md for attribution,
+license scope and provenance limitations.

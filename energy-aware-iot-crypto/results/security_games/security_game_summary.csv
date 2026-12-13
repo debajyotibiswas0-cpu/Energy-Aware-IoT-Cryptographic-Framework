@@ -1,0 +1,10 @@
+game,trials,adversary_successes,observations,adversary_success_rate,ci_99_lower,ci_99_upper,ci_basis,interpretation,violations,checks_passed,trial_violation_rate
+authentication_forgery,300,0,300,0.0,0.0,0.02163777402561662,pooled Bernoulli observations,"four forgery checks per trial: receiver-side ciphertext, tag, and nonce tampering with state-preservation checks; direct AEAD associated-data tampering",,,
+bounded_synchronization_recovery,300,,900,,0.0,0.02163777402561662,independent trials with at least one violation,"within-depth recovery, over-depth rejection, and tamper no-commit",0,900,0.0
+confidentiality,300,155,300,0.5166666666666667,0.4427971052116459,0.5898149689875003,pooled Bernoulli observations,equal-length ChaCha20-Poly1305 challenge; first-ciphertext-byte threshold distinguisher; chance baseline 0.5; empirical diagnostic only,,,
+key_evolution,300,0,300,0.0,0.0,0.02163777402561662,pooled Bernoulli observations,real IoTDevice epoch advancement; session-key-only fixed-zero temporary-input guess; completed trials=1,,,
+key_indistinguishability,300,146,300,0.4866666666666667,0.4134318405169384,0.5604785001237449,pooled Bernoulli observations,actual IoTDevice epoch transition and HKDF operational key; first-byte threshold diagnostic; chance baseline 0.5; completed trials=1,,,
+replay_resistance,300,0,300,0.0,0.0,0.02163777402561662,pooled Bernoulli observations,"one accepted packet replay per trial; checks rejection reason, epoch, sequence, generator checkpoint, and last accepted packet",,,
+state_compromise_checkpoint_only,300,300,300,1.0,0.9783622259743834,1.0,pooled Bernoulli observations,checkpoint-content disclosure only; original shared secret withheld; attacker reconstructs generator state without trusted restore API,,,
+state_compromise_session_key_only,300,0,300,0.0,0.0,0.02163777402561662,pooled Bernoulli observations,full checkpoint reproduction; session-key-only fixed-input guess,,,
+state_compromise_shared_secret_and_checkpoint,300,300,300,1.0,0.9783622259743834,1.0,pooled Bernoulli observations,shared-secret plus checkpoint exposure; future-state reproduction,,,

@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "../../esp32_firmware/main/energy_monitor.c"
+    INCLUDE_DIRS
+        "."
+        "../../esp32_firmware/main"
+    REQUIRES
+        driver
+        esp_timer
+)

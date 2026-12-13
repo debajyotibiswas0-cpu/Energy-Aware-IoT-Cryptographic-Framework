@@ -1,0 +1,494 @@
+--- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+Executing action: monitor
+Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/ina219_diagnostic
+Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/ina219_diagnostic/build/ina219_diagnostic.elf -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0af80h ( 44928) map[0m
+[0;32mI (117) esp_image: segment 1: paddr=0001afa8 vaddr=3ffb0000 size=02284h (  8836) load[0m
+[0;32mI (120) esp_image: segment 2: paddr=0001d234 vaddr=40080000 size=02de4h ( 11748) load[0m
+[0;32mI (127) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=15e80h ( 89728) map[0m
+[0;32mI (162) esp_image: segment 4: paddr=00035ea8 vaddr=40082de4 size=0af08h ( 44808) load[0m
+[0;32mI (186) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (187) boot: Disabling RNG early entropy source...[0m
+[0;32mI (198) cpu_start: Multicore app[0m
+[0;32mI (207) cpu_start: Pro cpu start user code[0m
+[0;32mI (207) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (207) cpu_start: Application information:[0m
+[0;32mI (210) cpu_start: Project name:     ina219_diagnostic[0m
+[0;32mI (216) cpu_start: App version:      1[0m
+[0;32mI (220) cpu_start: Compile time:     Dec  1 2026 16:28:18[0m
+[0;32mI (226) cpu_start: ELF file SHA256:  06359b925...[0m
+[0;32mI (232) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (236) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (241) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (246) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (251) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (258) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (264) heap_init: At 3FFB2B50 len 0002D4B0 (181 KiB): DRAM[0m
+[0;32mI (270) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (276) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (283) heap_init: At 4008DCEC len 00012314 (72 KiB): IRAM[0m
+[0;32mI (290) spi_flash: detected chip: generic[0m
+[0;32mI (294) spi_flash: flash io: dio[0m
+[0;33mW (298) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (311) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (322) main_task: Started on CPU0[0m
+[0;32mI (332) main_task: Calling app_main()[0m
+
+===== INA219 DIAGNOSTIC =====
+SDA=25 SCL=26 Frequency=100 kHz
+
+Scanning I2C bus...
+Total detected devices: 0
+Read 001: FAIL ESP_FAIL
+Read 002: FAIL ESP_FAIL
+Read 003: FAIL ESP_FAIL
+Read 004: FAIL ESP_FAIL
+Read 005: FAIL ESP_FAIL
+Read 006: FAIL ESP_FAIL
+Read 007: FAIL ESP_FAIL
+Read 008: FAIL ESP_FAIL
+Read 009: FAIL ESP_FAIL
+Read 010: FAIL ESP_FAIL
+Read 011: FAIL ESP_FAIL
+Read 012: FAIL ESP_FAIL
+Read 013: FAIL ESP_FAIL
+Read 014: FAIL ESP_FAIL
+Read 015: FAIL ESP_FAIL
+Read 016: FAIL ESP_FAIL
+Read 017: FAIL ESP_FAIL
+Read 018: FAIL ESP_FAIL
+Read 019: FAIL ESP_FAIL
+Read 020: FAIL ESP_FAIL
+Read 021: FAIL ESP_FAIL
+Read 022: FAIL ESP_FAIL
+Read 023: FAIL ESP_FAIL
+Read 024: FAIL ESP_FAIL
+Read 025: FAIL ESP_FAIL
+Read 026: FAIL ESP_FAIL
+Read 027: FAIL ESP_FAIL
+Read 028: FAIL ESP_FAIL
+Read 029: FAIL ESP_FAIL
+Read 030: FAIL ESP_FAIL
+Read 031: FAIL ESP_FAIL
+Read 032: FAIL ESP_FAIL
+Read 033: FAIL ESP_FAIL
+Read 034: FAIL ESP_FAIL
+Read 035: FAIL ESP_FAIL
+Read 036: FAIL ESP_FAIL
+Read 037: FAIL ESP_FAIL
+Read 038: FAIL ESP_FAIL
+Read 039: FAIL ESP_FAIL
+Read 040: FAIL ESP_FAIL
+Read 041: FAIL ESP_FAIL
+Read 042: FAIL ESP_FAIL
+Read 043: FAIL ESP_FAIL
+Read 044: FAIL ESP_FAIL
+Read 045: FAIL ESP_FAIL
+Read 046: FAIL ESP_FAIL
+Read 047: FAIL ESP_FAIL
+Read 048: FAIL ESP_FAIL
+Read 049: FAIL ESP_FAIL
+Read 050: FAIL ESP_FAIL
+Read 051: FAIL ESP_FAIL
+Read 052: FAIL ESP_FAIL
+Read 053: FAIL ESP_FAIL
+Read 054: FAIL ESP_FAIL
+Read 055: FAIL ESP_FAIL
+Read 056: FAIL ESP_FAIL
+Read 057: FAIL ESP_FAIL
+Read 058: FAIL ESP_FAIL
+Read 059: FAIL ESP_FAIL
+Read 060: FAIL ESP_FAIL
+Read 061: FAIL ESP_FAIL
+Read 062: FAIL ESP_FAIL
+Read 063: FAIL ESP_FAIL
+Read 064: FAIL ESP_FAIL
+Read 065: FAIL ESP_FAIL
+Read 066: FAIL ESP_FAIL
+Read 067: FAIL ESP_FAIL
+Read 068: FAIL ESP_FAIL
+Read 069: FAIL ESP_FAIL
+Read 070: FAIL ESP_FAIL
+Read 071: FAIL ESP_FAIL
+Read 072: FAIL ESP_FAIL
+Read 073: FAIL ESP_FAIL
+Read 074: FAIL ESP_FAIL
+Read 075: FAIL ESP_FAIL
+Read 076: FAIL ESP_FAIL
+Read 077: FAIL ESP_FAIL
+Read 078: FAIL ESP_FAIL
+Read 079: FAIL ESP_FAIL
+Read 080: FAIL ESP_FAIL
+Read 081: FAIL ESP_FAIL
+Read 082: FAIL ESP_FAIL
+Read 083: FAIL ESP_FAIL
+Read 084: FAIL ESP_FAIL
+Read 085: FAIL ESP_FAIL
+Read 086: FAIL ESP_FAIL
+Read 087: FAIL ESP_FAIL
+Read 088: FAIL ESP_FAIL
+Read 089: FAIL ESP_FAIL
+Read 090: FAIL ESP_FAIL
+Read 091: FAIL ESP_FAIL
+Read 092: FAIL ESP_FAIL
+Read 093: FAIL ESP_FAIL
+Read 094: FAIL ESP_FAIL
+Read 095: FAIL ESP_FAIL
+Read 096: FAIL ESP_FAIL
+Read 097: FAIL ESP_FAIL
+Read 098: FAIL ESP_FAIL
+Read 099: FAIL ESP_FAIL
+Read 100: FAIL ESP_FAIL
+
+===== DIAGNOSTIC SUMMARY =====
+Successful reads: 0/100
+Failed reads: 100/100
+
+Scanning I2C bus...
+Total detected devices: 0
+Read 001: FAIL ESP_FAIL
+Read 002: FAIL ESP_FAIL
+Read 003: FAIL ESP_FAIL
+Read 004: FAIL ESP_FAIL
+Read 005: FAIL ESP_FAIL
+Read 006: FAIL ESP_FAIL
+Read 007: FAIL ESP_FAIL
+Read 008: FAIL ESP_FAIL
+Read 009: FAIL ESP_FAIL
+Read 010: FAIL ESP_FAIL
+Read 011: FAIL ESP_FAIL
+Read 012: FAIL ESP_FAIL
+Read 013: FAIL ESP_FAIL
+Read 014: FAIL ESP_FAIL
+Read 015: FAIL ESP_FAIL
+Read 016: FAIL ESP_FAIL
+Read 017: FAIL ESP_FAIL
+Read 018: FAIL ESP_FAIL
+Read 019: FAIL ESP_FAIL
+Read 020: FAIL ESP_FAIL
+Read 021: FAIL ESP_FAIL
+Read 022: FAIL ESP_FAIL
+Read 023: FAIL ESP_FAIL
+Read 024: FAIL ESP_FAIL
+Read 025: FAIL ESP_FAIL
+Read 026: FAIL ESP_FAIL
+Read 027: FAIL ESP_FAIL
+Read 028: FAIL ESP_FAIL
+Read 029: FAIL ESP_FAIL
+Read 030: FAIL ESP_FAIL
+Read 031: FAIL ESP_FAIL
+Read 032: FAIL ESP_FAIL
+Read 033: FAIL ESP_FAIL
+Read 034: FAIL ESP_FAIL
+Read 035: FAIL ESP_FAIL
+Read 036: FAIL ESP_FAIL
+Read 037: FAIL ESP_FAIL
+Read 038: FAIL ESP_FAIL
+Read 039: FAIL ESP_FAIL
+Read 040: FAIL ESP_FAIL
+Read 041: FAIL ESP_FAIL
+Read 042: FAIL ESP_FAIL
+Read 043: FAIL ESP_FAIL
+Read 044: FAIL ESP_FAIL
+Read 045: FAIL ESP_FAIL
+Read 046: FAIL ESP_FAIL
+Read 047: FAIL ESP_FAIL
+Read 048: FAIL ESP_FAIL
+Read 049: FAIL ESP_FAIL
+Read 050: FAIL ESP_FAIL
+Read 051: FAIL ESP_FAIL
+Read 052: FAIL ESP_FAIL
+Read 053: FAIL ESP_FAIL
+Read 054: FAIL ESP_FAIL
+Read 055: FAIL ESP_FAIL
+Read 056: FAIL ESP_FAIL
+Read 057: FAIL ESP_FAIL
+Read 058: FAIL ESP_FAIL
+Read 059: FAIL ESP_FAIL
+Read 060: FAIL ESP_FAIL
+Read 061: FAIL ESP_FAIL
+Read 062: FAIL ESP_FAIL
+Read 063: FAIL ESP_FAIL
+Read 064: FAIL ESP_FAIL
+Read 065: FAIL ESP_FAIL
+Read 066: FAIL ESP_FAIL
+Read 067: FAIL ESP_FAIL
+Read 068: FAIL ESP_FAIL
+Read 069: FAIL ESP_FAIL
+Read 070: FAIL ESP_FAIL
+Read 071: FAIL ESP_FAIL
+Read 072: FAIL ESP_FAIL
+Read 073: FAIL ESP_FAIL
+Read 074: FAIL ESP_FAIL
+Read 075: FAIL ESP_FAIL
+Read 076: FAIL ESP_FAIL
+Read 077: FAIL ESP_FAIL
+Read 078: FAIL ESP_FAIL
+Read 079: FAIL ESP_FAIL
+Read 080: FAIL ESP_FAIL
+Read 081: FAIL ESP_FAIL
+Read 082: FAIL ESP_FAIL
+Read 083: FAIL ESP_FAIL
+Read 084: FAIL ESP_FAIL
+Read 085: FAIL ESP_FAIL
+Read 086: FAIL ESP_FAIL
+Read 087: FAIL ESP_FAIL
+Read 088: FAIL ESP_FAIL
+Read 089: FAIL ESP_FAIL
+Read 090: FAIL ESP_FAIL
+Read 091: FAIL ESP_FAIL
+Read 092: FAIL ESP_FAIL
+Read 093: FAIL ESP_FAIL
+Read 094: FAIL ESP_FAIL
+Read 095: FAIL ESP_FAIL
+Read 096: FAIL ESP_FAIL
+Read 097: FAIL ESP_FAIL
+Read 098: FAIL ESP_FAIL
+Read 099: FAIL ESP_FAIL
+Read 100: FAIL ESP_FAIL
+
+===== DIAGNOSTIC SUMMARY =====
+Successful reads: 0/100
+Failed reads: 100/100
+
+Scanning I2C bus...
+Total detected devices: 0
+Read 001: FAIL ESP_FAIL
+Read 002: FAIL ESP_FAIL
+Read 003: FAIL ESP_FAIL
+Read 004: FAIL ESP_FAIL
+Read 005: FAIL ESP_FAIL
+Read 006: FAIL ESP_FAIL
+Read 007: FAIL ESP_FAIL
+Read 008: FAIL ESP_FAIL
+Read 009: FAIL ESP_FAIL
+Read 010: FAIL ESP_FAIL
+Read 011: FAIL ESP_FAIL
+Read 012: FAIL ESP_FAIL
+Read 013: FAIL ESP_FAIL
+Read 014: FAIL ESP_FAIL
+Read 015: FAIL ESP_FAIL
+Read 016: FAIL ESP_FAIL
+Read 017: FAIL ESP_FAIL
+Read 018: FAIL ESP_FAIL
+Read 019: FAIL ESP_FAIL
+Read 020: FAIL ESP_FAIL
+Read 021: FAIL ESP_FAIL
+Read 022: FAIL ESP_FAIL
+Read 023: FAIL ESP_FAIL
+Read 024: FAIL ESP_FAIL
+Read 025: FAIL ESP_FAIL
+Read 026: FAIL ESP_FAIL
+Read 027: FAIL ESP_FAIL
+Read 028: FAIL ESP_FAIL
+Read 029: FAIL ESP_FAIL
+Read 030: FAIL ESP_FAIL
+Read 031: FAIL ESP_FAIL
+Read 032: FAIL ESP_FAIL
+Read 033: FAIL ESP_FAIL
+Read 034: FAIL ESP_FAIL
+Read 035: FAIL ESP_FAIL
+Read 036: FAIL ESP_FAIL
+Read 037: FAIL ESP_FAIL
+Read 038: FAIL ESP_FAIL
+Read 039: FAIL ESP_FAIL
+Read 040: FAIL ESP_FAIL
+Read 041: FAIL ESP_FAIL
+Read 042: FAIL ESP_FAIL
+Read 043: FAIL ESP_FAIL
+Read 044: FAIL ESP_FAIL
+Read 045: FAIL ESP_FAIL
+Read 046: FAIL ESP_FAIL
+Read 047: FAIL ESP_FAIL
+Read 048: FAIL ESP_FAIL
+Read 049: FAIL ESP_FAIL
+Read 050: FAIL ESP_FAIL
+Read 051: FAIL ESP_FAIL
+Read 052: FAIL ESP_FAIL
+Read 053: FAIL ESP_FAIL
+Read 054: FAIL ESP_FAIL
+Read 055: FAIL ESP_FAIL
+Read 056: FAIL ESP_FAIL
+Read 057: FAIL ESP_FAIL
+Read 058: FAIL ESP_FAIL
+Read 059: FAIL ESP_FAIL
+Read 060: FAIL ESP_FAIL
+Read 061: FAIL ESP_FAIL
+Read 062: FAIL ESP_FAIL
+Read 063: FAIL ESP_FAIL
+Read 064: FAIL ESP_FAIL
+Read 065: FAIL ESP_FAIL
+Read 066: FAIL ESP_FAIL
+Read 067: FAIL ESP_FAIL
+Read 068: FAIL ESP_FAIL
+Read 069: FAIL ESP_FAIL
+Read 070: FAIL ESP_FAIL
+Read 071: FAIL ESP_FAIL
+Read 072: FAIL ESP_FAIL
+Read 073: FAIL ESP_FAIL
+Read 074: FAIL ESP_FAIL
+Read 075: FAIL ESP_FAIL
+Read 076: FAIL ESP_FAIL
+Read 077: FAIL ESP_FAIL
+Read 078: FAIL ESP_FAIL
+Read 079: FAIL ESP_FAIL
+Read 080: FAIL ESP_FAIL
+Read 081: FAIL ESP_FAIL
+Read 082: FAIL ESP_FAIL
+Read 083: FAIL ESP_FAIL
+Read 084: FAIL ESP_FAIL
+Read 085: FAIL ESP_FAIL
+Read 086: FAIL ESP_FAIL
+Read 087: FAIL ESP_FAIL
+Read 088: FAIL ESP_FAIL
+Read 089: FAIL ESP_FAIL
+Read 090: FAIL ESP_FAIL
+Read 091: FAIL ESP_FAIL
+Read 092: FAIL ESP_FAIL
+Read 093: FAIL ESP_FAIL
+Read 094: FAIL ESP_FAIL
+Read 095: FAIL ESP_FAIL
+Read 096: FAIL ESP_FAIL
+Read 097: FAIL ESP_FAIL
+Read 098: FAIL ESP_FAIL
+Read 099: FAIL ESP_FAIL
+Read 100: FAIL ESP_FAIL
+
+===== DIAGNOSTIC SUMMARY =====
+Successful reads: 0/100
+Failed reads: 100/100
+
+Scanning I2C bus...
+Total detected devices: 0
+Read 001: FAIL ESP_FAIL
+Read 002: FAIL ESP_FAIL
+Read 003: FAIL ESP_FAIL
+Read 004: FAIL ESP_FAIL
+Read 005: FAIL ESP_FAIL
+Read 006: FAIL ESP_FAIL
+Read 007: FAIL ESP_FAIL
+Read 008: FAIL ESP_FAIL
+Read 009: FAIL ESP_FAIL
+Read 010: FAIL ESP_FAIL
+Read 011: FAIL ESP_FAIL
+Read 012: FAIL ESP_FAIL
+Read 013: FAIL ESP_FAIL
+Read 014: FAIL ESP_FAIL
+Read 015: FAIL ESP_FAIL
+Read 016: FAIL ESP_FAIL
+Read 017: FAIL ESP_FAIL
+Read 018: FAIL ESP_FAIL
+Read 019: FAIL ESP_FAIL
+Read 020: FAIL ESP_FAIL
+Read 021: FAIL ESP_FAIL
+Read 022: FAIL ESP_FAIL
+Read 023: FAIL ESP_FAIL
+Read 024: FAIL ESP_FAIL
+Read 025: FAIL ESP_FAIL
+Read 026: FAIL ESP_FAIL
+Read 027: FAIL ESP_FAIL
+Read 028: FAIL ESP_FAIL
+Read 029: FAIL ESP_FAIL
+Read 030: FAIL ESP_FAIL
+Read 031: FAIL ESP_FAIL
+Read 032: FAIL ESP_FAIL
+Read 033: FAIL ESP_FAIL
+Read 034: FAIL ESP_FAIL
+Read 035: FAIL ESP_FAIL
+Read 036: FAIL ESP_FAIL
+Read 037: FAIL ESP_FAIL
+Read 038: FAIL ESP_FAIL
+Read 039: FAIL ESP_FAIL
+Read 040: FAIL ESP_FAIL
+Read 041: FAIL ESP_FAIL
+Read 042: FAIL ESP_FAIL
+Read 043: FAIL ESP_FAIL
+Read 044: FAIL ESP_FAIL
+Read 045: FAIL ESP_FAIL
+Read 046: FAIL ESP_FAIL
+Read 047: FAIL ESP_FAIL
+Read 048: FAIL ESP_FAIL
+Read 049: FAIL ESP_FAIL
+Read 050: FAIL ESP_FAIL
+Read 051: FAIL ESP_FAIL
+Read 052: FAIL ESP_FAIL
+Read 053: FAIL ESP_FAIL
+Read 054: FAIL ESP_FAIL
+Read 055: FAIL ESP_FAIL
+Read 056: FAIL ESP_FAIL
+Read 057: FAIL ESP_FAIL
+Read 058: FAIL ESP_FAIL
+Read 059: FAIL ESP_FAIL
+Read 060: FAIL ESP_FAIL
+Read 061: FAIL ESP_FAIL
+Read 062: FAIL ESP_FAIL
+Read 063: FAIL ESP_FAIL
+Read 064: FAIL ESP_FAIL
+Read 065: FAIL ESP_FAIL
+Read 066: FAIL ESP_FAIL
+Read 067: FAIL ESP_FAIL
+Read 068: FAIL ESP_FAIL
+Read 069: FAIL ESP_FAIL
+Read 070: FAIL ESP_FAIL
+Read 071: FAIL ESP_FAIL
+Read 072: FAIL ESP_FAIL
+Read 073: FAIL ESP_FAIL
+Read 074: FAIL ESP_FAIL
+Read 075: FAIL ESP_FAIL
+Read 076: FAIL ESP_FAIL
+Read 077: FAIL ESP_FAIL
+Read 078: FAIL ESP_FAIL
+Read 079: FAIL ESP_FAIL
+Read 080: FAIL ESP_FAIL
+Read 081: FAIL ESP_FAIL
+Read 082: FAIL ESP_FAIL
+Read 083: FAIL ESP_FAIL
+Read 084: FAIL ESP_FAIL
+Read 085: FAIL ESP_FAIL
+Read 086: FAIL ESP_FAIL
+Read 087: FAIL ESP_FAIL
+Read 088: FAIL ESP_FAIL
+Read 089: FAIL ESP_FAIL
+Read 090: FAIL ESP_FAIL
+Read 091: FAIL ESP_FAIL
+Read 092: FAIL ESP_FAIL
+Read 093: FAIL ESP_FAIL
+Read 094: FAIL ESP_FAIL
+Read 095: FAIL ESP_FAIL
+Read 096: FAIL ESP_FAIL
+Read 097: FAIL ESP_FAIL
+Read 098: FAIL ESP_FAIL
+Read 099: FAIL ESP_FAIL
+Read 100: FAIL ESP_FAIL
+
+===== DIAGNOSTIC SUMMARY =====
+Successful reads: 0/100
+Failed reads: 100/100
+

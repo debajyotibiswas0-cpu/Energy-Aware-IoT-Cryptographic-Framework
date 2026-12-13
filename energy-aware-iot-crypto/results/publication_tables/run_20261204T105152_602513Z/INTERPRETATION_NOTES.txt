@@ -1,0 +1,30 @@
+SECURITY EVALUATION
+All nine outcome series contain 300 trials.
+Bounded recovery includes 900 checks across 300 trials; its confidence interval is trial-level.
+Security diagnostics are empirical, not formal cryptographic proofs.
+Zero observed adversary successes do not establish zero theoretical success probability.
+Checkpoint-only disclosure reproduces generator material under the tested model; it does not independently establish recovery of every operational session key.
+Session-key-only blind guessing is a limited diagnostic, not proof of forward secrecy.
+Confidentiality and key indistinguishability use limited first-byte threshold distinguishers.
+Use 300 aggregate trials, not the per-trial interpretation text completed trials=1.
+
+NIST RANDOMNESS EVALUATION
+Three configurations, 300 sequences each, 1000000 bits per sequence.
+Significance level: 0.01.
+Uniformity threshold: 0.0001.
+The unwhitened hybrid has one flagged NonOverlappingTemplate series, index 101, uniformity p=0.000025.
+The flagged result must be retained.
+Pooled pass proportions are descriptive; individual test outcomes are not assumed independent.
+Random excursions eligibility differs between configurations.
+Randomness testing does not prove cryptographic unpredictability.
+
+RANDOMNESS METRICS
+Entropy is empirical binary marginal entropy.
+Composite score = normalized entropy minus absolute lag-1 autocorrelation.
+Confidence intervals are pointwise 99% Student-t intervals across sequences.
+Whitening comparison is descriptive, not a demonstrated statistically significant improvement.
+Auxiliary TinyMT-XORShift, standalone XORShift and LCG were not separately evaluated in this result set.
+
+TABLE PRESENTATION
+T1-T4 are provisional identifiers.
+Final numbering must follow the revised manuscript.

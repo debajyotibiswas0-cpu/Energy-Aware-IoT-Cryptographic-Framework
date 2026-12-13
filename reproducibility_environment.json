@@ -1,0 +1,20 @@
+{
+  "project": "Energy-Aware IoT Cryptographic Framework",
+  "python": "3.8.10",
+  "cmake": "3.16.3",
+  "esp_idf": {
+    "version": "5.2",
+    "commit": "11eaf41b37267ad7709c0899c284e3683d2f0b5e"
+  },
+  "xtensa_gcc": "13.2.0",
+  "esp32_cpu_mhz": 160,
+  "freertos_tick_hz": 100,
+  "uart_baud": 460800,
+  "simulation_configurations": 110,
+  "simulation_trials": 3300,
+  "trials_per_configuration": 30,
+  "active_physical_esp32_devices": 1,
+  "integrated_physical_energy_validated": false,
+  "final_application_integration_tested": false,
+  "full_reproduction_verified": false
+}

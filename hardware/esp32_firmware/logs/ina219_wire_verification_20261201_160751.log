@@ -1,0 +1,1483 @@
+--- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+Executing action: monitor
+Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/esp32_firmware
+Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.elf -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (73) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (88) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (166) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (169) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (407) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (410) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (462) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (462) boot: Disabling RNG early entropy source...[0m
+[0;32mI (474) cpu_start: Multicore app[0m
+[0;32mI (483) cpu_start: Pro cpu start user code[0m
+[0;32mI (483) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (483) cpu_start: Application information:[0m
+[0;32mI (486) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (492) cpu_start: App version:      1[0m
+[0;32mI (497) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (503) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (508) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (513) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (518) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (522) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (527) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (540) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (547) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (553) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (559) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (567) spi_flash: detected chip: generic[0m
+[0;32mI (570) spi_flash: flash io: dio[0m
+[0;33mW (574) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (588) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (599) main_task: Started on CPU0[0m
+[0;32mI (609) main_task: Calling app_main()[0m
+[0;32mI (609) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (659) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (659) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5669) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5669) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5669) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (536) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;32mI (5670) ESP32-IOT: Loaded cumulative energy: 0.000000 J[0m
+[0;32mI (5670) ESP32-IOT: INA219 initialized: SDA=21 SCL=22 address=0x40 shunt=0.1 ohm; nominal energy reference=26640 J[0m
+[0;31mE (5680) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (5680) ESP32-IOT: Initial energy measurement failed[0m
+
+abort() was called at PC 0x400e43de on core 0
+--- 0x400e43de: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14364
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43de:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43de: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14364
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;32mI (5670) ESP32-IOT: Loaded cumulative energy: 0.000000 J[0m
+[0;32mI (5670) ESP32-IOT: INA219 initialized: SDA=21 SCL=22 address=0x40 shunt=0.1 ohm; nominal energy reference=26640 J[0m
+[0;32mI (5680) ESP32-IOT: IV_G_ENERGY_ACCOUNTING: device_id=DEVICE_01, sampled_at_us=5119269, cumulative_energy_uj=0, cumulative_energy_j=0.000000, normalized_energy=1.000000, sample_power_mw=0.000, reference_budget_j=26640.000, measurement_valid=1[0m
+[0;32mI (5700) ESP32-IOT: Independent energy monitoring started: nominal period=10 ms[0m
+[0;32mI (5720) IV_A_INIT: Persistent counter boot_ctr = 6141[0m
+[0;32mI (5720) IV_A_INIT: IV-A persistent initialization completed[0m
+[0;32mI (5720) ESP32-IOT: Persistent boot/session counter: 6141[0m
+[0;32mI (5730) ESP32-IOT: Independent application source initialized: 1 pps[0m
+[0;32mI (5750) wifi:wifi driver task: 3ffc66b4, prio:23, stack:6656, core=0[0m
+[0;31mE (5750) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (5770) ESP32-IOT: Energy accounting fault latched; valid energy telemetry disabled[0m
+[0;32mI (5780) wifi:wifi firmware version: cc1dd81[0m
+[0;32mI (5780) wifi:wifi certification version: v7.0[0m
+[0;32mI (5780) wifi:config NVS flash: enabled[0m
+[0;32mI (5790) wifi:config nano formating: disabled[0m
+[0;32mI (5790) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (5790) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (5800) wifi:Init management short buffer num: 32[0m
+[0;32mI (5800) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (5810) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (5810) wifi:Init static rx buffer num: 10[0m
+[0;32mI (5820) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (5820) wifi_init: rx ba win: 6[0m
+[0;32mI (5820) wifi_init: tcpip mbox: 32[0m
+[0;32mI (5830) wifi_init: udp mbox: 6[0m
+[0;32mI (5830) wifi_init: tcp mbox: 6[0m
+[0;32mI (5840) wifi_init: tcp tx win: 5760[0m
+[0;31mE (5840) ESP32-IOT: Invalid INA219 measurement[0m
+[0;32mI (5840) wifi_init: tcp rx win: 5760[0m
+[0;32mI (5850) wifi_init: tcp mss: 1440[0m
+[0;32mI (5850) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (5860) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (5870) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06[0m
+[0;32mI (5940) wifi:mode : sta (02:00:00:00:00:02)[0m
+[0;32mI (5950) wifi:enable tsf[0m
+[0;31mE (5950) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (5960) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6010) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6020) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6030) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6060) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6080) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6110) ESP32-IOT: Invalid INA219 measurement[0m
+[0;31mE (6130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (6990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (7990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (8990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (9990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (10990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (11990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (12990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13880) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13890) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13900) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13910) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13920) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13930) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13940) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13950) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13960) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13970) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13980) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (13990) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14000) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14010) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14020) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14030) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14040) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14050) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14060) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14070) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14080) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14090) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14100) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14110) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14120) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14130) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14140) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14150) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14160) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14170) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14180) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14190) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14200) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14210) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14220) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14230) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14240) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14250) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14260) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14270) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14280) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14290) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14300) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14310) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14320) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14330) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14340) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14350) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14360) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14370) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14380) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14390) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14400) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14410) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14420) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14430) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14440) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14450) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14460) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14470) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14480) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14490) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14500) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14510) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14520) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14530) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14540) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14550) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14560) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14570) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14580) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14590) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14600) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14610) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14620) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14630) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14640) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14650) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14660) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14670) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14680) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14690) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14700) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14710) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14720) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14730) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14740) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14750) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14760) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14770) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14780) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14790) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14800) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14810) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14820) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14830) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14840) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14850) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14860) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+[0;31mE (14870) ESP32-IOT: INA219 measurement failed: ESP_FAIL[0m
+

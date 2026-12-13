@@ -1,0 +1,3 @@
+Configurations: 2
+Sequences per configuration: 300
+Total sequences: 600

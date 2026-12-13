@@ -1,0 +1,24 @@
+2026-12-05 13:02:42,481 INFO Persistent IV-E controller interval: 10 seconds
+2026-12-05 13:02:42,481 INFO Experimental UDP endpoint: 192.0.2.1:8766
+2026-12-05 13:02:42,481 INFO Experimental UDP parameters: {'udp_port': 8766, 'payload_bytes': 128, 'loss_percent': 0, 'seed': 1001}
+2026-12-05 13:02:42,481 INFO Control server listening on 192.0.2.1:8765
+2026-12-05 13:02:42,481 INFO Provisioned device IDs: DEVICE_01, DEVICE_02, DEVICE_03, DEVICE_04
+2026-12-05 13:02:42,482 INFO Connected devices: 0/4 []
+2026-12-05 13:02:52,492 INFO Connected devices: 0/4 []
+2026-12-05 13:03:02,497 INFO Connected devices: 0/4 []
+2026-12-05 13:03:12,500 INFO Connected devices: 0/4 []
+2026-12-05 13:03:22,508 INFO Connected devices: 0/4 []
+2026-12-05 13:03:32,518 INFO Connected devices: 0/4 []
+2026-12-05 13:03:42,528 INFO Connected devices: 0/4 []
+2026-12-05 13:03:52,538 INFO Connected devices: 0/4 []
+2026-12-05 13:04:02,548 INFO Connected devices: 0/4 []
+2026-12-05 13:04:12,558 INFO Connected devices: 0/4 []
+2026-12-05 13:04:22,568 INFO Connected devices: 0/4 []
+2026-12-05 13:04:32,578 INFO Connected devices: 0/4 []
+2026-12-05 13:04:42,588 INFO Connected devices: 0/4 []
+2026-12-05 13:04:52,599 INFO Connected devices: 0/4 []
+2026-12-05 13:05:02,609 INFO Connected devices: 0/4 []
+2026-12-05 13:05:12,616 INFO Connected devices: 0/4 []
+2026-12-05 13:05:22,624 INFO Connected devices: 0/4 []
+2026-12-05 13:05:32,634 INFO Connected devices: 0/4 []
+2026-12-05 13:05:42,644 INFO Connected devices: 0/4 []

@@ -1,0 +1,2 @@
+device_id,configured_cpu_frequency_mhz,physical_energy_measurement_enabled,physical_energy_measurement_valid,network_enabled,persistent_protocol_initialization_enabled,source_line
+DEVICE_01,160,0,0,0,0,50

@@ -1,0 +1,177 @@
+simulation:
+  environment: Google Colab
+  python_version: '3.10'
+  time_step_seconds: 1
+  number_of_devices: 25
+  monte_carlo_trials: 300
+  time_steps: 200
+  controller_interval_steps: 10
+  initial_normalized_energy: 1.0
+  random_seed_start: 1001
+  random_seed_end: 1300
+  significance_level: 0.01
+identities:
+  control_center_id: CONTROL_CENTER_01
+  device_identity_encoding: UTF-8
+  control_center_identity_encoding: UTF-8
+traffic:
+  offered_load_packets_per_second:
+    minimum: 0.5
+    maximum: 5.0
+  traffic_threshold_packets_per_second: 2.0
+  # Independent probability of losing an application-data transmission.
+  packet_loss_probabilities:
+  - 0.0
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  - 0.6
+
+  # Independent probability of losing an authenticated ACK transmission.
+  ack_loss_probabilities:
+  - 0.0
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  - 0.6
+  payload_sizes_bytes:
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  - 2048
+  - 4096
+  offered_load_scenarios_packets_per_second:
+  - 0.5
+  - 1.0
+  - 1.5
+  - 2.0
+  - 2.5
+  - 3.0
+  - 3.5
+  - 4.0
+  - 4.5
+  - 5.0
+energy:
+  lower_threshold: 0.3
+  upper_threshold: 0.7
+  model:
+    type: normalized_simulation_cost
+    reference_energy: 1.0
+    unit: fraction_of_reference_energy
+    values_are: explicit_simulation_assumptions_not_paper_measurements
+    computation:
+      drbg_per_key_update: 2.0e-05
+      auxiliary_generator_per_key_update: 1.0e-05
+      aes_whitening_per_key_update_when_enabled: 1.5e-05
+      hkdf_per_key_update: 2.0e-05
+      partial_rekey_per_transaction: 1.0e-04
+      # Normalized simulation assumptions for IV-F recovery operations.
+      recovery_authentication_per_attempt: 1.0e-05
+      recovery_step_per_epoch: 2.0e-05
+      aead_per_byte: 1.0e-08
+    communication:
+      transmission_fixed_per_attempt: 5.0e-05
+      transmission_per_byte: 2.0e-08
+      reception_fixed_per_successful_packet: 4.0e-05
+      reception_per_byte: 1.5e-08
+      # Protected-body accounting excludes protocol metadata
+      # and lower-layer framing. Nonces are derived locally.
+      data_authentication_tag_bytes: 16
+      ack_plaintext_bytes: 8
+      ack_wire_bytes: 24
+    control:
+      per_device_controller_update: 1.0e-05
+    sensitivity_multipliers:
+      low_cost: 0.5
+      nominal_cost: 1.0
+      high_cost: 2.0
+operating_modes:
+  high:
+    whitening_probability: 1.0
+    key_update_interval_steps: 10
+    transmission_frequency_packets_per_second: 5
+    maximum_recovery_depth: 10
+  medium:
+    whitening_probability: 0.5
+    key_update_interval_steps: 20
+    transmission_frequency_packets_per_second: 2
+    maximum_recovery_depth: 6
+  low:
+    whitening_probability: 0.0
+    key_update_interval_steps: 40
+    transmission_frequency_packets_per_second: 1
+    maximum_recovery_depth: 3
+recovery:
+  # Three retransmissions after the initial transmission:
+  # maximum total data-packet attempts = 1 + 3 = 4.
+  maximum_retransmissions_per_packet: 3
+
+  # Maximum durable ACK-only recovery attempts for one pending packet.
+  maximum_ack_recovery_attempts: 3
+
+  # Separate limit for control/recovery attempts within one interval.
+  maximum_attempts_per_control_interval: 5
+  # Manuscript IV-G: at most one partial rekey per control interval.
+  maximum_partial_rekeys_per_control_interval: 1
+cryptography:
+  hash_function: SHA-256
+  hash_output_bits: 256
+  security_strength_bits: 256
+  drbg:
+    algorithm: HMAC-DRBG
+    hash_function: SHA-256
+    output_length_bits: 256
+  auxiliary_generator:
+    algorithm: TinyMT32-XorShift32
+    xorshift_shifts:
+    - 13
+    - 17
+    - 5
+    tinymt32:
+      mat1: '0x8F7011EE'
+      mat2: '0xFC78FF1F'
+      tmat: '0x3793FDFF'
+    output_length_bits: 32
+    output_combination: XOR
+    update_order:
+    - TinyMT32 transition and output
+    - XorShift32 transition and output
+    - XOR corresponding 32-bit outputs
+  key_derivation:
+    algorithm: HKDF-SHA256
+    output_key_length_bits: 256
+  keys:
+    conditioning_key_bits: 256
+    whitening_key_bits: 256
+    synchronization_key_bits: 256
+    temporary_key_material_bits: 256
+    session_key_bits: 256
+  whitening:
+    cipher: AES-CTR
+    probabilities:
+    - 0.0
+    - 0.5
+    - 1.0
+    counter_epoch_bits: 64
+    counter_block_index_bits: 64
+    counter_byte_order: big-endian
+    decision_key: K_white
+    decision_message: WHITEN || ID_i || epoch
+    decision_truncation_bits: 32
+    half_probability_threshold: 2147483648
+  application_protection:
+    cipher: ChaCha20-Poly1305
+    authentication_tag_bits: 128
+    nonce_bits: 96
+    payload_is_whitened: false
+  synchronization:
+    nonce_bits: 96
+  session_binding:
+    hash_function: SHA-256
+    label: SESSION-BIND

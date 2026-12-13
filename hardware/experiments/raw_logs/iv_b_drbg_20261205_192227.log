@@ -1,0 +1,1124 @@
+--- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+Executing action: monitor
+Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/esp32_firmware
+Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.elf --no-reset -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=112b4h ( 70324) map[0m
+[0;32mI (125) esp_image: segment 1: paddr=000212dc vaddr=3ffb0000 size=0231ch (  8988) load[0m
+[0;32mI (129) esp_image: segment 2: paddr=00023600 vaddr=40080000 size=0ca18h ( 51736) load[0m
+[0;32mI (151) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=2a7d8h (174040) map[0m
+[0;32mI (211) esp_image: segment 4: paddr=0005a800 vaddr=4008ca18 size=01c94h (  7316) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (234) cpu_start: Multicore app[0m
+[0;32mI (242) cpu_start: Pro cpu start user code[0m
+[0;32mI (242) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (242) cpu_start: Application information:[0m
+[0;32mI (245) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (252) cpu_start: App version:      1[0m
+[0;32mI (256) cpu_start: Compile time:     Dec  5 2026 19:19:09[0m
+[0;32mI (263) cpu_start: ELF file SHA256:  ec4e259bf...[0m
+[0;32mI (268) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (273) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (277) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (282) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (287) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (294) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (300) heap_init: At 3FFB2F40 len 0002D0C0 (180 KiB): DRAM[0m
+[0;32mI (306) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (313) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (319) heap_init: At 4008E6AC len 00011954 (70 KiB): IRAM[0m
+[0;32mI (327) spi_flash: detected chip: generic[0m
+[0;32mI (330) spi_flash: flash io: dio[0m
+[0;33mW (334) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (347) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (358) main_task: Started on CPU0[0m
+[0;32mI (368) main_task: Calling app_main()[0m
+[0;32mI (368) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (418) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (428) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5428) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;32mI (5428) INA219: Hardware I2C timeout verified: cycles=80000[0m
+[0;32mI (5438) INA219: Register verification passed: config=0x399F calibration=0x1A36[0m
+[0;31mE (5438) ESP32-IOT: Incomplete persistent energy history; explicit experiment energy reset required[0m
+[0;32mI (5448) ESP32-IOT: Loaded cumulative energy: 0.000000 J[0m
+[0;32mI (5448) ESP32-IOT: INA219 initialized: SDA=25 SCL=26 address=0x40 I2C=50kHz shunt=0.1 ohm; nominal energy reference=26640 J[0m
+[0;31mE (5458) ESP32-IOT: Invalid persistent energy history; restart and perform explicit experiment energy reset[0m
+[0;33mW (5468) ESP32-IOT: IV_G_ENERGY_ACCOUNTING: device_id=DEVICE_01, energy_run_id=0, sampled_at_us=5152160, measurement_valid=0, fault_reason=invalid_persistent_history[0m
+[0;32mI (5498) IV_A_INIT: Persistent counter boot_ctr = 6238[0m
+[0;32mI (5498) IV_A_INIT: IV-A persistent initialization completed[0m
+[0;32mI (5498) ESP32-IOT: Persistent boot/session counter: 6238[0m
+[0;32mI (5508) main_task: Returned from app_main()[0m
+[0;32mI (5518) ESP32-IOT: Resuming authenticated IV-A session renewal[0m
+[0;32mI (5518) ESP32-IOT: Local persistent reconciliation completed; fresh authenticated session remains required[0m
+[0;33mW (5528) ESP32-IOT: Operational startup remains disabled: valid physical energy accounting required[0m
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=112b4h ( 70324) map[0m
+[0;32mI (125) esp_image: segment 1: paddr=000212dc vaddr=3ffb0000 size=0231ch (  8988) load[0m
+[0;32mI (129) esp_image: segment 2: paddr=00023600 vaddr=40080000 size=0ca18h ( 51736) load[0m
+[0;32mI (151) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=2a7d8h (174040) map[0m
+[0;32mI (211) esp_image: segment 4: paddr=0005a800 vaddr=4008ca18 size=01c94h (  7316) load[0m
+[0;32mI (222) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (222) boot: Disabling RNG early entropy source...[0m
+[0;32mI (234) cpu_start: Multicore app[0m
+[0;32mI (242) cpu_start: Pro cpu start user code[0m
+[0;32mI (242) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (242) cpu_start: Application information:[0m
+[0;32mI (245) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (252) cpu_start: App version:      1[0m
+[0;32mI (256) cpu_start: Compile time:     Dec  5 2026 19:19:09[0m
+[0;32mI (263) cpu_start: ELF file SHA256:  ec4e259bf...[0m
+[0;32mI (268) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (273) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (277) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (282) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (287) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (294) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (300) heap_init: At 3FFB2F40 len 0002D0C0 (180 KiB): DRAM[0m
+[0;32mI (306) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (313) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (319) heap_init: At 4008E6AC len 00011954 (70 KiB): IRAM[0m
+[0;32mI (327) spi_flash: detected chip: generic[0m
+[0;32mI (330) spi_flash: flash io: dio[0m
+[0;33mW (334) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (347) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (358) main_task: Started on CPU0[0m
+[0;32mI (368) main_task: Calling app_main()[0m
+[0;32mI (368) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (418) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (428) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;33mW (4038) ESP32-IOT: EXPERIMENT ENERGY RESET: energy_uj=0; other NVS records preserved[0m
+[0;32mI (4038) INA219: Hardware I2C timeout verified: cycles=80000[0m
+[0;32mI (4048) INA219: Register verification passed: config=0x399F calibration=0x1A36[0m
+[0;32mI (4048) ESP32-IOT: New valid experiment accounting history opened[0m
+[0;32mI (4048) ESP32-IOT: Loaded cumulative energy: 0.000000 J[0m
+[0;32mI (4058) ESP32-IOT: INA219 initialized: SDA=25 SCL=26 address=0x40 I2C=50kHz shunt=0.1 ohm; nominal energy reference=26640 J[0m
+[0;32mI (4078) ESP32-IOT: IV_G_ENERGY_ACCOUNTING: device_id=DEVICE_01, energy_run_id=9, sampled_at_us=3754863, cumulative_energy_uj=0, cumulative_energy_j=0.000000, initial_normalized_energy=1.000000, normalized_energy=1.000000, sample_power_mw=234.375, acquisition_duration_us=4255, acquisition_limit_us=10000, reference_budget_j=26640.000, measurement_valid=1[0m
+[0;32mI (4098) ESP32-IOT: Initial physical energy accounting snapshot verified[0m
+[0;32mI (4108) ESP32-IOT: Independent energy monitoring started: nominal period=10 ms[0m
+[0;32mI (4128) IV_A_INIT: Persistent counter boot_ctr = 6239[0m
+[0;32mI (4128) IV_A_INIT: IV-A persistent initialization completed[0m
+[0;32mI (4128) ESP32-IOT: Persistent boot/session counter: 6239[0m
+[0;32mI (4138) ESP32-IOT: IV-B DRBG calibration enabled; network and operational tasks disabled[0m
+[0;32mI (4138) ESP32-IOT: IV_G_DRBG_CAMPAIGN_START: device_id=DEVICE_01, energy_run_id=9, batches=30, executions_per_batch=100, output_bytes=32[0m
+[0;32mI (4148) main_task: Returned from app_main()[0m
+[0;31mE (4758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4758) ESP32-IOT: Energy accounting fault latched; valid energy telemetry disabled[0m
+[0;33mW (4758) ESP32-IOT: IV_G_ENERGY_ACCOUNTING: device_id=DEVICE_01, energy_run_id=9, sampled_at_us=4438700, measurement_valid=0, fault_reason=runtime_measurement_failure[0m
+[0;31mE (4788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (4998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;32mI (5178) IV_G_BATCH: IV_G_BATCH_WINDOW: schema_version=1, device_id=DEVICE_01, energy_run_id=9, batch_attempt_id=1, operation=drbg_generation, operation_id=4, batch_index=0, window_type=active, status=snapshot_failed, status_id=4, requested_executions=100, attempted_executions=100, completed_executions=100, failed_executions=0, before_run_id=9, after_run_id=0, before_snapshot_valid=1, after_snapshot_valid=0, before_sample_us=3847829, after_sample_us=0, before_energy_uj=24299, after_energy_uj=0, before_sample_count=8, after_sample_count=0, window_start_us=3853659, window_end_us=4853879, elapsed_window_us=1000220, sampled_duration_us=0, measured_energy_uj=0, sample_intervals=0, average_sample_interval_us=nan, average_power_w=nan, operation_elapsed_us=69453, timing_valid=1, energy_valid=0, sample_count_sufficient=0, execution_count_valid=0, nominal_window_met=0[0m
+[0;31mE (5188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;32mI (5258) IV_G_BATCH: IV_G_BATCH_WINDOW: schema_version=1, device_id=DEVICE_01, energy_run_id=9, batch_attempt_id=1, operation=drbg_generation, operation_id=4, batch_index=0, window_type=baseline, status=not_executed, status_id=0, requested_executions=100, attempted_executions=0, completed_executions=0, failed_executions=0, before_run_id=0, after_run_id=0, before_snapshot_valid=0, after_snapshot_valid=0, before_sample_us=0, after_sample_us=0, before_energy_uj=0, after_energy_uj=0, before_sample_count=0, after_sample_count=0, window_start_us=0, window_end_us=0, elapsed_window_us=0, sampled_duration_us=0, measured_energy_uj=0, sample_intervals=0, average_sample_interval_us=nan, average_power_w=nan, operation_elapsed_us=0, timing_valid=0, energy_valid=0, sample_count_sufficient=0, execution_count_valid=0, nominal_window_met=0[0m
+[0;31mE (5268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;32mI (5338) IV_G_BATCH: IV_G_BATCH_RESULT: schema_version=1, device_id=DEVICE_01, energy_run_id=9, batch_attempt_id=1, operation=drbg_generation, operation_id=4, batch_index=0, requested_executions=100, configured_repetitions=30, payload_bytes=0, whitening_probability=0, recovery_depth=0, nominal_window_us=1000000, configured_cpu_frequency_mhz=160, configured_sample_period_ms=10, baseline_type=duration_matched_idle, measurement_order=active_first, active_completed_executions=100, baseline_completed_executions=0, baseline_average_power_w=nan, baseline_equivalent_energy_j=nan, active_energy_j=nan, baseline_subtracted_energy_j=nan, energy_per_completed_operation_j=nan, mean_operation_latency_us=nan, baseline_comparable=0, normalization_valid=0, negative_net_energy=0, nominal_protocol_compliant=0, source_result_valid=0, run_consistent=1, configuration_consistent=1, telemetry_valid=1, accepted_result=0, status=snapshot_failed, status_id=4[0m
+[0;31mE (5348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;32mI (5418) ESP32-IOT: IV_G_DRBG_BATCH_CYCLES: device_id=DEVICE_01, energy_run_id=9, batch_attempt_id=1, batch_index=0, completed_executions=100, total_drbg_cycles=11048760, output_bytes=32, configured_cpu_frequency_mhz=160, association_valid=0, nominal_protocol_compliant=0, negative_net_energy=0[0m
+[0;31mE (5428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5458) ESP32-IOT: IV-B DRBG batch rejected: batch_index=0[0m
+[0;32mI (5458) ESP32-IOT: IV_G_DRBG_CAMPAIGN_EXIT: device_id=DEVICE_01, energy_run_id=9, result=-1[0m
+[0;31mE (5468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (5998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (6998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (7998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (8998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (9998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (10998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (11998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (12998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13628) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13638) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13648) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13658) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13668) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13678) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13688) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13698) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13708) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13718) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13728) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13738) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13748) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13758) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13768) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13778) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13788) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13798) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13808) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13818) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13828) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13838) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13848) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13858) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13868) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13878) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13888) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13898) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13908) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13918) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13928) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13938) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13948) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13958) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13968) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13978) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13988) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (13998) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14008) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14018) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14028) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14038) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14048) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14058) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14068) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14078) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14088) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14098) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14108) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14118) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14128) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14138) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14148) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14158) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14168) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14178) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14188) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14198) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14208) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14218) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14228) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14238) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14248) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14258) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14268) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14278) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14288) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14298) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14308) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14318) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14328) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14338) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14348) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14358) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14368) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14378) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14388) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14398) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14408) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14418) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14428) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14438) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14448) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14458) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14468) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14478) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14488) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14498) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14508) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14518) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14528) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14538) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14548) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14558) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14568) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14578) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14588) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14598) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14608) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+[0;31mE (14618) ESP32-IOT: INA219 measurement failed: ESP_ERR_TIMEOUT[0m
+

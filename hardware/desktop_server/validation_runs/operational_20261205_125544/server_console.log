@@ -1,0 +1,18 @@
+2026-12-05 12:55:44,978 INFO Persistent IV-E controller interval: 10 seconds
+2026-12-05 12:55:44,979 INFO Experimental packet-loss counters: {'configured_loss_percent': 0, 'experimental_seed': 1001, 'data_attempts': 0, 'data_drops': 0, 'ack_attempts': 0, 'ack_drops': 0}
+Traceback (most recent call last):
+  File "server.py", line 8163, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.8/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.8/asyncio/base_events.py", line 616, in run_until_complete
+    return future.result()
+  File "server.py", line 8054, in main
+    await create_experimental_udp_endpoint(
+  File "server.py", line 2555, in create_experimental_udp_endpoint
+    transport, protocol = await loop.create_datagram_endpoint(
+  File "/usr/lib/python3.8/asyncio/base_events.py", line 1332, in create_datagram_endpoint
+    raise exceptions[0]
+  File "/usr/lib/python3.8/asyncio/base_events.py", line 1316, in create_datagram_endpoint
+    sock.bind(local_address)
+OSError: [Errno 99] Cannot assign requested address

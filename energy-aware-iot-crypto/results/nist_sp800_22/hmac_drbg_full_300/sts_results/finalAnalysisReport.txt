@@ -1,0 +1,208 @@
+------------------------------------------------------------------------------
+RESULTS FOR THE UNIFORMITY OF P-VALUES AND THE PROPORTION OF PASSING SEQUENCES
+------------------------------------------------------------------------------
+   generator is </home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/nist_sp800_22/hmac_drbg_full_300/combined_300_streams.bits>
+------------------------------------------------------------------------------
+ C1  C2  C3  C4  C5  C6  C7  C8  C9 C10  P-VALUE  PROPORTION  STATISTICAL TEST
+------------------------------------------------------------------------------
+ 38  39  24  29  26  26  22  32  28  36  0.294431    298/300     Frequency
+ 22  38  33  35  29  33  24  19  38  29  0.156665    297/300     BlockFrequency
+ 42  32  28  30  26  23  29  31  33  26  0.520767    296/300     CumulativeSums
+ 34  45  29  23  19  27  26  31  31  35  0.078889    298/300     CumulativeSums
+ 34  27  23  30  32  32  29  24  37  32  0.766282    297/300     Runs
+ 35  34  38  32  32  26  27  28  30  18  0.389567    295/300     LongestRun
+ 28  34  36  29  30  28  25  29  29  32  0.961593    299/300     Rank
+ 31  27  31  30  22  25  37  25  36  36  0.514124    297/300     FFT
+ 23  23  31  35  29  29  29  29  30  42  0.431143    299/300     NonOverlappingTemplate
+ 31  29  29  29  33  35  33  27  23  31  0.939364    296/300     NonOverlappingTemplate
+ 30  31  18  30  35  29  38  36  22  31  0.262249    297/300     NonOverlappingTemplate
+ 27  33  31  26  36  39  31  34  17  26  0.224821    295/300     NonOverlappingTemplate
+ 34  33  29  33  32  38  21  23  28  29  0.540878    299/300     NonOverlappingTemplate
+ 29  26  33  30  32  30  32  30  35  23  0.935716    298/300     NonOverlappingTemplate
+ 22  33  40  31  32  30  37  28  24  23  0.309056    297/300     NonOverlappingTemplate
+ 29  23  31  33  28  33  40  32  28  23  0.568055    294/300     NonOverlappingTemplate
+ 34  24  27  31  25  30  25  30  41  33  0.527442    296/300     NonOverlappingTemplate
+ 28  20  35  41  27  28  22  25  34  40  0.075719    298/300     NonOverlappingTemplate
+ 28  38  28  26  27  25  42  32  31  23  0.299251    297/300     NonOverlappingTemplate
+ 35  18  33  31  30  26  28  34  30  35  0.534146    297/300     NonOverlappingTemplate
+ 34  24  27  29  41  33  27  27  24  34  0.462245    293/300     NonOverlappingTemplate
+ 30  31  31  37  37  28  27  28  19  32  0.527442    295/300     NonOverlappingTemplate
+ 29  32  27  33  28  30  27  32  28  34  0.991468    296/300     NonOverlappingTemplate
+ 21  30  32  37  34  27  25  34  29  31  0.664861    297/300     NonOverlappingTemplate
+ 25  29  37  21  26  44  33  32  27  26  0.139921    299/300     NonOverlappingTemplate
+ 31  31  34  29  44  28  24  24  28  27  0.339799    297/300     NonOverlappingTemplate
+ 38  38  24  25  26  20  34  28  26  41  0.080519    296/300     NonOverlappingTemplate
+ 36  36  32  31  22  24  26  26  33  34  0.554420    294/300     NonOverlappingTemplate
+ 32  28  33  23  25  31  31  33  29  35  0.893001    297/300     NonOverlappingTemplate
+ 31  28  36  25  34  23  26  28  39  30  0.561227    294/300     NonOverlappingTemplate
+ 42  26  25  24  44  32  29  15  37  26  0.004743    297/300     NonOverlappingTemplate
+ 29  32  31  23  30  34  22  36  28  35  0.671779    298/300     NonOverlappingTemplate
+ 33  36  30  32  25  28  27  35  28  26  0.883171    299/300     NonOverlappingTemplate
+ 28  27  29  25  34  34  34  32  24  33  0.872947    297/300     NonOverlappingTemplate
+ 33  29  38  35  18  24  40  25  22  36  0.051942    296/300     NonOverlappingTemplate
+ 24  34  27  20  42  29  37  29  32  26  0.184884    297/300     NonOverlappingTemplate
+ 28  41  35  23  30  30  24  24  37  28  0.289667    296/300     NonOverlappingTemplate
+ 35  27  22  28  26  39  35  33  28  27  0.514124    297/300     NonOverlappingTemplate
+ 26  29  38  31  31  24  30  30  30  31  0.911413    298/300     NonOverlappingTemplate
+ 35  34  18  24  30  39  42  26  29  23  0.047682    297/300     NonOverlappingTemplate
+ 35  25  31  35  23  21  32  42  31  25  0.178278    298/300     NonOverlappingTemplate
+ 30  34  32  30  25  34  31  26  34  24  0.888137    295/300     NonOverlappingTemplate
+ 29  24  24  29  28  38  27  29  33  39  0.527442    296/300     NonOverlappingTemplate
+ 40  31  23  32  30  30  25  34  28  27  0.644060    295/300     NonOverlappingTemplate
+ 41  31  28  32  30  36  25  29  22  26  0.431143    296/300     NonOverlappingTemplate
+ 24  29  31  35  28  24  32  37  26  34  0.712961    299/300     NonOverlappingTemplate
+ 38  28  36  26  20  23  29  21  34  45  0.019631    297/300     NonOverlappingTemplate
+ 36  23  26  31  33  33  27  33  27  31  0.840081    293/300     NonOverlappingTemplate
+ 30  35  26  35  25  25  33  32  25  34  0.772760    295/300     NonOverlappingTemplate
+ 30  25  43  31  30  30  34  19  33  25  0.202268    298/300     NonOverlappingTemplate
+ 33  30  29  26  25  39  29  40  20  29  0.266680    297/300     NonOverlappingTemplate
+ 38  34  28  27  18  34  37  26  28  30  0.294431    300/300     NonOverlappingTemplate
+ 33  25  21  28  39  35  35  30  33  21  0.253551    300/300     NonOverlappingTemplate
+ 38  38  34  29  36  28  26  26  23  22  0.275709    295/300     NonOverlappingTemplate
+ 27  31  32  30  30  24  35  35  32  24  0.862344    299/300     NonOverlappingTemplate
+ 28  27  33  27  36  24  23  37  32  33  0.623240    298/300     NonOverlappingTemplate
+ 30  17  28  30  32  41  32  26  24  40  0.087338    296/300     NonOverlappingTemplate
+ 26  30  28  28  35  34  24  34  26  35  0.810470    297/300     NonOverlappingTemplate
+ 29  36  31  39  24  25  26  29  25  36  0.474986    297/300     NonOverlappingTemplate
+ 33  23  26  31  28  30  36  29  36  28  0.816537    297/300     NonOverlappingTemplate
+ 28  33  25  25  30  24  30  39  36  30  0.616305    298/300     NonOverlappingTemplate
+ 28  35  26  33  25  33  30  33  28  29  0.946308    295/300     NonOverlappingTemplate
+ 25  29  33  25  40  31  36  29  29  23  0.507512    297/300     NonOverlappingTemplate
+ 42  37  26  24  30  30  30  31  25  25  0.361387    298/300     NonOverlappingTemplate
+ 48  25  24  31  27  28  33  23  26  35  0.055361    293/300     NonOverlappingTemplate
+ 34  21  32  32  35  31  28  33  29  25  0.772760    297/300     NonOverlappingTemplate
+ 36  33  30  33  27  23  28  30  37  23  0.623240    297/300     NonOverlappingTemplate
+ 38  24  31  30  24  38  28  27  30  30  0.623240    294/300     NonOverlappingTemplate
+ 25  20  42  33  32  28  31  19  38  32  0.069719    296/300     NonOverlappingTemplate
+ 30  24  28  29  31  33  33  37  29  26  0.897763    298/300     NonOverlappingTemplate
+ 21  31  34  30  35  29  32  28  32  28  0.862344    300/300     NonOverlappingTemplate
+ 28  25  33  20  40  28  30  28  33  35  0.407091    297/300     NonOverlappingTemplate
+ 27  34  35  30  36  39  21  31  28  19  0.188260    298/300     NonOverlappingTemplate
+ 31  29  28  31  33  27  25  29  30  37  0.949602    296/300     NonOverlappingTemplate
+ 28  42  29  31  23  24  32  23  30  38  0.228764    297/300     NonOverlappingTemplate
+ 31  22  30  42  23  24  43  20  31  34  0.022503    297/300     NonOverlappingTemplate
+ 30  33  33  28  39  23  24  29  22  39  0.266680    297/300     NonOverlappingTemplate
+ 33  39  31  29  27  30  25  26  34  26  0.759756    295/300     NonOverlappingTemplate
+ 31  34  28  20  33  27  32  28  32  35  0.753185    297/300     NonOverlappingTemplate
+ 29  39  38  28  31  30  28  22  28  27  0.561227    295/300     NonOverlappingTemplate
+ 31  30  31  31  29  27  29  36  29  27  0.991468    296/300     NonOverlappingTemplate
+ 36  26  24  28  34  27  34  27  30  34  0.810470    296/300     NonOverlappingTemplate
+ 23  23  31  35  29  29  29  29  30  42  0.431143    299/300     NonOverlappingTemplate
+ 31  38  39  23  27  28  27  33  29  25  0.494392    295/300     NonOverlappingTemplate
+ 28  31  26  30  29  35  26  32  32  31  0.983453    296/300     NonOverlappingTemplate
+ 24  27  26  17  39  36  33  25  39  34  0.068287    298/300     NonOverlappingTemplate
+ 46  32  26  27  28  28  19  26  35  33  0.078889    293/300     NonOverlappingTemplate
+ 28  29  36  27  34  28  29  31  28  30  0.979974    294/300     NonOverlappingTemplate
+ 26  42  29  24  38  31  29  27  30  24  0.329332    294/300     NonOverlappingTemplate
+ 30  28  18  44  26  25  31  38  37  23  0.032203    294/300     NonOverlappingTemplate
+ 30  34  35  22  20  37  28  42  20  32  0.050845    297/300     NonOverlappingTemplate
+ 31  37  27  37  30  28  23  20  32  35  0.378138    295/300     NonOverlappingTemplate
+ 30  34  26  39  27  31  34  31  23  25  0.623240    296/300     NonOverlappingTemplate
+ 35  22  26  23  34  28  31  34  31  36  0.574903    299/300     NonOverlappingTemplate
+ 26  25  33  39  24  29  37  23  34  30  0.401199    296/300     NonOverlappingTemplate
+ 34  30  23  32  31  25  33  29  29  34  0.906970    296/300     NonOverlappingTemplate
+ 30  27  30  28  30  35  34  30  30  26  0.985035    296/300     NonOverlappingTemplate
+ 28  23  36  32  25  31  30  38  32  25  0.630178    298/300     NonOverlappingTemplate
+ 31  41  22  28  37  25  39  22  29  26  0.115387    297/300     NonOverlappingTemplate
+ 27  25  38  31  23  28  25  44  28  31  0.181557    297/300     NonOverlappingTemplate
+ 32  32  29  38  24  16  29  27  41  32  0.100508    296/300     NonOverlappingTemplate
+ 33  31  28  32  27  34  32  29  21  33  0.867692    298/300     NonOverlappingTemplate
+ 42  36  35  26  31  39  22  19  24  26  0.035174    295/300     NonOverlappingTemplate
+ 38  44  31  22  24  27  26  32  31  25  0.127148    298/300     NonOverlappingTemplate
+ 24  26  30  30  28  26  31  36  35  34  0.834308    299/300     NonOverlappingTemplate
+ 39  31  24  23  28  31  36  26  33  29  0.554420    294/300     NonOverlappingTemplate
+ 28  35  30  28  32  37  27  26  32  25  0.862344    297/300     NonOverlappingTemplate
+ 39  26  24  33  29  32  25  30  30  32  0.753185    297/300     NonOverlappingTemplate
+ 30  24  34  35  31  33  31  29  27  26  0.924076    295/300     NonOverlappingTemplate
+ 29  25  26  38  37  33  35  23  28  26  0.474986    295/300     NonOverlappingTemplate
+ 41  27  28  33  30  23  37  32  22  27  0.304126    298/300     NonOverlappingTemplate
+ 26  26  37  29  24  26  35  37  24  36  0.407091    296/300     NonOverlappingTemplate
+ 38  21  33  25  32  29  30  29  41  22  0.195163    295/300     NonOverlappingTemplate
+ 28  27  36  36  27  36  26  31  21  32  0.561227    297/300     NonOverlappingTemplate
+ 28  34  27  28  27  35  31  34  25  31  0.931952    296/300     NonOverlappingTemplate
+ 39  25  26  33  33  35  24  35  19  31  0.236810    296/300     NonOverlappingTemplate
+ 39  33  27  28  28  26  27  36  26  30  0.726503    296/300     NonOverlappingTemplate
+ 32  26  34  32  28  30  25  27  30  36  0.924076    297/300     NonOverlappingTemplate
+ 31  26  21  32  25  32  30  38  35  30  0.602458    297/300     NonOverlappingTemplate
+ 29  35  24  41  29  28  38  30  15  31  0.068287    296/300     NonOverlappingTemplate
+ 26  36  32  26  30  33  29  37  22  29  0.685579    299/300     NonOverlappingTemplate
+ 35  26  31  30  25  22  33  37  30  31  0.706149    296/300     NonOverlappingTemplate
+ 31  28  39  32  37  28  28  23  28  26  0.616305    297/300     NonOverlappingTemplate
+ 30  27  23  36  32  26  41  22  30  33  0.329332    296/300     NonOverlappingTemplate
+ 35  26  26  21  34  28  30  31  41  28  0.395358    298/300     NonOverlappingTemplate
+ 22  28  34  34  31  29  27  28  32  35  0.851383    297/300     NonOverlappingTemplate
+ 27  24  36  34  38  34  29  27  27  24  0.561227    299/300     NonOverlappingTemplate
+ 26  22  35  31  30  32  30  29  29  36  0.840081    298/300     NonOverlappingTemplate
+ 36  32  34  25  22  33  30  26  32  30  0.759756    297/300     NonOverlappingTemplate
+ 23  27  29  30  36  32  30  30  34  29  0.919967    299/300     NonOverlappingTemplate
+ 19  35  28  30  39  30  27  31  33  28  0.487885    299/300     NonOverlappingTemplate
+ 36  27  38  22  23  28  29  30  23  44  0.072663    296/300     NonOverlappingTemplate
+ 26  35  37  34  28  21  32  26  28  33  0.588652    297/300     NonOverlappingTemplate
+ 34  29  31  24  30  34  27  41  21  29  0.401199    297/300     NonOverlappingTemplate
+ 32  38  22  25  35  37  30  27  27  27  0.474986    297/300     NonOverlappingTemplate
+ 27  29  35  33  31  29  28  26  36  26  0.915745    295/300     NonOverlappingTemplate
+ 30  29  30  29  37  30  34  28  26  27  0.955835    297/300     NonOverlappingTemplate
+ 27  22  32  33  30  37  42  21  29  27  0.195163    298/300     NonOverlappingTemplate
+ 39  31  31  32  29  26  34  32  19  27  0.487885    298/300     NonOverlappingTemplate
+ 19  26  27  35  37  32  29  34  29  32  0.514124    297/300     NonOverlappingTemplate
+ 33  29  27  23  32  27  29  33  30  37  0.862344    293/300     NonOverlappingTemplate
+ 33  35  28  34  27  37  23  29  26  28  0.733228    295/300     NonOverlappingTemplate
+ 34  22  33  38  28  33  21  30  32  29  0.494392    295/300     NonOverlappingTemplate
+ 29  37  28  37  25  30  24  26  32  32  0.712961    298/300     NonOverlappingTemplate
+ 30  26  27  41  38  29  27  31  26  25  0.462245    298/300     NonOverlappingTemplate
+ 35  26  23  31  28  38  38  22  31  28  0.372502    295/300     NonOverlappingTemplate
+ 28  29  29  38  31  26  32  33  25  29  0.897763    295/300     NonOverlappingTemplate
+ 35  27  39  23  25  29  26  38  31  27  0.407091    297/300     NonOverlappingTemplate
+ 23  32  39  25  34  28  29  35  31  24  0.527442    299/300     NonOverlappingTemplate
+ 28  32  45  29  28  21  30  26  28  33  0.236810    299/300     NonOverlappingTemplate
+ 29  32  38  31  23  38  33  16  40  20  0.020548    297/300     NonOverlappingTemplate
+ 32  27  37  32  27  29  31  42  25  18  0.162606    295/300     NonOverlappingTemplate
+ 30  31  18  33  25  23  28  38  43  31  0.077290    299/300     NonOverlappingTemplate
+ 30  24  37  26  24  35  33  21  34  36  0.339799    297/300     NonOverlappingTemplate
+ 32  26  26  28  44  25  38  34  25  22  0.110952    299/300     NonOverlappingTemplate
+ 36  26  26  26  33  28  34  27  30  34  0.867692    296/300     NonOverlappingTemplate
+ 36  35  29  36  32  33  27  28  23  21  0.487885    300/300     OverlappingTemplate
+ 49  20  30  31  18  33  32  32  27  28  0.011791    295/300     Universal
+ 35  30  34  40  29  32  26  23  31  20  0.319084    295/300     ApproximateEntropy
+ 20  20  11  17  21  19  19  29  22  19  0.381126    195/197     RandomExcursions
+ 20  15  20  27  19  15  18  19  24  20  0.680864    193/197     RandomExcursions
+ 15  17  21  15  21  26  18  21  20  23  0.734639    195/197     RandomExcursions
+ 21  22  23  19  18  19  23  13  19  20  0.885536    194/197     RandomExcursions
+ 24  13  25  17  20  30  24   8  19  17  0.020327    195/197     RandomExcursions
+ 26  16  19  20  17  20  23  19  27  10  0.222358    193/197     RandomExcursions
+ 23  25  19  15  21  19  17  22  15  21  0.786230    195/197     RandomExcursions
+ 20  17  23  16  13  23  19  14  32  20  0.103170    194/197     RandomExcursions
+ 17  20  24  30  11  26  11  19  21  18  0.041084    195/197     RandomExcursionsVariant
+ 17  18  27  23  20  20  18  16  18  20  0.815583    197/197     RandomExcursionsVariant
+ 20  18  16  25  18  16  19  21  19  25  0.825037    197/197     RandomExcursionsVariant
+ 19  15  20  18  27  24  14  16  21  23  0.487202    197/197     RandomExcursionsVariant
+ 14  18  22  21  22  22  19  21  22  16  0.900716    197/197     RandomExcursionsVariant
+ 18  14  18  22  20  22  27  20  20  16  0.702554    197/197     RandomExcursionsVariant
+ 15  15  22  16  23  23  24  28  16  15  0.261554    195/197     RandomExcursionsVariant
+ 16  19  15  25  18  22  11  30  21  20  0.131999    195/197     RandomExcursionsVariant
+ 18  18  21  22  19  22  18  20  19  20  0.997691    195/197     RandomExcursionsVariant
+ 23  17  17  29  17  17  25  19  22  11  0.177424    197/197     RandomExcursionsVariant
+ 18  15  13  21  21  24  28  24  11  22  0.124210    195/197     RandomExcursionsVariant
+ 19  20  19  20  25  18  16  18  23  19  0.945243    196/197     RandomExcursionsVariant
+ 24  25  20  15  11  22  20  19  23  18  0.447047    196/197     RandomExcursionsVariant
+ 25  24  20  17  10  21  17  19  22  22  0.427615    194/197     RandomExcursionsVariant
+ 25  20  17  18  29  14  26  17  16  15  0.167427    195/197     RandomExcursionsVariant
+ 21  25  24  25  24  12  13  21  13  19  0.153309    195/197     RandomExcursionsVariant
+ 22  27  28  24  19  14  17  13  12  21  0.074985    196/197     RandomExcursionsVariant
+ 21  24  23  29  19  23  20  11  13  14  0.088085    196/197     RandomExcursionsVariant
+ 24  31  34  30  29  26  39  34  29  24  0.657933    300/300     Serial
+ 22  23  41  28  28  33  36  25  28  36  0.228764    299/300     Serial
+ 33  27  27  28  28  33  31  27  32  34  0.981767    296/300     LinearComplexity
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+The minimum pass rate for each statistical test with the exception of the
+random excursion (variant) test is approximately = 291 for a
+sample size = 300 binary sequences.
+
+The minimum pass rate for the random excursion (variant) test
+is approximately = 190 for a sample size = 197 binary sequences.
+
+For further guidelines construct a probability table using the MAPLE program
+provided in the addendum section of the documentation.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

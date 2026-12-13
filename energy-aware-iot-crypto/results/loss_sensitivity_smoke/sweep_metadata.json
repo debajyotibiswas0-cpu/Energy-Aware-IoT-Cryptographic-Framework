@@ -1,0 +1,44 @@
+{
+  "experiment": "data_loss_ack_loss_sensitivity",
+  "created_utc": "2026-11-04T12:54:09.890749+00:00",
+  "configurations": 49,
+  "trials_per_configuration": 1,
+  "total_trials": 49,
+  "steps_per_trial": 2,
+  "devices": 25,
+  "payload_bytes": 128,
+  "offered_load_packets_per_second_per_device": 2.0,
+  "initial_normalized_energy": 1.0,
+  "data_loss_levels": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "ack_loss_levels": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "seed_start": 1001,
+  "seed_end": 1001,
+  "seed_policy": "Same trial seeds reused across all configurations",
+  "metrics": [
+    "delivery_ratio",
+    "ack_success_ratio",
+    "retransmissions",
+    "data_transmissions",
+    "data_receipts",
+    "ack_transmissions",
+    "normalized_energy_cost",
+    "mean_residual_energy",
+    "minimum_residual_energy"
+  ]
+}

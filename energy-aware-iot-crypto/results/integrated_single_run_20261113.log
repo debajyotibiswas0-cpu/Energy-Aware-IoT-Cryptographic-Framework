@@ -1,0 +1,47 @@
+Progress: 10/200 steps (5.0%), elapsed 179.1s
+Progress: 20/200 steps (10.0%), elapsed 344.2s
+Progress: 30/200 steps (15.0%), elapsed 535.3s
+Progress: 40/200 steps (20.0%), elapsed 720.8s
+Progress: 50/200 steps (25.0%), elapsed 930.6s
+Progress: 60/200 steps (30.0%), elapsed 1147.7s
+Progress: 70/200 steps (35.0%), elapsed 1333.5s
+Progress: 80/200 steps (40.0%), elapsed 1521.5s
+Progress: 90/200 steps (45.0%), elapsed 1696.5s
+Progress: 100/200 steps (50.0%), elapsed 1875.5s
+Progress: 110/200 steps (55.0%), elapsed 2075.5s
+Progress: 120/200 steps (60.0%), elapsed 2261.3s
+Progress: 130/200 steps (65.0%), elapsed 2454.0s
+Progress: 140/200 steps (70.0%), elapsed 2655.1s
+Progress: 150/200 steps (75.0%), elapsed 2863.6s
+Progress: 160/200 steps (80.0%), elapsed 3062.2s
+Progress: 170/200 steps (85.0%), elapsed 3276.1s
+Progress: 180/200 steps (90.0%), elapsed 3523.4s
+Progress: 190/200 steps (95.0%), elapsed 3826.0s
+Progress: 200/200 steps (100.0%), elapsed 4152.0s
+
+========== SINGLE-RUN SIMULATION COMPLETE ==========
+Run ID: 20261113T131634_395764Z
+Devices: 25
+Simulation steps: 200
+Seed: 1001
+Payload bytes: 128
+Offered load/device: 2.0 packets/s
+Data loss: 0.1
+ACK loss: 0.1
+Arrivals: 10050
+Encrypted packets: 10021
+Delivered packets: 10021
+Delivery ratio: 1.000000
+Data transmissions: 12355
+ACK transmissions: 11160
+Retransmissions: 2334
+Recovery attempts: 225
+Recovery work: 225
+Partial rekeys: 0
+Key updates: 249
+Total normalized energy cost: 2.1270970650
+Mean final normalized energy: 0.9149161174
+
+Output directory: /home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z
+=====================================================
+

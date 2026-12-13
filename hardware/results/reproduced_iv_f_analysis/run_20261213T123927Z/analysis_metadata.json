@@ -1,0 +1,14 @@
+{
+  "source_log": "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/IV_F_COMPUTATION_20261206_194749/esp32_firmware.log",
+  "source_log_sha256": "4ecfc9aec4a84f0b98179b2cf2c1c2254b540774f6314daf0e4987eae3711888",
+  "analysis_source_sha256": "32a343a96be78b79c984f2b81fd66144901d63cf436d7f4299b6b0ae1860710f",
+  "measurement_scope": "computation_only_fixture",
+  "iv_f_batch_observations": 120,
+  "iv_f_campaign_summaries": 4,
+  "iv_f_complete_campaigns": 4,
+  "verified_executions": 12000,
+  "total_reconstructed_epochs": 27000,
+  "physical_energy_measurement_enabled": 0,
+  "physical_energy_measurement_valid": 0,
+  "live_session_commitment": 0
+}

@@ -1,0 +1,24 @@
+{
+  "campaign_id": "3311ce083fa379da5dc5a29a6f74c4d6db5da5a49b32bda223e65cda328df6e9",
+  "configured_residual_energy": 0.2,
+  "controlled_energy_percent": 20,
+  "controlled_run_id": 9978,
+  "controller_input_verified": false,
+  "device_id": "DEVICE_01",
+  "energy_input_source": "controlled",
+  "expected_controller_mode": "LOW",
+  "experimental_acceptance": false,
+  "firmware_source_attested": false,
+  "input_sha256": {
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/LOW_COMPLETE_20261206_181835/controlled_server_events.jsonl": "f1bb430e7227e2411a64fdb4fde8992abf61360c9435ba672377147e9b0786d3",
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/LOW_COMPLETE_20261206_181835/esp32_firmware.log": "21e5aef3fe368270821d0c5bb8acaebb50c54085db3528cbb5042d8fb4afb0c2",
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/LOW_COMPLETE_20261206_181835/server_experiment_manifest.json": "ac7634fb21e10c7168d9370bf5f0f605404796c75b08731622233d33757a451f"
+  },
+  "performance_measurement_valid": false,
+  "physical_energy_measurement_enabled": false,
+  "physical_energy_measurement_valid": false,
+  "protocol_execution_valid": false,
+  "schema_version": 1,
+  "startup_manifest_correspondence_valid": true,
+  "startup_source_line": 55
+}

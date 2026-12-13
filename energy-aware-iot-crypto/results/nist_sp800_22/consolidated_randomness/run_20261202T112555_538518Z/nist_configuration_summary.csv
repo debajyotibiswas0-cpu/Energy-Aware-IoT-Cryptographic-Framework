@@ -1,0 +1,4 @@
+configuration,sequences,bits_per_sequence,total_bits,significance_level,uniformity_threshold,statistical_categories,statistical_series,unflagged_series,flagged_series,unflagged_series_percentage,uniformity_flagged_series,proportion_flagged_series,passing_outcomes,applicable_outcomes,inapplicable_outcomes,pooled_pass_proportion,mean_series_pass_proportion,minimum_uniformity_p_value,eligible_excursion_sequences
+raw_hmac_drbg,300,1000000,300000000,0.01,0.0001,15,188,188,0,100.0,0,0,53148,53722,2678,0.9893153642827892,0.9894240738740685,0.004743,197
+hybrid_without_whitening,300,1000000,300000000,0.01,0.0001,15,188,187,1,99.46808510638297,1,0,52875,53410,2990,0.9899831492229919,0.9901614912785126,2.5e-05,185
+hybrid_with_whitening,300,1000000,300000000,0.01,0.0001,15,188,188,0,100.0,0,0,53043,53592,2808,0.989755933721451,0.9897473404255319,0.011532,192

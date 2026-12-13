@@ -1,0 +1,10 @@
+{
+  "ack_loss_probability": 0.1,
+  "case_id": "energy_cost_high_cost",
+  "data_loss_probability": 0.1,
+  "energy_cost_multiplier": 2.0,
+  "energy_sensitivity": "high_cost",
+  "initial_normalized_energy": 1.0,
+  "offered_load_packets_per_second_per_device": 3.0,
+  "payload_bytes": 128
+}

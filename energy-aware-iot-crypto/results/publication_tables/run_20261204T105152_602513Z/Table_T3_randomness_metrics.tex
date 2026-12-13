@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\caption{Sequence-level randomness metrics with 99\% Student-t confidence intervals}
+\label{tab:randomness_metrics}
+\footnotesize
+\begin{tabular}{llrrr}
+\hline
+Configuration & Metric & Mean & SD & 99\% CI \\
+\hline
+HMAC-DRBG & Normalized entropy & 0.9999992240 & 9.606914e-07 & [0.9999990802, 0.9999993677] \\
+HMAC-DRBG & Absolute lag-1 autocorrelation & 0.0007996727 & 6.368766e-04 & [0.0007043509, 0.0008949944] \\
+HMAC-DRBG & Composite randomness score & 0.9991995513 & 6.368931e-04 & [0.9991042271, 0.9992948755] \\
+Hybrid without whitening & Normalized entropy & 0.9999993929 & 7.951621e-07 & [0.9999992739, 0.9999995119] \\
+Hybrid without whitening & Absolute lag-1 autocorrelation & 0.0007952697 & 5.526425e-04 & [0.0007125553, 0.0008779841] \\
+Hybrid without whitening & Composite randomness score & 0.9992041232 & 5.526509e-04 & [0.9991214075, 0.9992868388] \\
+Hybrid with whitening & Normalized entropy & 0.9999992383 & 9.907626e-07 & [0.9999990900, 0.9999993866] \\
+Hybrid with whitening & Absolute lag-1 autocorrelation & 0.0007607613 & 6.127231e-04 & [0.0006690546, 0.0008524679] \\
+Hybrid with whitening & Composite randomness score & 0.9992384770 & 6.127284e-04 & [0.9991467696, 0.9993301845] \\
+\hline
+\end{tabular}
+\end{table*}

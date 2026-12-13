@@ -1,0 +1,4 @@
+Configuration,Sequences,Unflagged,Flagged,Excursion eligible,Pooled pass (%),Min. uniformity p
+HMAC-DRBG,300,188,0,197,98.931536,0.004743
+Hybrid without whitening,300,187,1,185,98.998315,2.5e-05
+Hybrid with whitening,300,188,0,192,98.975593,0.011532

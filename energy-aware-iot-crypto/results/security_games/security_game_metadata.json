@@ -1,0 +1,30 @@
+{
+  "command_line": [
+    "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/src/energy_aware_iot_crypto/experiments/security_games.py",
+    "--trials",
+    "300",
+    "--output-dir",
+    "results/security_games"
+  ],
+  "confidence_interval": "two-sided 99% Wilson score interval",
+  "configuration_file": "config/controller_parameters.yaml",
+  "configuration_sha256": "5b5cbbcaeec54bb76734ff27c836b6e49ba2c00647bbb6bcb5d2095f451cb238",
+  "configured_seed_end": 1300,
+  "experiment": "EA-IoT empirical security games",
+  "experiment_type": "implementation-level empirical diagnostics; not formal cryptographic proofs",
+  "generated_utc": "2026-11-04T11:12:37Z",
+  "machine": "x86_64",
+  "number_of_games": 9,
+  "package_versions": {
+    "PyYAML": "5.3.1",
+    "cryptography": "36.0.2"
+  },
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "python_implementation": "CPython",
+  "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "random_seed_end": 1300,
+  "random_seed_start": 1001,
+  "security_games_source": "src/energy_aware_iot_crypto/experiments/security_games.py",
+  "security_games_source_sha256": "d16367287760741d0ead86d34c31ba0f2d6056d067387e9eaee83e5b7989ba19",
+  "trials_per_game": 300
+}

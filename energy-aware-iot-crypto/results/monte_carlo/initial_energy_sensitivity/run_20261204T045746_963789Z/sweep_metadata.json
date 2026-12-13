@@ -1,0 +1,470 @@
+{
+  "confidence_interval_method": "Two-sided Student t interval for trial-level means",
+  "confidence_level": 0.99,
+  "configuration": {
+    "cryptography": {
+      "application_protection": {
+        "authentication_tag_bits": 128,
+        "cipher": "ChaCha20-Poly1305",
+        "nonce_bits": 96,
+        "payload_is_whitened": false
+      },
+      "auxiliary_generator": {
+        "algorithm": "TinyMT32-XorShift32",
+        "output_combination": "XOR",
+        "output_length_bits": 32,
+        "tinymt32": {
+          "mat1": "0x8F7011EE",
+          "mat2": "0xFC78FF1F",
+          "tmat": "0x3793FDFF"
+        },
+        "update_order": [
+          "TinyMT32 transition and output",
+          "XorShift32 transition and output",
+          "XOR corresponding 32-bit outputs"
+        ],
+        "xorshift_shifts": [
+          13,
+          17,
+          5
+        ]
+      },
+      "drbg": {
+        "algorithm": "HMAC-DRBG",
+        "hash_function": "SHA-256",
+        "output_length_bits": 256
+      },
+      "hash_function": "SHA-256",
+      "hash_output_bits": 256,
+      "key_derivation": {
+        "algorithm": "HKDF-SHA256",
+        "output_key_length_bits": 256
+      },
+      "keys": {
+        "conditioning_key_bits": 256,
+        "session_key_bits": 256,
+        "synchronization_key_bits": 256,
+        "temporary_key_material_bits": 256,
+        "whitening_key_bits": 256
+      },
+      "security_strength_bits": 256,
+      "session_binding": {
+        "hash_function": "SHA-256",
+        "label": "SESSION-BIND"
+      },
+      "synchronization": {
+        "nonce_bits": 96
+      },
+      "whitening": {
+        "cipher": "AES-CTR",
+        "counter_block_index_bits": 64,
+        "counter_byte_order": "big-endian",
+        "counter_epoch_bits": 64,
+        "decision_key": "K_white",
+        "decision_message": "WHITEN || ID_i || epoch",
+        "decision_truncation_bits": 32,
+        "half_probability_threshold": 2147483648,
+        "probabilities": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      }
+    },
+    "energy": {
+      "lower_threshold": 0.3,
+      "model": {
+        "communication": {
+          "ack_plaintext_bytes": 8,
+          "ack_wire_bytes": 24,
+          "data_authentication_tag_bytes": 16,
+          "reception_fixed_per_successful_packet": 4e-05,
+          "reception_per_byte": 1.5e-08,
+          "transmission_fixed_per_attempt": 5e-05,
+          "transmission_per_byte": 2e-08
+        },
+        "computation": {
+          "aead_per_byte": 1e-08,
+          "aes_whitening_per_key_update_when_enabled": 1.5e-05,
+          "auxiliary_generator_per_key_update": 1e-05,
+          "drbg_per_key_update": 2e-05,
+          "hkdf_per_key_update": 2e-05,
+          "partial_rekey_per_transaction": 0.0001,
+          "recovery_authentication_per_attempt": 1e-05,
+          "recovery_step_per_epoch": 2e-05
+        },
+        "control": {
+          "per_device_controller_update": 1e-05
+        },
+        "reference_energy": 1.0,
+        "sensitivity_multipliers": {
+          "high_cost": 2.0,
+          "low_cost": 0.5,
+          "nominal_cost": 1.0
+        },
+        "type": "normalized_simulation_cost",
+        "unit": "fraction_of_reference_energy",
+        "values_are": "explicit_simulation_assumptions_not_paper_measurements"
+      },
+      "upper_threshold": 0.7
+    },
+    "identities": {
+      "control_center_id": "CONTROL_CENTER_01",
+      "control_center_identity_encoding": "UTF-8",
+      "device_identity_encoding": "UTF-8"
+    },
+    "operating_modes": {
+      "high": {
+        "key_update_interval_steps": 10,
+        "maximum_recovery_depth": 10,
+        "transmission_frequency_packets_per_second": 5,
+        "whitening_probability": 1.0
+      },
+      "low": {
+        "key_update_interval_steps": 40,
+        "maximum_recovery_depth": 3,
+        "transmission_frequency_packets_per_second": 1,
+        "whitening_probability": 0.0
+      },
+      "medium": {
+        "key_update_interval_steps": 20,
+        "maximum_recovery_depth": 6,
+        "transmission_frequency_packets_per_second": 2,
+        "whitening_probability": 0.5
+      }
+    },
+    "recovery": {
+      "maximum_ack_recovery_attempts": 3,
+      "maximum_attempts_per_control_interval": 5,
+      "maximum_partial_rekeys_per_control_interval": 1,
+      "maximum_retransmissions_per_packet": 3
+    },
+    "simulation": {
+      "controller_interval_steps": 10,
+      "environment": "Google Colab",
+      "initial_normalized_energy": 1.0,
+      "monte_carlo_trials": 300,
+      "number_of_devices": 25,
+      "python_version": "3.10",
+      "random_seed_end": 1300,
+      "random_seed_start": 1001,
+      "significance_level": 0.01,
+      "time_step_seconds": 1,
+      "time_steps": 200
+    },
+    "traffic": {
+      "ack_loss_probabilities": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "offered_load_packets_per_second": {
+        "maximum": 5.0,
+        "minimum": 0.5
+      },
+      "offered_load_scenarios_packets_per_second": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "packet_loss_probabilities": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "payload_sizes_bytes": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "traffic_threshold_packets_per_second": 2.0
+    }
+  },
+  "configuration_path": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/config/controller_parameters.yaml",
+  "configuration_sha256": "b7cbfdebcc021aeb6d103dea414dc7e925a7c5252adbc91ff3915a926c5bf2c4",
+  "configurations": 10,
+  "controller_interval_steps": 10,
+  "counter_store_policy": "Fresh temporary SQLite database per trial",
+  "created_utc": "2026-12-04T04:57:47.114840+00:00",
+  "devices": 25,
+  "energy_units": "normalized",
+  "experiment": "initial_energy_sensitivity",
+  "mode_attribution": "Effective mode at beginning of device-step",
+  "output_directory": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/monte_carlo/initial_energy_sensitivity/run_20261204T045746_963789Z",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "python_executable": "/usr/bin/python3",
+  "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "record_energy_trajectory": false,
+  "recovery_probability_definition": {
+    "acknowledgement_policy": "Receiver recovery success does not require subsequent ACK delivery",
+    "aggregation_method": "Arithmetic mean of valid trial-level recovery success probabilities",
+    "aggregation_scope": "conditional_on_recovery_attempt",
+    "confidence_interval_clipping": false,
+    "confidence_interval_method": "Two-sided Student t interval using valid trial count and configured significance level",
+    "conservation_rule": "recovery_attempts = recovery_successes + recovery_failures",
+    "count_fields": [
+      "recovery_attempts",
+      "recovery_successes",
+      "recovery_failures"
+    ],
+    "denominator": "Initiated synchronization recovery authentication attempts",
+    "excluded_events": [
+      "Data lost before receiver recovery initiation",
+      "Recovery deferred before authentication",
+      "Same-epoch packet processing",
+      "ACK-only recovery"
+    ],
+    "failure_definition": "Initiated recovery attempt without successful bounded receiver recovery",
+    "formula": "recovery_successes / recovery_attempts",
+    "metric": "recovery_success_probability",
+    "mode_attribution": "Effective operating mode at beginning of device-step",
+    "mode_reporting": "Recovery counts and event rates per device-step; not mode-specific recovery success probabilities",
+    "no_valid_trials_policy": "All probability statistics remain undefined",
+    "numerator": "Successful authenticated bounded receiver recovery commits, including single-epoch recovery",
+    "partial_rekey_policy": "Partial rekey events are accounted separately and are not bounded recovery successes",
+    "single_valid_trial_policy": "Report mean; sample deviation, standard error and confidence interval remain undefined",
+    "trial_weighting": "equal",
+    "undefined_value": null,
+    "undefined_when": "recovery_attempts == 0",
+    "zero_attempt_trial_policy": "Exclude from probability aggregation; retain in unconditional count aggregation"
+  },
+  "requested_total_trials": 300,
+  "requested_trajectory_records": 0,
+  "requested_trajectory_summary_records": 0,
+  "scenarios": [
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p1",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.1,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p2",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.2,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p3",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.3,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p4",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.4,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p5",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.5,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p6",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.6,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p7",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.7,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p8",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.8,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_0p9",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 0.9,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    },
+    {
+      "ack_loss": 0.1,
+      "case_id": "initial_energy_1p0",
+      "data_loss": 0.1,
+      "energy_sensitivity": "nominal_cost",
+      "initial_energy": 1.0,
+      "offered_load": 3.0,
+      "payload_bytes": 128
+    }
+  ],
+  "schema_version": 1,
+  "seed_end": 1030,
+  "seed_policy": "Same seed schedule reused across configurations",
+  "seed_start": 1001,
+  "significance_level": 0.01,
+  "source_file_sha256": {
+    "config/controller_parameters.yaml": "b7cbfdebcc021aeb6d103dea414dc7e925a7c5252adbc91ff3915a926c5bf2c4",
+    "scripts/analyze_loss_factorial.py": "99b3c3de9f058a66c319c27303a28ccd448b07a4df9127ac257f28861de34cf6",
+    "scripts/analyze_loss_marginal_effects.py": "885112b0e838717a97f2e41ca6b35a6e45b2937a58150e07532b46a4e133938e",
+    "scripts/plot_loss_marginal_effects.py": "5c86640aafdc96f9206b03c8ba2003950b433976d54042bbdd79528b759f1a73",
+    "scripts/plot_loss_sensitivity.py": "af4aeb8389bd021e41717f632a49a227121eda120bd2f3da08c1a40d713a5d07",
+    "scripts/run_energy_cost_sensitivity.py": "1432ccfe9a41c7733b8f2b2e5e126628ea05ab00797ec8dbc6e4e8a49706f4f0",
+    "scripts/run_initial_energy_sensitivity.py": "6cf4a4edb557fc807e87848d1c1602afd9bffb08afa87478665e0a9e30b11330",
+    "scripts/run_loss_sensitivity.py": "1ec9a2f3857cb9172f7b8c26d7cc34333e91319dd7e5b0a49198ce9a59fcd7b6",
+    "scripts/run_offered_load_sensitivity.py": "bc245d688c069c236aed0f832c63f0c326a7b67177402293d27a1341943e35c4",
+    "scripts/run_payload_sensitivity.py": "08d75b0320f90cd9aa6f9e3ce1d5d9356f162b9a683b82d7efe9ffc87542b765",
+    "scripts/run_recovery_energy.py": "b41396c4969433c1cebd04cfa35456332a5f493fd653e003cbc2f2d01301d85f",
+    "scripts/run_runtime_energy.py": "ae8a9fd56a3914c0be35e6e9a9f8a120d75776b1e874043163fdbe7b9056c5e1",
+    "src/energy_aware_iot_crypto/control_server/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/control_server/control_protocol.py": "4bdf527320905537f9d6a8194fa278d0f40c64e28c08763e851d89da4eb1f77e",
+    "src/energy_aware_iot_crypto/control_server/recovery_manager.py": "63c779410eba905c44718ccacbe9704792b913dca8b3993e663bc633ece2d921",
+    "src/energy_aware_iot_crypto/control_server/rekey_manager.py": "802d42bc8f9732c876a33b4fa102a7f484d3ddfa6d84259ee95a68a28afa3089",
+    "src/energy_aware_iot_crypto/controller/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/controller/policy.py": "a15219f6bb206d7905e87adac44fa478b7e141dfd11bc467a9fdfe664bc86a14",
+    "src/energy_aware_iot_crypto/crypto/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/crypto/ack.py": "e41ccda64a15d4e4a3eaca9cbd12f7e5d741b6e5a3f2496b72455246367f49c0",
+    "src/energy_aware_iot_crypto/crypto/aead.py": "9019096fefd283d5faf9f03f7ce7ad0e55ec760dbafa36da28999e8ce8b7ad9e",
+    "src/energy_aware_iot_crypto/crypto/auxiliary_generator.py": "62d5b9f9aabfd0696d8dd80252e0a6e4bda8dd77f868a6163080ba1d4985f24c",
+    "src/energy_aware_iot_crypto/crypto/bootstrap.py": "5f6b2562a539173e3ee1b92d9810388a5fae050d613dc6d9b75b60c203f44afb",
+    "src/energy_aware_iot_crypto/crypto/control_keys.py": "e00e251eb395e41c56cfa48a61eb428098acf63743e1398335df5417e777904e",
+    "src/energy_aware_iot_crypto/crypto/hmac_drbg.py": "e4205e6e1f3dc228eeebf9ff995108e0912f789ae4e35aafca7f798b35a765aa",
+    "src/energy_aware_iot_crypto/crypto/key_derivation.py": "65b9262e522907972e395fa20f1bfd38fdc1195754f75fa5f2e69969fa7ee11e",
+    "src/energy_aware_iot_crypto/crypto/key_evolution.py": "9d8b11301fdf98bb24b4696387faa744bcb5eafdef7c9f5bf6a1c361785b671f",
+    "src/energy_aware_iot_crypto/crypto/partial_rekey.py": "6fb284de36b90a9e5c55ea23266985008fab450571be5dbe78fa2c9352b84a48",
+    "src/energy_aware_iot_crypto/crypto/persistence_keys.py": "ca1449ae96812d710f08b1fcd2ff3a98d9f7b0be8133876cb781f7ea8a328719",
+    "src/energy_aware_iot_crypto/crypto/session_resumption.py": "2a4f82a36662794f6c1eaa5ce0c04622a04f0ef61a7a8cbde910b2cd514a5518",
+    "src/energy_aware_iot_crypto/crypto/state_conditioning.py": "4c9c3ef375112d68ebd4fc98b511fbb579f29da045264b9aa7f1f2c467f9c56c",
+    "src/energy_aware_iot_crypto/crypto/synchronization.py": "4041c776cb9ffd125591e880eff06537eb9476ea9cc11215ecdb424f57ab8058",
+    "src/energy_aware_iot_crypto/device/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/device/checkpoint_store.py": "e8150887300a4addf90bd657b08d51ac20637117adbf0d7692682de188bcd159",
+    "src/energy_aware_iot_crypto/device/control_client.py": "64b31196d1bfd4a4763d271b743e5ce67f2bb2f2b849d88d770532dbf104bb81",
+    "src/energy_aware_iot_crypto/device/device_checkpoint.py": "4ef64ddbc7516e86486e2d93185976a2aeb576a88f4f0e259cfc32f2eb2e6976",
+    "src/energy_aware_iot_crypto/device/iot_device.py": "de803b02eee14c2591a49d87de7f8f67630ab5d7be64e42fd0db597f9e69792c",
+    "src/energy_aware_iot_crypto/device/key_manager.py": "d6b2cad6acf8cdde83697950d1291c38515d64a4e2aa2fb3bac8f9b5b22ac339",
+    "src/energy_aware_iot_crypto/device/recovery.py": "d4f112d8ae0c6c64d222c0590df1dde52e93ee43ac30ef5e3f0a3a8afbfe9862",
+    "src/energy_aware_iot_crypto/device/rekey_client.py": "0d788fcbd3fe00e681227ada440e9e20701bfaca4bfc6f9b55606e700dd05859",
+    "src/energy_aware_iot_crypto/device/state_generator.py": "4caed1d88d08bfcc03d3d1dc1209acaeef266a230a31494fd02b75e765a0a181",
+    "src/energy_aware_iot_crypto/device/whitening.py": "ff55301cd37f4f826569d8f7600c8269f80cdf2a253671e09038ac767310c6a1",
+    "src/energy_aware_iot_crypto/energy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/energy/cost_model.py": "26390a0ee9cd8f2630484c849a48885c6d34951bda038d40db9a28fc100c5676",
+    "src/energy_aware_iot_crypto/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/experiments/monte_carlo.py": "320d46cf265f75a8b025289afc9476d089ffa2bb6654bde1b0077250a78ffd1c",
+    "src/energy_aware_iot_crypto/experiments/nist_hybrid_sequence_export.py": "7040b7dc9afd9e11805e442a6e44bc82d695deb465dd3faa6386a757c3cd4eb3",
+    "src/energy_aware_iot_crypto/experiments/nist_sequence_export.py": "d5b1230394098c99468138d63ae08d838a1c642026ea4072a140035ccccc207a",
+    "src/energy_aware_iot_crypto/experiments/recovery_energy.py": "c238bfa35a39d80e992ff25449276b8f1511ccf3c7a7fcbf7a07efe503688c6d",
+    "src/energy_aware_iot_crypto/experiments/reporting_coverage.py": "8df3cc3d2a6c19d4126494211d2368032b7b46864f02797084e4f69f406904c9",
+    "src/energy_aware_iot_crypto/experiments/reporting_fleet.py": "4f0219d8ec358c57e8de41f2aa3188869a702b79dab8ce8b86b8c359e8b8b4a1",
+    "src/energy_aware_iot_crypto/experiments/reporting_io.py": "20963a679c1c0d283538458145b2d3a8586d9ee2c3a68f2563c6bb8784e7e129",
+    "src/energy_aware_iot_crypto/experiments/reporting_mode.py": "b55618d788062ecf42c8d5e17def979d8bcd6038a5cf6d65df5999921ca841ab",
+    "src/energy_aware_iot_crypto/experiments/reporting_recovery.py": "1a77a8b822f3f2ff547bf0ff15d23c046027263040e5d3a26eb49ea9cb08e5e1",
+    "src/energy_aware_iot_crypto/experiments/reporting_statistics.py": "4a9d57f0bec9855afc668264871da4e6ba922d18e0e29c5fe3d4b5977c1bb965",
+    "src/energy_aware_iot_crypto/experiments/reporting_trajectory.py": "b429e09227a7e728d81a0e1ef2907fbeef85d7a96d2483542fcc6f1dba87096a",
+    "src/energy_aware_iot_crypto/experiments/security_games.py": "edc875bea6937400618825adc3135d9769227e5f5618c29b1fea5125ac36e14e",
+    "src/energy_aware_iot_crypto/experiments/security_games_before_auth_interpretation_refinement_20261116_103958.py": "f8bfcf2ff4755d8fe3ac28d46eae4c537c1421e751ee2c6fea0fea2a21146154",
+    "src/energy_aware_iot_crypto/experiments/security_games_before_reporting_label_corrections_20261116_103826.py": "1fcbddde868bbd073076cbf333917820a77c0d5d48485039a461a750e7f4259c",
+    "src/energy_aware_iot_crypto/experiments/security_games_before_security_correction_20261116_102741.py": "e6f3426c1ee503d2ca25019edbf5538447888f7e00ff586cb6e922d48d6ea4d8",
+    "src/energy_aware_iot_crypto/experiments/security_games_before_state_consistency_check_20261116_103204.py": "88eb095b9b02e2a8453e49e38816654d43eea1ecf5148a7ac285dff9c4d1147d",
+    "src/energy_aware_iot_crypto/experiments/sensitivity_runner.py": "e6cac8bb86d0dfe028d6178c578efb0094e4a96c8a0397d217d39e9c4acc16df",
+    "src/energy_aware_iot_crypto/experiments/single_run.py": "d307ff1184f73ef1b39c055dafdec7a3d7794416c6ecf9555a3232285d974441",
+    "src/energy_aware_iot_crypto/experiments/trajectory_statistics.py": "e1800ccb477a836402919d69619cd76e1b4a9267024badbcdd31d11cf69fdb8f",
+    "src/energy_aware_iot_crypto/network/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/network/receiver.py": "d2b186900a39095260f9e06275804359b1f300d6fceaff4737ef19e8eecb6e51",
+    "src/energy_aware_iot_crypto/network/receiver_checkpoint.py": "cae150628991b9670bf2a974f48d00c12bc8a980e20428d21735af2ac119c15a",
+    "src/energy_aware_iot_crypto/network/transport.py": "485123c020a620ce604bf99f3f4438775fa49edd5758e2ffae294a1d131fe6fe",
+    "src/energy_aware_iot_crypto/protocol/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/protocol/messages.py": "28e7c7f76087d95cea477aa57f1271f344b02fe5da3ab9bdfa2047c07d0d9f9c",
+    "src/energy_aware_iot_crypto/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/energy_aware_iot_crypto/simulation/configuration.py": "fc86560dfe592ed64ce75ac9403159dddc6f688da98127fec9ef48c6a2ad9b75",
+    "src/energy_aware_iot_crypto/simulation/energy_accounting.py": "e03a8e3f4031b45048453b54ef395f15dfbb4fa4a8bf9a8959758a5addb8e161",
+    "src/energy_aware_iot_crypto/simulation/engine.py": "e5d75d33fb96e6231768e0eab9a53118ad1fa6dd29bc4693ab9cfc7792bffa97",
+    "src/energy_aware_iot_crypto/simulation/fleet.py": "6b18f8405a1dd8b0d0962d85fbbc3740d5d224dd28e9a2418b79ae3ba5ad754f",
+    "src/energy_aware_iot_crypto/simulation/scheduler.py": "d1bd985fa56e64ba02dc9e1cea2f67746d5aeafa3eeefe9323f9a6b615f9eada"
+  },
+  "standard_deviation_method": "sample",
+  "steps_per_trial": 200,
+  "time_step_seconds": 1.0,
+  "trajectory_aggregation_method": null,
+  "trajectory_confidence_interval_scope": null,
+  "trajectory_metrics": [],
+  "trajectory_records_per_trial": 0,
+  "trajectory_summary_records_per_case": 0,
+  "trial_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030
+  ],
+  "trials_per_configuration": 30,
+  "undefined_rate_policy": "Null; excluded from conditional aggregation"
+}

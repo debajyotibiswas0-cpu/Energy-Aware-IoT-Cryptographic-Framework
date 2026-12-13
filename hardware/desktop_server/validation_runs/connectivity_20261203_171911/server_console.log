@@ -1,0 +1,716 @@
+2026-12-03 17:19:15,460 INFO Persistent IV-E controller interval: 10 seconds
+2026-12-03 17:19:15,460 INFO Experimental UDP endpoint: 192.0.2.1:8766
+2026-12-03 17:19:15,460 INFO Experimental UDP parameters: {'udp_port': 8766, 'payload_bytes': 128, 'loss_percent': 0, 'seed': 1001}
+2026-12-03 17:19:15,460 INFO Control server listening on 192.0.2.1:8765
+2026-12-03 17:19:15,460 INFO Provisioned device IDs: DEVICE_01, DEVICE_02, DEVICE_03, DEVICE_04
+2026-12-03 17:19:15,460 INFO Connected devices: 0/4 []
+2026-12-03 17:19:15,841 INFO TCP connection from ('192.0.2.2', 55556)
+2026-12-03 17:19:15,842 INFO DEVICE_01 controller synchronization: None -> UNSYNC (new connection requires authenticated reconciliation)
+2026-12-03 17:19:16,056 INFO DEVICE_01 completed IV-A registration
+2026-12-03 17:19:17,192 INFO DEVICE_01 completed IV-A M_req/M_res exchange
+2026-12-03 17:19:17,193 INFO DEVICE_01 registered experimental UDP session
+2026-12-03 17:19:25,469 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:19:35,480 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:19:45,489 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:19:55,498 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:05,505 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:15,509 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:25,517 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:35,527 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:45,537 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:20:55,545 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:05,553 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:15,561 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:25,571 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:35,581 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:45,592 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:21:55,601 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:05,612 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:15,621 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:25,629 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:35,639 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:45,649 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:22:55,657 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:05,665 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:15,673 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:25,681 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:35,690 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:45,700 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:23:55,709 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:05,717 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:15,725 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:25,733 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:35,741 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:45,749 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:24:55,757 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:05,765 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:15,773 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:25,783 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:35,793 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:45,801 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:25:55,809 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:05,817 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:15,825 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:25,833 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:35,841 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:45,849 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:26:55,857 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:05,865 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:15,873 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:25,884 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:35,893 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:45,897 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:27:55,908 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:05,917 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:15,928 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:25,937 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:35,945 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:45,953 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:28:55,961 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:05,969 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:15,977 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:25,988 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:35,997 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:46,005 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:29:56,013 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:06,021 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:16,029 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:26,040 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:36,049 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:46,057 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:30:56,067 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:06,077 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:16,085 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:26,093 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:36,101 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:46,109 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:31:56,117 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:06,125 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:16,133 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:26,141 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:36,149 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:46,157 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:32:56,167 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:06,173 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:16,181 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:26,189 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:36,200 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:46,210 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:33:56,217 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:06,228 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:16,237 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:26,245 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:36,253 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:46,264 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:34:56,273 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:06,281 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:16,289 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:26,300 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:36,309 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:46,319 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:35:56,329 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:06,337 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:16,345 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:26,353 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:36,361 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:46,369 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:36:56,379 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:06,389 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:16,397 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:26,405 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:36,413 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:46,420 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:37:56,425 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:06,433 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:16,441 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:26,449 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:36,459 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:46,469 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:38:56,479 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:06,489 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:16,497 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:26,507 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:36,517 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:46,525 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:39:56,536 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:06,542 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:16,549 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:26,557 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:36,565 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:46,576 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:40:56,585 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:06,593 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:16,601 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:26,610 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:36,617 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:46,625 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:41:56,633 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:06,641 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:16,649 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:26,657 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:36,666 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:46,676 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:42:56,686 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:06,693 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:16,701 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:26,709 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:36,717 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:46,725 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:43:56,733 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:06,741 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:16,749 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:26,757 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:36,768 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:46,777 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:44:56,785 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:06,793 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:16,801 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:26,805 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:36,813 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:46,822 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:45:56,829 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:06,837 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:16,845 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:26,853 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:36,861 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:46,869 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:46:56,880 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:06,889 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:16,897 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:26,907 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:36,917 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:46,928 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:47:56,938 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:06,945 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:16,953 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:26,958 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:36,967 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:46,973 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:48:56,981 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:06,992 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:17,001 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:27,009 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:37,017 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:47,028 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:49:57,037 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:07,048 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:17,053 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:27,061 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:37,072 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:47,081 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:50:57,089 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:07,100 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:17,109 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:27,118 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:37,128 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:47,137 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:51:57,141 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:07,151 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:17,162 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:27,169 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:37,179 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:47,189 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:52:57,197 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:07,205 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:17,213 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:27,217 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:37,225 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:47,233 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:53:57,241 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:07,251 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:17,261 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:27,269 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:37,279 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:47,289 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:54:57,297 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:07,308 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:17,318 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:27,325 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:37,333 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:47,343 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:55:57,354 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:07,364 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:17,374 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:27,381 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:37,389 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:47,397 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:56:57,404 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:07,415 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:17,425 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:27,435 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:37,437 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:47,448 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:57:57,457 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:07,465 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:17,473 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:27,481 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:37,489 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:47,497 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:58:57,505 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:07,516 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:17,525 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:27,533 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:37,541 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:47,549 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 17:59:57,559 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:07,570 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:17,579 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:27,589 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:37,597 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:47,605 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:00:57,615 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:07,625 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:17,633 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:27,641 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:37,652 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:47,661 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:01:57,669 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:07,680 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:17,690 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:27,700 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:37,709 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:47,717 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:02:57,725 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:07,733 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:17,742 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:27,749 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:37,759 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:47,769 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:03:57,777 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:07,785 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:17,795 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:27,801 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:37,812 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:47,821 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:04:57,829 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:07,837 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:17,847 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:27,857 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:37,867 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:47,877 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:05:57,885 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:07,896 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:17,905 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:27,913 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:37,920 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:47,930 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:06:57,936 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:07,946 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:17,956 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:27,966 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:37,976 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:47,985 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:07:57,993 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:08,001 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:18,010 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:28,020 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:38,029 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:48,037 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:08:58,048 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:08,058 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:18,068 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:28,076 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:38,085 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:48,092 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:09:58,101 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:08,109 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:18,117 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:28,125 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:38,129 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:48,138 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:10:58,148 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:08,159 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:18,169 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:28,177 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:38,188 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:48,198 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:11:58,208 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:08,217 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:18,227 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:28,237 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:38,245 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:48,253 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:12:58,261 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:08,272 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:18,281 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:28,289 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:38,297 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:48,305 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:13:58,313 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:08,321 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:18,332 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:28,342 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:38,349 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:48,357 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:14:58,368 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:08,377 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:18,385 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:28,394 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:38,404 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:48,413 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:15:58,421 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:08,431 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:18,441 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:28,449 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:38,459 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:48,470 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:16:58,477 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:08,486 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:18,493 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:28,501 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:38,509 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:48,517 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:17:58,525 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:08,536 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:18,545 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:28,553 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:38,561 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:48,569 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:18:58,577 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:08,586 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:18,596 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:28,606 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:38,616 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:48,626 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:19:58,633 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:08,644 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:18,654 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:28,664 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:38,669 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:48,679 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:20:58,690 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:08,697 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:18,708 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:28,718 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:38,725 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:48,736 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:21:58,737 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:08,747 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:18,758 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:28,764 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:38,774 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:48,785 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:22:58,795 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:08,805 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:18,813 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:28,821 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:38,829 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:48,837 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:23:58,845 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:08,853 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:18,857 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:28,865 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:38,873 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:48,881 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:24:58,889 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:08,897 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:18,908 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:28,917 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:38,927 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:48,938 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:25:58,948 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:08,958 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:18,968 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:28,977 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:38,988 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:48,997 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:26:59,005 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:09,016 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:19,026 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:29,033 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:39,041 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:49,049 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:27:59,057 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:09,081 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:19,092 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:29,101 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:39,109 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:49,117 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:28:59,125 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:09,133 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:19,142 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:29,152 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:39,161 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:39,485 INFO TCP connection from ('192.0.2.2', 50536)
+2026-12-03 18:29:39,869 WARNING Connection ('192.0.2.2', 50536) rejected/closed: Device already has an active connection
+2026-12-03 18:29:39,869 INFO Connection closed: ('192.0.2.2', 50536)
+2026-12-03 18:29:44,609 INFO TCP connection from ('192.0.2.2', 50537)
+2026-12-03 18:29:44,956 WARNING Connection ('192.0.2.2', 50537) rejected/closed: Device already has an active connection
+2026-12-03 18:29:44,956 INFO Connection closed: ('192.0.2.2', 50537)
+2026-12-03 18:29:48,142 INFO TCP connection from ('192.0.2.2', 50538)
+2026-12-03 18:29:48,450 WARNING Connection ('192.0.2.2', 50538) rejected/closed: Device already has an active connection
+2026-12-03 18:29:48,450 INFO Connection closed: ('192.0.2.2', 50538)
+2026-12-03 18:29:49,163 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:29:51,559 INFO TCP connection from ('192.0.2.2', 50539)
+2026-12-03 18:29:51,907 WARNING Connection ('192.0.2.2', 50539) rejected/closed: Device already has an active connection
+2026-12-03 18:29:51,907 INFO Connection closed: ('192.0.2.2', 50539)
+2026-12-03 18:29:55,008 INFO TCP connection from ('192.0.2.2', 50540)
+2026-12-03 18:29:55,332 WARNING Connection ('192.0.2.2', 50540) rejected/closed: Device already has an active connection
+2026-12-03 18:29:55,332 INFO Connection closed: ('192.0.2.2', 50540)
+2026-12-03 18:29:58,438 INFO TCP connection from ('192.0.2.2', 50541)
+2026-12-03 18:29:58,789 WARNING Connection ('192.0.2.2', 50541) rejected/closed: Device already has an active connection
+2026-12-03 18:29:58,790 INFO Connection closed: ('192.0.2.2', 50541)
+2026-12-03 18:29:59,164 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:01,938 INFO TCP connection from ('192.0.2.2', 50542)
+2026-12-03 18:30:02,264 WARNING Connection ('192.0.2.2', 50542) rejected/closed: Device already has an active connection
+2026-12-03 18:30:02,264 INFO Connection closed: ('192.0.2.2', 50542)
+2026-12-03 18:30:05,397 INFO TCP connection from ('192.0.2.2', 50543)
+2026-12-03 18:30:05,699 WARNING Connection ('192.0.2.2', 50543) rejected/closed: Device already has an active connection
+2026-12-03 18:30:05,699 INFO Connection closed: ('192.0.2.2', 50543)
+2026-12-03 18:30:08,853 INFO TCP connection from ('192.0.2.2', 50544)
+2026-12-03 18:30:09,165 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:09,177 WARNING Connection ('192.0.2.2', 50544) rejected/closed: Device already has an active connection
+2026-12-03 18:30:09,177 INFO Connection closed: ('192.0.2.2', 50544)
+2026-12-03 18:30:12,280 INFO TCP connection from ('192.0.2.2', 50545)
+2026-12-03 18:30:12,601 WARNING Connection ('192.0.2.2', 50545) rejected/closed: Device already has an active connection
+2026-12-03 18:30:12,602 INFO Connection closed: ('192.0.2.2', 50545)
+2026-12-03 18:30:15,714 INFO TCP connection from ('192.0.2.2', 50546)
+2026-12-03 18:30:16,060 WARNING Connection ('192.0.2.2', 50546) rejected/closed: Device already has an active connection
+2026-12-03 18:30:16,061 INFO Connection closed: ('192.0.2.2', 50546)
+2026-12-03 18:30:19,169 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:19,169 INFO TCP connection from ('192.0.2.2', 50547)
+2026-12-03 18:30:19,494 WARNING Connection ('192.0.2.2', 50547) rejected/closed: Device already has an active connection
+2026-12-03 18:30:19,495 INFO Connection closed: ('192.0.2.2', 50547)
+2026-12-03 18:30:22,603 INFO TCP connection from ('192.0.2.2', 50548)
+2026-12-03 18:30:22,967 WARNING Connection ('192.0.2.2', 50548) rejected/closed: Device already has an active connection
+2026-12-03 18:30:22,967 INFO Connection closed: ('192.0.2.2', 50548)
+2026-12-03 18:30:26,124 INFO TCP connection from ('192.0.2.2', 50549)
+2026-12-03 18:30:26,448 WARNING Connection ('192.0.2.2', 50549) rejected/closed: Device already has an active connection
+2026-12-03 18:30:26,448 INFO Connection closed: ('192.0.2.2', 50549)
+2026-12-03 18:30:29,172 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:29,576 INFO TCP connection from ('192.0.2.2', 50550)
+2026-12-03 18:30:29,905 WARNING Connection ('192.0.2.2', 50550) rejected/closed: Device already has an active connection
+2026-12-03 18:30:29,905 INFO Connection closed: ('192.0.2.2', 50550)
+2026-12-03 18:30:33,030 INFO TCP connection from ('192.0.2.2', 50551)
+2026-12-03 18:30:33,339 WARNING Connection ('192.0.2.2', 50551) rejected/closed: Device already has an active connection
+2026-12-03 18:30:33,340 INFO Connection closed: ('192.0.2.2', 50551)
+2026-12-03 18:30:36,441 INFO TCP connection from ('192.0.2.2', 50552)
+2026-12-03 18:30:36,763 WARNING Connection ('192.0.2.2', 50552) rejected/closed: Device already has an active connection
+2026-12-03 18:30:36,763 INFO Connection closed: ('192.0.2.2', 50552)
+2026-12-03 18:30:39,176 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:39,900 INFO TCP connection from ('192.0.2.2', 50553)
+2026-12-03 18:30:40,275 WARNING Connection ('192.0.2.2', 50553) rejected/closed: Device already has an active connection
+2026-12-03 18:30:40,275 INFO Connection closed: ('192.0.2.2', 50553)
+2026-12-03 18:30:43,720 INFO TCP connection from ('192.0.2.2', 50554)
+2026-12-03 18:30:44,071 WARNING Connection ('192.0.2.2', 50554) rejected/closed: Device already has an active connection
+2026-12-03 18:30:44,071 INFO Connection closed: ('192.0.2.2', 50554)
+2026-12-03 18:30:47,171 INFO TCP connection from ('192.0.2.2', 50555)
+2026-12-03 18:30:47,506 WARNING Connection ('192.0.2.2', 50555) rejected/closed: Device already has an active connection
+2026-12-03 18:30:47,507 INFO Connection closed: ('192.0.2.2', 50555)
+2026-12-03 18:30:49,177 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:30:50,615 INFO TCP connection from ('192.0.2.2', 50556)
+2026-12-03 18:30:50,957 WARNING Connection ('192.0.2.2', 50556) rejected/closed: Device already has an active connection
+2026-12-03 18:30:50,958 INFO Connection closed: ('192.0.2.2', 50556)
+2026-12-03 18:30:54,062 INFO TCP connection from ('192.0.2.2', 50557)
+2026-12-03 18:30:54,381 WARNING Connection ('192.0.2.2', 50557) rejected/closed: Device already has an active connection
+2026-12-03 18:30:54,381 INFO Connection closed: ('192.0.2.2', 50557)
+2026-12-03 18:30:57,502 INFO TCP connection from ('192.0.2.2', 50558)
+2026-12-03 18:30:57,821 WARNING Connection ('192.0.2.2', 50558) rejected/closed: Device already has an active connection
+2026-12-03 18:30:57,821 INFO Connection closed: ('192.0.2.2', 50558)
+2026-12-03 18:30:59,179 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:00,962 INFO TCP connection from ('192.0.2.2', 50559)
+2026-12-03 18:31:01,295 WARNING Connection ('192.0.2.2', 50559) rejected/closed: Device already has an active connection
+2026-12-03 18:31:01,295 INFO Connection closed: ('192.0.2.2', 50559)
+2026-12-03 18:31:04,432 INFO TCP connection from ('192.0.2.2', 50560)
+2026-12-03 18:31:04,753 WARNING Connection ('192.0.2.2', 50560) rejected/closed: Device already has an active connection
+2026-12-03 18:31:04,753 INFO Connection closed: ('192.0.2.2', 50560)
+2026-12-03 18:31:07,864 INFO TCP connection from ('192.0.2.2', 50561)
+2026-12-03 18:31:08,217 WARNING Connection ('192.0.2.2', 50561) rejected/closed: Device already has an active connection
+2026-12-03 18:31:08,217 INFO Connection closed: ('192.0.2.2', 50561)
+2026-12-03 18:31:09,181 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:11,322 INFO TCP connection from ('192.0.2.2', 50562)
+2026-12-03 18:31:11,650 WARNING Connection ('192.0.2.2', 50562) rejected/closed: Device already has an active connection
+2026-12-03 18:31:11,650 INFO Connection closed: ('192.0.2.2', 50562)
+2026-12-03 18:31:14,753 INFO TCP connection from ('192.0.2.2', 50563)
+2026-12-03 18:31:15,101 WARNING Connection ('192.0.2.2', 50563) rejected/closed: Device already has an active connection
+2026-12-03 18:31:15,101 INFO Connection closed: ('192.0.2.2', 50563)
+2026-12-03 18:31:18,204 INFO TCP connection from ('192.0.2.2', 50564)
+2026-12-03 18:31:18,543 WARNING Connection ('192.0.2.2', 50564) rejected/closed: Device already has an active connection
+2026-12-03 18:31:18,543 INFO Connection closed: ('192.0.2.2', 50564)
+2026-12-03 18:31:19,182 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:21,655 INFO TCP connection from ('192.0.2.2', 50565)
+2026-12-03 18:31:22,005 WARNING Connection ('192.0.2.2', 50565) rejected/closed: Device already has an active connection
+2026-12-03 18:31:22,005 INFO Connection closed: ('192.0.2.2', 50565)
+2026-12-03 18:31:25,113 INFO TCP connection from ('192.0.2.2', 50566)
+2026-12-03 18:31:25,452 WARNING Connection ('192.0.2.2', 50566) rejected/closed: Device already has an active connection
+2026-12-03 18:31:25,452 INFO Connection closed: ('192.0.2.2', 50566)
+2026-12-03 18:31:28,593 INFO TCP connection from ('192.0.2.2', 50567)
+2026-12-03 18:31:28,911 WARNING Connection ('192.0.2.2', 50567) rejected/closed: Device already has an active connection
+2026-12-03 18:31:28,911 INFO Connection closed: ('192.0.2.2', 50567)
+2026-12-03 18:31:29,183 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:32,056 INFO TCP connection from ('192.0.2.2', 50568)
+2026-12-03 18:31:32,378 WARNING Connection ('192.0.2.2', 50568) rejected/closed: Device already has an active connection
+2026-12-03 18:31:32,378 INFO Connection closed: ('192.0.2.2', 50568)
+2026-12-03 18:31:35,487 INFO TCP connection from ('192.0.2.2', 50569)
+2026-12-03 18:31:35,830 WARNING Connection ('192.0.2.2', 50569) rejected/closed: Device already has an active connection
+2026-12-03 18:31:35,830 INFO Connection closed: ('192.0.2.2', 50569)
+2026-12-03 18:31:38,976 INFO TCP connection from ('192.0.2.2', 50570)
+2026-12-03 18:31:39,185 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:39,330 WARNING Connection ('192.0.2.2', 50570) rejected/closed: Device already has an active connection
+2026-12-03 18:31:39,330 INFO Connection closed: ('192.0.2.2', 50570)
+2026-12-03 18:31:42,449 INFO TCP connection from ('192.0.2.2', 50571)
+2026-12-03 18:31:42,755 WARNING Connection ('192.0.2.2', 50571) rejected/closed: Device already has an active connection
+2026-12-03 18:31:42,755 INFO Connection closed: ('192.0.2.2', 50571)
+2026-12-03 18:31:45,856 INFO TCP connection from ('192.0.2.2', 50572)
+2026-12-03 18:31:46,175 WARNING Connection ('192.0.2.2', 50572) rejected/closed: Device already has an active connection
+2026-12-03 18:31:46,175 INFO Connection closed: ('192.0.2.2', 50572)
+2026-12-03 18:31:49,209 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:49,287 INFO TCP connection from ('192.0.2.2', 50573)
+2026-12-03 18:31:49,609 WARNING Connection ('192.0.2.2', 50573) rejected/closed: Device already has an active connection
+2026-12-03 18:31:49,610 INFO Connection closed: ('192.0.2.2', 50573)
+2026-12-03 18:31:52,734 INFO TCP connection from ('192.0.2.2', 50574)
+2026-12-03 18:31:53,054 WARNING Connection ('192.0.2.2', 50574) rejected/closed: Device already has an active connection
+2026-12-03 18:31:53,054 INFO Connection closed: ('192.0.2.2', 50574)
+2026-12-03 18:31:56,156 INFO TCP connection from ('192.0.2.2', 50575)
+2026-12-03 18:31:56,478 WARNING Connection ('192.0.2.2', 50575) rejected/closed: Device already has an active connection
+2026-12-03 18:31:56,478 INFO Connection closed: ('192.0.2.2', 50575)
+2026-12-03 18:31:59,212 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:31:59,584 INFO TCP connection from ('192.0.2.2', 50576)
+2026-12-03 18:31:59,904 WARNING Connection ('192.0.2.2', 50576) rejected/closed: Device already has an active connection
+2026-12-03 18:31:59,904 INFO Connection closed: ('192.0.2.2', 50576)
+2026-12-03 18:32:03,007 INFO TCP connection from ('192.0.2.2', 50577)
+2026-12-03 18:32:03,411 WARNING Connection ('192.0.2.2', 50577) rejected/closed: Device already has an active connection
+2026-12-03 18:32:03,411 INFO Connection closed: ('192.0.2.2', 50577)
+2026-12-03 18:32:06,529 INFO TCP connection from ('192.0.2.2', 50578)
+2026-12-03 18:32:06,837 WARNING Connection ('192.0.2.2', 50578) rejected/closed: Device already has an active connection
+2026-12-03 18:32:06,838 INFO Connection closed: ('192.0.2.2', 50578)
+2026-12-03 18:32:09,215 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:09,935 INFO TCP connection from ('192.0.2.2', 50579)
+2026-12-03 18:32:10,254 WARNING Connection ('192.0.2.2', 50579) rejected/closed: Device already has an active connection
+2026-12-03 18:32:10,254 INFO Connection closed: ('192.0.2.2', 50579)
+2026-12-03 18:32:13,361 INFO TCP connection from ('192.0.2.2', 50580)
+2026-12-03 18:32:13,685 WARNING Connection ('192.0.2.2', 50580) rejected/closed: Device already has an active connection
+2026-12-03 18:32:13,686 INFO Connection closed: ('192.0.2.2', 50580)
+2026-12-03 18:32:16,800 INFO TCP connection from ('192.0.2.2', 50581)
+2026-12-03 18:32:17,137 WARNING Connection ('192.0.2.2', 50581) rejected/closed: Device already has an active connection
+2026-12-03 18:32:17,137 INFO Connection closed: ('192.0.2.2', 50581)
+2026-12-03 18:32:19,219 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:20,238 INFO TCP connection from ('192.0.2.2', 50582)
+2026-12-03 18:32:20,567 WARNING Connection ('192.0.2.2', 50582) rejected/closed: Device already has an active connection
+2026-12-03 18:32:20,568 INFO Connection closed: ('192.0.2.2', 50582)
+2026-12-03 18:32:23,674 INFO TCP connection from ('192.0.2.2', 50583)
+2026-12-03 18:32:23,987 WARNING Connection ('192.0.2.2', 50583) rejected/closed: Device already has an active connection
+2026-12-03 18:32:23,987 INFO Connection closed: ('192.0.2.2', 50583)
+2026-12-03 18:32:27,089 INFO TCP connection from ('192.0.2.2', 50584)
+2026-12-03 18:32:27,416 WARNING Connection ('192.0.2.2', 50584) rejected/closed: Device already has an active connection
+2026-12-03 18:32:27,416 INFO Connection closed: ('192.0.2.2', 50584)
+2026-12-03 18:32:29,221 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:31,971 INFO TCP connection from ('192.0.2.2', 50585)
+2026-12-03 18:32:32,293 WARNING Connection ('192.0.2.2', 50585) rejected/closed: Device already has an active connection
+2026-12-03 18:32:32,293 INFO Connection closed: ('192.0.2.2', 50585)
+2026-12-03 18:32:35,400 INFO TCP connection from ('192.0.2.2', 50586)
+2026-12-03 18:32:35,741 WARNING Connection ('192.0.2.2', 50586) rejected/closed: Device already has an active connection
+2026-12-03 18:32:35,742 INFO Connection closed: ('192.0.2.2', 50586)
+2026-12-03 18:32:38,851 INFO TCP connection from ('192.0.2.2', 50587)
+2026-12-03 18:32:39,170 WARNING Connection ('192.0.2.2', 50587) rejected/closed: Device already has an active connection
+2026-12-03 18:32:39,170 INFO Connection closed: ('192.0.2.2', 50587)
+2026-12-03 18:32:39,224 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:42,267 INFO TCP connection from ('192.0.2.2', 50588)
+2026-12-03 18:32:42,589 WARNING Connection ('192.0.2.2', 50588) rejected/closed: Device already has an active connection
+2026-12-03 18:32:42,589 INFO Connection closed: ('192.0.2.2', 50588)
+2026-12-03 18:32:45,693 INFO TCP connection from ('192.0.2.2', 50589)
+2026-12-03 18:32:46,014 WARNING Connection ('192.0.2.2', 50589) rejected/closed: Device already has an active connection
+2026-12-03 18:32:46,015 INFO Connection closed: ('192.0.2.2', 50589)
+2026-12-03 18:32:49,158 INFO TCP connection from ('192.0.2.2', 50590)
+2026-12-03 18:32:49,224 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:49,478 WARNING Connection ('192.0.2.2', 50590) rejected/closed: Device already has an active connection
+2026-12-03 18:32:49,478 INFO Connection closed: ('192.0.2.2', 50590)
+2026-12-03 18:32:52,584 INFO TCP connection from ('192.0.2.2', 50591)
+2026-12-03 18:32:52,952 WARNING Connection ('192.0.2.2', 50591) rejected/closed: Device already has an active connection
+2026-12-03 18:32:52,953 INFO Connection closed: ('192.0.2.2', 50591)
+2026-12-03 18:32:56,057 INFO TCP connection from ('192.0.2.2', 50592)
+2026-12-03 18:32:56,378 WARNING Connection ('192.0.2.2', 50592) rejected/closed: Device already has an active connection
+2026-12-03 18:32:56,378 INFO Connection closed: ('192.0.2.2', 50592)
+2026-12-03 18:32:59,228 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:32:59,481 INFO TCP connection from ('192.0.2.2', 50593)
+2026-12-03 18:32:59,802 WARNING Connection ('192.0.2.2', 50593) rejected/closed: Device already has an active connection
+2026-12-03 18:32:59,802 INFO Connection closed: ('192.0.2.2', 50593)
+2026-12-03 18:33:02,899 INFO TCP connection from ('192.0.2.2', 50594)
+2026-12-03 18:33:03,218 WARNING Connection ('192.0.2.2', 50594) rejected/closed: Device already has an active connection
+2026-12-03 18:33:03,219 INFO Connection closed: ('192.0.2.2', 50594)
+2026-12-03 18:33:06,326 INFO TCP connection from ('192.0.2.2', 50595)
+2026-12-03 18:33:06,647 WARNING Connection ('192.0.2.2', 50595) rejected/closed: Device already has an active connection
+2026-12-03 18:33:06,648 INFO Connection closed: ('192.0.2.2', 50595)
+2026-12-03 18:33:09,229 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:09,749 INFO TCP connection from ('192.0.2.2', 50596)
+2026-12-03 18:33:10,068 WARNING Connection ('192.0.2.2', 50596) rejected/closed: Device already has an active connection
+2026-12-03 18:33:10,068 INFO Connection closed: ('192.0.2.2', 50596)
+2026-12-03 18:33:13,169 INFO TCP connection from ('192.0.2.2', 50597)
+2026-12-03 18:33:13,491 WARNING Connection ('192.0.2.2', 50597) rejected/closed: Device already has an active connection
+2026-12-03 18:33:13,491 INFO Connection closed: ('192.0.2.2', 50597)
+2026-12-03 18:33:16,590 INFO TCP connection from ('192.0.2.2', 50598)
+2026-12-03 18:33:16,915 WARNING Connection ('192.0.2.2', 50598) rejected/closed: Device already has an active connection
+2026-12-03 18:33:16,915 INFO Connection closed: ('192.0.2.2', 50598)
+2026-12-03 18:33:19,232 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:20,019 INFO TCP connection from ('192.0.2.2', 50599)
+2026-12-03 18:33:20,356 WARNING Connection ('192.0.2.2', 50599) rejected/closed: Device already has an active connection
+2026-12-03 18:33:20,356 INFO Connection closed: ('192.0.2.2', 50599)
+2026-12-03 18:33:23,461 INFO TCP connection from ('192.0.2.2', 50600)
+2026-12-03 18:33:23,788 WARNING Connection ('192.0.2.2', 50600) rejected/closed: Device already has an active connection
+2026-12-03 18:33:23,788 INFO Connection closed: ('192.0.2.2', 50600)
+2026-12-03 18:33:26,900 INFO TCP connection from ('192.0.2.2', 50601)
+2026-12-03 18:33:27,230 WARNING Connection ('192.0.2.2', 50601) rejected/closed: Device already has an active connection
+2026-12-03 18:33:27,231 INFO Connection closed: ('192.0.2.2', 50601)
+2026-12-03 18:33:29,236 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:30,375 INFO TCP connection from ('192.0.2.2', 50602)
+2026-12-03 18:33:30,720 WARNING Connection ('192.0.2.2', 50602) rejected/closed: Device already has an active connection
+2026-12-03 18:33:30,720 INFO Connection closed: ('192.0.2.2', 50602)
+2026-12-03 18:33:33,821 INFO TCP connection from ('192.0.2.2', 50603)
+2026-12-03 18:33:34,141 WARNING Connection ('192.0.2.2', 50603) rejected/closed: Device already has an active connection
+2026-12-03 18:33:34,141 INFO Connection closed: ('192.0.2.2', 50603)
+2026-12-03 18:33:37,242 INFO TCP connection from ('192.0.2.2', 50604)
+2026-12-03 18:33:37,562 WARNING Connection ('192.0.2.2', 50604) rejected/closed: Device already has an active connection
+2026-12-03 18:33:37,562 INFO Connection closed: ('192.0.2.2', 50604)
+2026-12-03 18:33:39,237 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:40,668 INFO TCP connection from ('192.0.2.2', 50605)
+2026-12-03 18:33:40,982 WARNING Connection ('192.0.2.2', 50605) rejected/closed: Device already has an active connection
+2026-12-03 18:33:40,982 INFO Connection closed: ('192.0.2.2', 50605)
+2026-12-03 18:33:44,082 INFO TCP connection from ('192.0.2.2', 50606)
+2026-12-03 18:33:46,288 WARNING Connection ('192.0.2.2', 50606) rejected/closed: Device already has an active connection
+2026-12-03 18:33:46,288 INFO Connection closed: ('192.0.2.2', 50606)
+2026-12-03 18:33:49,241 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:49,393 INFO TCP connection from ('192.0.2.2', 50607)
+2026-12-03 18:33:49,713 WARNING Connection ('192.0.2.2', 50607) rejected/closed: Device already has an active connection
+2026-12-03 18:33:49,713 INFO Connection closed: ('192.0.2.2', 50607)
+2026-12-03 18:33:52,842 INFO TCP connection from ('192.0.2.2', 50608)
+2026-12-03 18:33:53,170 WARNING Connection ('192.0.2.2', 50608) rejected/closed: Device already has an active connection
+2026-12-03 18:33:53,170 INFO Connection closed: ('192.0.2.2', 50608)
+2026-12-03 18:33:56,278 INFO TCP connection from ('192.0.2.2', 50609)
+2026-12-03 18:33:56,605 WARNING Connection ('192.0.2.2', 50609) rejected/closed: Device already has an active connection
+2026-12-03 18:33:56,605 INFO Connection closed: ('192.0.2.2', 50609)
+2026-12-03 18:33:59,241 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:33:59,712 INFO TCP connection from ('192.0.2.2', 50610)
+2026-12-03 18:34:00,035 WARNING Connection ('192.0.2.2', 50610) rejected/closed: Device already has an active connection
+2026-12-03 18:34:00,035 INFO Connection closed: ('192.0.2.2', 50610)
+2026-12-03 18:34:03,143 INFO TCP connection from ('192.0.2.2', 50611)
+2026-12-03 18:34:03,472 WARNING Connection ('192.0.2.2', 50611) rejected/closed: Device already has an active connection
+2026-12-03 18:34:03,472 INFO Connection closed: ('192.0.2.2', 50611)
+2026-12-03 18:34:06,576 INFO TCP connection from ('192.0.2.2', 50612)
+2026-12-03 18:34:06,921 WARNING Connection ('192.0.2.2', 50612) rejected/closed: Device already has an active connection
+2026-12-03 18:34:06,922 INFO Connection closed: ('192.0.2.2', 50612)
+2026-12-03 18:34:09,244 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:34:10,025 INFO TCP connection from ('192.0.2.2', 50613)
+2026-12-03 18:34:10,350 WARNING Connection ('192.0.2.2', 50613) rejected/closed: Device already has an active connection
+2026-12-03 18:34:10,351 INFO Connection closed: ('192.0.2.2', 50613)
+2026-12-03 18:34:13,462 INFO TCP connection from ('192.0.2.2', 50614)
+2026-12-03 18:34:13,779 WARNING Connection ('192.0.2.2', 50614) rejected/closed: Device already has an active connection
+2026-12-03 18:34:13,779 INFO Connection closed: ('192.0.2.2', 50614)
+2026-12-03 18:34:16,885 INFO TCP connection from ('192.0.2.2', 50615)
+2026-12-03 18:34:17,203 WARNING Connection ('192.0.2.2', 50615) rejected/closed: Device already has an active connection
+2026-12-03 18:34:17,203 INFO Connection closed: ('192.0.2.2', 50615)
+2026-12-03 18:34:19,245 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:34:20,302 INFO TCP connection from ('192.0.2.2', 50616)
+2026-12-03 18:34:20,624 WARNING Connection ('192.0.2.2', 50616) rejected/closed: Device already has an active connection
+2026-12-03 18:34:20,624 INFO Connection closed: ('192.0.2.2', 50616)
+2026-12-03 18:34:23,744 INFO TCP connection from ('192.0.2.2', 50617)
+2026-12-03 18:34:24,070 WARNING Connection ('192.0.2.2', 50617) rejected/closed: Device already has an active connection
+2026-12-03 18:34:24,070 INFO Connection closed: ('192.0.2.2', 50617)
+2026-12-03 18:34:27,180 INFO TCP connection from ('192.0.2.2', 50618)
+2026-12-03 18:34:27,494 WARNING Connection ('192.0.2.2', 50618) rejected/closed: Device already has an active connection
+2026-12-03 18:34:27,494 INFO Connection closed: ('192.0.2.2', 50618)
+2026-12-03 18:34:29,247 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:34:30,612 INFO TCP connection from ('192.0.2.2', 50619)
+2026-12-03 18:34:30,912 WARNING Connection ('192.0.2.2', 50619) rejected/closed: Device already has an active connection
+2026-12-03 18:34:30,912 INFO Connection closed: ('192.0.2.2', 50619)
+2026-12-03 18:34:39,253 INFO Connected devices: 1/4 ['DEVICE_01']
+2026-12-03 18:34:49,261 INFO Connected devices: 1/4 ['DEVICE_01']

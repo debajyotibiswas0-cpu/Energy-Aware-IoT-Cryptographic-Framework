@@ -1,0 +1,31 @@
+{
+  "application_source_start_us": 98075,
+  "campaign_id": "f77c776f9252c3bcd45065b2f51e0427453237ca151644920c9c56bf5c656eaa",
+  "configured_residual_energy": null,
+  "controlled_energy_mode": "dynamic",
+  "controlled_energy_percent": null,
+  "controlled_energy_schedule": "90:50:20",
+  "controlled_energy_stage_duration_s": 300,
+  "controlled_energy_total_duration_s": 900,
+  "controlled_initial_energy_percent": 90,
+  "controlled_run_id": 9980,
+  "controller_input_verified": false,
+  "device_id": "DEVICE_01",
+  "dynamic_stage_timing_verified": false,
+  "energy_input_source": "controlled",
+  "expected_controller_mode": null,
+  "experimental_acceptance": false,
+  "firmware_source_attested": false,
+  "input_sha256": {
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/controlled_server_events.jsonl": "f4f964646a5cd842440189e24164591bf1a8b1344fbaac707518d05bd97c80c0",
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/esp32_firmware.log": "10904ad5faf403818ea879851b60678e8273ff716597d5de43a4cc7a7d83b71d",
+    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/server_experiment_manifest.json": "28a2f3311931a6977cba58726840e490a94cd706950e3e5acd9678e26fa01f21"
+  },
+  "performance_measurement_valid": false,
+  "physical_energy_measurement_enabled": false,
+  "physical_energy_measurement_valid": false,
+  "protocol_execution_valid": false,
+  "schema_version": 1,
+  "startup_manifest_correspondence_valid": true,
+  "startup_source_line": 55
+}

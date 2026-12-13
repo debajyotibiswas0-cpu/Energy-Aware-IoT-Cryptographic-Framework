@@ -1,0 +1,26 @@
+{
+  "adaptive_controller_included": false,
+  "configurations": {
+    "hybrid_with_whitening": 1.0,
+    "hybrid_without_whitening": 0.0
+  },
+  "discarded_tail_bits": 192,
+  "experiment": "IV-B/IV-C controlled whitening ablation",
+  "first_recorded_epoch": 1,
+  "generation_block_bytes": 32,
+  "initialization_epoch": 0,
+  "initialization_output_recorded": false,
+  "initialization_whitening_probability": 0.0,
+  "last_recorded_epoch": 3907,
+  "matched_initialization": true,
+  "mathematical_output": "W_t",
+  "output_variable": "whitened_output",
+  "seed_end": 1300,
+  "seed_source": "Deterministic domain-separated test inputs",
+  "seed_start": 1001,
+  "sequence_bits": 1000000,
+  "sequence_bytes": 125000,
+  "sequences_per_configuration": 300,
+  "significance_level": 0.01,
+  "temporary_material_included": false
+}

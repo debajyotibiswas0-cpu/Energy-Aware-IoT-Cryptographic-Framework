@@ -1,0 +1,19 @@
+game,trial,seed,observations,interpretation,adversary_successes,adversary_success_rate,violations,checks_passed,trial_violation
+confidentiality,1,1001,1,equal-length ChaCha20-Poly1305 challenge; first-ciphertext-byte threshold distinguisher; chance baseline 0.5; empirical diagnostic only,0,0.0,,,
+key_indistinguishability,1,1001,1,actual IoTDevice epoch transition and HKDF operational key; first-byte threshold diagnostic; chance baseline 0.5; completed trials=1,0,0.0,,,
+authentication_forgery,1,1001,1,"four forgery checks per trial: receiver-side ciphertext, tag, and nonce tampering with state-preservation checks; direct AEAD associated-data tampering",0,0.0,,,
+replay_resistance,1,1001,1,"one accepted packet replay per trial; checks rejection reason, epoch, sequence, generator checkpoint, and last accepted packet",0,0.0,,,
+state_compromise_shared_secret_and_checkpoint,1,1001,1,shared-secret plus checkpoint exposure; future-state reproduction,1,1.0,,,
+state_compromise_session_key_only,1,1001,1,full checkpoint reproduction; session-key-only fixed-input guess,0,0.0,,,
+state_compromise_checkpoint_only,1,1001,1,checkpoint-content disclosure only; original shared secret withheld; attacker reconstructs generator state without trusted restore API,1,1.0,,,
+key_evolution,1,1001,1,real IoTDevice epoch advancement; session-key-only fixed-zero temporary-input guess; completed trials=1,0,0.0,,,
+bounded_synchronization_recovery,1,1001,3,"within-depth recovery, over-depth rejection, and tamper no-commit",,,0,3,0
+confidentiality,2,1002,1,equal-length ChaCha20-Poly1305 challenge; first-ciphertext-byte threshold distinguisher; chance baseline 0.5; empirical diagnostic only,0,0.0,,,
+key_indistinguishability,2,1002,1,actual IoTDevice epoch transition and HKDF operational key; first-byte threshold diagnostic; chance baseline 0.5; completed trials=1,0,0.0,,,
+authentication_forgery,2,1002,1,"four forgery checks per trial: receiver-side ciphertext, tag, and nonce tampering with state-preservation checks; direct AEAD associated-data tampering",0,0.0,,,
+replay_resistance,2,1002,1,"one accepted packet replay per trial; checks rejection reason, epoch, sequence, generator checkpoint, and last accepted packet",0,0.0,,,
+state_compromise_shared_secret_and_checkpoint,2,1002,1,shared-secret plus checkpoint exposure; future-state reproduction,1,1.0,,,
+state_compromise_session_key_only,2,1002,1,full checkpoint reproduction; session-key-only fixed-input guess,0,0.0,,,
+state_compromise_checkpoint_only,2,1002,1,checkpoint-content disclosure only; original shared secret withheld; attacker reconstructs generator state without trusted restore API,1,1.0,,,
+key_evolution,2,1002,1,real IoTDevice epoch advancement; session-key-only fixed-zero temporary-input guess; completed trials=1,0,0.0,,,
+bounded_synchronization_recovery,2,1002,3,"within-depth recovery, over-depth rejection, and tamper no-commit",,,0,3,0

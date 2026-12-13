@@ -1,0 +1,79 @@
+Executing action: flash
+Running ninja in directory /home/researcher/Desktop/EAS/hardware/esp32_firmware/build
+Executing "ninja flash"...
+[1/5] cd /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp-idf/esptool_py && /home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/partition_table/partition-table.bin /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.bin
+esp32_four_device_firmware.bin binary size 0xf11d0 bytes. Smallest app partition is 0x100000 bytes. 0xee30 bytes (6%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/bootloader/esp-idf/esptool_py && /home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/bootloader/bootloader.bin
+Bootloader binary size 0x6850 bytes. 0x7b0 bytes (7%) free.
+[2/3] cd /home/researcher/esp/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/researcher/esp/esp-idf -D "SERIAL_TOOL=/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python;;/home/researcher/esp/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/researcher/Desktop/EAS/hardware/esp32_firmware/build -P /home/researcher/esp/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32 -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 esp32_four_device_firmware.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.13.0
+Serial port /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0
+Connecting....
+Chip is ESP32-D0WDQ6 (revision v1.0)
+Features: WiFi, BT, Dual Core, 160MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 02:00:00:00:00:02
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x00101fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26704 bytes to 16349...
+Writing at 0x00001000... (100 %)
+Wrote 26704 bytes (16349 compressed) at 0x00001000 in 0.8 seconds (effective 284.8 kbit/s)...
+Hash of data verified.
+Compressed 987600 bytes to 605362...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001fb2a... (5 %)
+Writing at 0x0002c221... (8 %)
+Writing at 0x00031555... (10 %)
+Writing at 0x0003756c... (13 %)
+Writing at 0x00042f63... (16 %)
+Writing at 0x00048701... (18 %)
+Writing at 0x0004dfe8... (21 %)
+Writing at 0x00053958... (24 %)
+Writing at 0x00059b50... (27 %)
+Writing at 0x000601b8... (29 %)
+Writing at 0x00066406... (32 %)
+Writing at 0x0006be1b... (35 %)
+Writing at 0x0007191e... (37 %)
+Writing at 0x00077466... (40 %)
+Writing at 0x0007d210... (43 %)
+Writing at 0x00083150... (45 %)
+Writing at 0x000898c8... (48 %)
+Writing at 0x0008f0cc... (51 %)
+Writing at 0x00094338... (54 %)
+Writing at 0x00099905... (56 %)
+Writing at 0x0009eb24... (59 %)
+Writing at 0x000a41e3... (62 %)
+Writing at 0x000a9946... (64 %)
+Writing at 0x000af522... (67 %)
+Writing at 0x000b4d27... (70 %)
+Writing at 0x000ba977... (72 %)
+Writing at 0x000c0525... (75 %)
+Writing at 0x000c5d5c... (78 %)
+Writing at 0x000cb5a7... (81 %)
+Writing at 0x000d1d25... (83 %)
+Writing at 0x000dbf86... (86 %)
+Writing at 0x000e3686... (89 %)
+Writing at 0x000ea7d8... (91 %)
+Writing at 0x000f02ea... (94 %)
+Writing at 0x000f5ed2... (97 %)
+Writing at 0x000fbe41... (100 %)
+Wrote 987600 bytes (605362 compressed) at 0x00010000 in 13.8 seconds (effective 571.1 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 431.6 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Done

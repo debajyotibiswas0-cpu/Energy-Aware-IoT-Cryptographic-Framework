@@ -1,0 +1,359 @@
+--- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+Executing action: monitor
+Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/ina219_diagnostic
+Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/ina219_diagnostic/build/ina219_diagnostic.elf -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a1ach ( 41388) map[0m
+[0;32mI (116) esp_image: segment 1: paddr=0001a1d4 vaddr=3ffb0000 size=02254h (  8788) load[0m
+[0;32mI (119) esp_image: segment 2: paddr=0001c430 vaddr=40080000 size=03be8h ( 15336) load[0m
+[0;32mI (127) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=14aa4h ( 84644) map[0m
+[0;32mI (159) esp_image: segment 4: paddr=00034acc vaddr=40083be8 size=08b34h ( 35636) load[0m
+[0;32mI (179) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (179) boot: Disabling RNG early entropy source...[0m
+[0;32mI (191) cpu_start: Multicore app[0m
+[0;32mI (200) cpu_start: Pro cpu start user code[0m
+[0;32mI (200) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (200) cpu_start: Application information:[0m
+[0;32mI (203) cpu_start: Project name:     ina219_diagnostic[0m
+[0;32mI (209) cpu_start: App version:      1[0m
+[0;32mI (213) cpu_start: Compile time:     Dec  1 2026 16:28:18[0m
+[0;32mI (219) cpu_start: ELF file SHA256:  f1e21afb6...[0m
+[0;32mI (224) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (229) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (234) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (239) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (244) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (251) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (257) heap_init: At 3FFB2B18 len 0002D4E8 (181 KiB): DRAM[0m
+[0;32mI (263) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (269) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (276) heap_init: At 4008C71C len 000138E4 (78 KiB): IRAM[0m
+[0;32mI (283) spi_flash: detected chip: generic[0m
+[0;32mI (287) spi_flash: flash io: dio[0m
+[0;33mW (290) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (304) main_task: Started on CPU0[0m
+[0;32mI (314) main_task: Calling app_main()[0m
+[0;32mI (314) gpio: GPIO[25]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (314) gpio: GPIO[26]| InputEn: 1| OutputEn: 1| OpenDrain: 1| Pullup: 1| Pulldown: 0| Intr:0 [0m
+
+===== SOFTWARE I2C DIAGNOSTIC =====
+SDA: GPIO25
+SCL: GPIO26
+Hardware I2C driver: NOT USED
+Nominal clock: approximately 10 kHz
+
+===== BUS IDLE STATUS =====
+SDA: 1
+SCL: 1
+
+===== GPIO LINE VERIFICATION =====
+SDA driven LOW: 0
+SDA released HIGH: 0
+SCL driven LOW: 0
+SCL released HIGH: 1
+
+===== SOFTWARE I2C ADDRESS SCAN =====
+Total detected devices: 0
+
+===== INA219 CONFIGURATION READ =====
+Read 001: FAIL NO RESPONSE
+Read 002: FAIL NO RESPONSE
+Read 003: FAIL NO RESPONSE
+Read 004: FAIL NO RESPONSE
+Read 005: FAIL NO RESPONSE
+Read 006: FAIL NO RESPONSE
+Read 007: FAIL NO RESPONSE
+Read 008: FAIL NO RESPONSE
+Read 009: FAIL NO RESPONSE
+Read 010: FAIL NO RESPONSE
+Read 011: FAIL NO RESPONSE
+Read 012: FAIL NO RESPONSE
+Read 013: FAIL NO RESPONSE
+Read 014: FAIL NO RESPONSE
+Read 015: FAIL NO RESPONSE
+Read 016: FAIL NO RESPONSE
+Read 017: FAIL NO RESPONSE
+Read 018: FAIL NO RESPONSE
+Read 019: FAIL NO RESPONSE
+Read 020: FAIL NO RESPONSE
+Read 021: FAIL NO RESPONSE
+Read 022: FAIL NO RESPONSE
+Read 023: FAIL NO RESPONSE
+Read 024: FAIL NO RESPONSE
+Read 025: FAIL NO RESPONSE
+Read 026: FAIL NO RESPONSE
+Read 027: FAIL NO RESPONSE
+Read 028: FAIL NO RESPONSE
+Read 029: FAIL NO RESPONSE
+Read 030: FAIL NO RESPONSE
+Read 031: FAIL NO RESPONSE
+Read 032: FAIL NO RESPONSE
+Read 033: FAIL NO RESPONSE
+Read 034: FAIL NO RESPONSE
+Read 035: FAIL NO RESPONSE
+Read 036: FAIL NO RESPONSE
+Read 037: FAIL NO RESPONSE
+Read 038: FAIL NO RESPONSE
+Read 039: FAIL NO RESPONSE
+Read 040: FAIL NO RESPONSE
+Read 041: FAIL NO RESPONSE
+Read 042: FAIL NO RESPONSE
+Read 043: FAIL NO RESPONSE
+Read 044: FAIL NO RESPONSE
+Read 045: FAIL NO RESPONSE
+Read 046: FAIL NO RESPONSE
+Read 047: FAIL NO RESPONSE
+Read 048: FAIL NO RESPONSE
+Read 049: FAIL NO RESPONSE
+Read 050: FAIL NO RESPONSE
+Read 051: FAIL NO RESPONSE
+Read 052: FAIL NO RESPONSE
+Read 053: FAIL NO RESPONSE
+Read 054: FAIL NO RESPONSE
+Read 055: FAIL NO RESPONSE
+Read 056: FAIL NO RESPONSE
+Read 057: FAIL NO RESPONSE
+Read 058: FAIL NO RESPONSE
+Read 059: FAIL NO RESPONSE
+Read 060: FAIL NO RESPONSE
+Read 061: FAIL NO RESPONSE
+Read 062: FAIL NO RESPONSE
+Read 063: FAIL NO RESPONSE
+Read 064: FAIL NO RESPONSE
+Read 065: FAIL NO RESPONSE
+Read 066: FAIL NO RESPONSE
+Read 067: FAIL NO RESPONSE
+Read 068: FAIL NO RESPONSE
+Read 069: FAIL NO RESPONSE
+Read 070: FAIL NO RESPONSE
+Read 071: FAIL NO RESPONSE
+Read 072: FAIL NO RESPONSE
+Read 073: FAIL NO RESPONSE
+Read 074: FAIL NO RESPONSE
+Read 075: FAIL NO RESPONSE
+Read 076: FAIL NO RESPONSE
+Read 077: FAIL NO RESPONSE
+Read 078: FAIL NO RESPONSE
+Read 079: FAIL NO RESPONSE
+Read 080: FAIL NO RESPONSE
+Read 081: FAIL NO RESPONSE
+Read 082: FAIL NO RESPONSE
+Read 083: FAIL NO RESPONSE
+Read 084: FAIL NO RESPONSE
+Read 085: FAIL NO RESPONSE
+Read 086: FAIL NO RESPONSE
+Read 087: FAIL NO RESPONSE
+Read 088: FAIL NO RESPONSE
+Read 089: FAIL NO RESPONSE
+Read 090: FAIL NO RESPONSE
+Read 091: FAIL NO RESPONSE
+Read 092: FAIL NO RESPONSE
+Read 093: FAIL NO RESPONSE
+Read 094: FAIL NO RESPONSE
+Read 095: FAIL NO RESPONSE
+Read 096: FAIL NO RESPONSE
+Read 097: FAIL NO RESPONSE
+Read 098: FAIL NO RESPONSE
+Read 099: FAIL NO RESPONSE
+Read 100: FAIL NO RESPONSE
+
+===== SOFTWARE I2C SUMMARY =====
+Detected devices: 0
+Successful reads: 0/100
+Failed reads: 100/100
+
+===== BUS IDLE STATUS =====
+SDA: 1
+SCL: 1
+
+===== GPIO LINE VERIFICATION =====
+SDA driven LOW: 0
+SDA released HIGH: 1
+SCL driven LOW: 0
+SCL released HIGH: 1
+
+===== SOFTWARE I2C ADDRESS SCAN =====
+Total detected devices: 0
+
+===== INA219 CONFIGURATION READ =====
+Read 001: FAIL NO RESPONSE
+Read 002: FAIL NO RESPONSE
+Read 003: FAIL NO RESPONSE
+Read 004: FAIL NO RESPONSE
+Read 005: FAIL NO RESPONSE
+Read 006: FAIL NO RESPONSE
+Read 007: FAIL NO RESPONSE
+Read 008: FAIL NO RESPONSE
+Read 009: FAIL NO RESPONSE
+Read 010: FAIL NO RESPONSE
+Read 011: FAIL NO RESPONSE
+Read 012: FAIL NO RESPONSE
+Read 013: FAIL NO RESPONSE
+Read 014: FAIL NO RESPONSE
+Read 015: FAIL NO RESPONSE
+Read 016: FAIL NO RESPONSE
+Read 017: FAIL NO RESPONSE
+Read 018: FAIL NO RESPONSE
+Read 019: FAIL NO RESPONSE
+Read 020: FAIL NO RESPONSE
+Read 021: FAIL NO RESPONSE
+Read 022: FAIL NO RESPONSE
+Read 023: FAIL NO RESPONSE
+Read 024: FAIL NO RESPONSE
+Read 025: FAIL NO RESPONSE
+Read 026: FAIL NO RESPONSE
+Read 027: FAIL NO RESPONSE
+Read 028: FAIL NO RESPONSE
+Read 029: FAIL NO RESPONSE
+Read 030: FAIL NO RESPONSE
+Read 031: FAIL NO RESPONSE
+Read 032: FAIL NO RESPONSE
+Read 033: FAIL NO RESPONSE
+Read 034: FAIL NO RESPONSE
+Read 035: FAIL NO RESPONSE
+Read 036: FAIL NO RESPONSE
+Read 037: FAIL NO RESPONSE
+Read 038: FAIL NO RESPONSE
+Read 039: FAIL NO RESPONSE
+Read 040: FAIL NO RESPONSE
+Read 041: FAIL NO RESPONSE
+Read 042: FAIL NO RESPONSE
+Read 043: FAIL NO RESPONSE
+Read 044: FAIL NO RESPONSE
+Read 045: FAIL NO RESPONSE
+Read 046: FAIL NO RESPONSE
+Read 047: FAIL NO RESPONSE
+Read 048: FAIL NO RESPONSE
+Read 049: FAIL NO RESPONSE
+Read 050: FAIL NO RESPONSE
+Read 051: FAIL NO RESPONSE
+Read 052: FAIL NO RESPONSE
+Read 053: FAIL NO RESPONSE
+Read 054: FAIL NO RESPONSE
+Read 055: FAIL NO RESPONSE
+Read 056: FAIL NO RESPONSE
+Read 057: FAIL NO RESPONSE
+Read 058: FAIL NO RESPONSE
+Read 059: FAIL NO RESPONSE
+Read 060: FAIL NO RESPONSE
+Read 061: FAIL NO RESPONSE
+Read 062: FAIL NO RESPONSE
+Read 063: FAIL NO RESPONSE
+Read 064: FAIL NO RESPONSE
+Read 065: FAIL NO RESPONSE
+Read 066: FAIL NO RESPONSE
+Read 067: FAIL NO RESPONSE
+Read 068: FAIL NO RESPONSE
+Read 069: FAIL NO RESPONSE
+Read 070: FAIL NO RESPONSE
+Read 071: FAIL NO RESPONSE
+Read 072: FAIL NO RESPONSE
+Read 073: FAIL NO RESPONSE
+Read 074: FAIL NO RESPONSE
+Read 075: FAIL NO RESPONSE
+Read 076: FAIL NO RESPONSE
+Read 077: FAIL NO RESPONSE
+Read 078: FAIL NO RESPONSE
+Read 079: FAIL NO RESPONSE
+Read 080: FAIL NO RESPONSE
+Read 081: FAIL NO RESPONSE
+Read 082: FAIL NO RESPONSE
+Read 083: FAIL NO RESPONSE
+Read 084: FAIL NO RESPONSE
+Read 085: FAIL NO RESPONSE
+Read 086: FAIL NO RESPONSE
+Read 087: FAIL NO RESPONSE
+Read 088: FAIL NO RESPONSE
+Read 089: FAIL NO RESPONSE
+Read 090: FAIL NO RESPONSE
+Read 091: FAIL NO RESPONSE
+Read 092: FAIL NO RESPONSE
+Read 093: FAIL NO RESPONSE
+Read 094: FAIL NO RESPONSE
+Read 095: FAIL NO RESPONSE
+Read 096: FAIL NO RESPONSE
+Read 097: FAIL NO RESPONSE
+Read 098: FAIL NO RESPONSE
+Read 099: FAIL NO RESPONSE
+Read 100: FAIL NO RESPONSE
+
+===== SOFTWARE I2C SUMMARY =====
+Detected devices: 0
+Successful reads: 0/100
+Failed reads: 100/100
+
+===== BUS IDLE STATUS =====
+SDA: 1
+SCL: 1
+
+===== GPIO LINE VERIFICATION =====
+SDA driven LOW: 0
+SDA released HIGH: 1
+SCL driven LOW: 0
+SCL released HIGH: 1
+
+===== SOFTWARE I2C ADDRESS SCAN =====
+Total detected devices: 0
+
+===== INA219 CONFIGURATION READ =====
+Read 001: FAIL NO RESPONSE
+Read 002: FAIL NO RESPONSE
+Read 003: FAIL NO RESPONSE
+Read 004: FAIL NO RESPONSE
+Read 005: FAIL NO RESPONSE
+Read 006: FAIL NO RESPONSE
+Read 007: FAIL NO RESPONSE
+Read 008: FAIL NO RESPONSE
+Read 009: FAIL NO RESPONSE
+Read 010: FAIL NO RESPONSE
+Read 011: FAIL NO RESPONSE
+Read 012: FAIL NO RESPONSE
+Read 013: FAIL NO RESPONSE
+Read 014: FAIL NO RESPONSE
+Read 015: FAIL NO RESPONSE
+Read 016: FAIL NO RESPONSE
+Read 017: FAIL NO RESPONSE
+Read 018: FAIL NO RESPONSE
+Read 019: FAIL NO RESPONSE
+Read 020: FAIL NO RESPONSE
+Read 021: FAIL NO RESPONSE
+Read 022: FAIL NO RESPONSE
+Read 023: FAIL NO RESPONSE
+Read 024: FAIL NO RESPONSE
+Read 025: FAIL NO RESPONSE
+Read 026: FAIL NO RESPONSE
+Read 027: FAIL NO RESPONSE
+Read 028: FAIL NO RESPONSE
+Read 029: FAIL NO RESPONSE
+Read 030: FAIL NO RESPONSE
+Read 031: FAIL NO RESPONSE
+Read 032: FAIL NO RESPONSE
+Read 033: FAIL NO RESPONSE
+Read 034: FAIL NO RESPONSE
+Read 035: FAIL NO RESPONSE

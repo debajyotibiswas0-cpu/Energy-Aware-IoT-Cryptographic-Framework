@@ -1,0 +1,15 @@
+\begin{table*}[!t]
+\centering
+\caption{NIST SP 800-22 results for 300 sequences of one million bits per configuration}
+\label{tab:nist_randomness}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\hline
+Configuration & Sequences & Unflagged & Flagged & Excursion eligible & Pooled pass (\%) & Min. uniformity p \\
+\hline
+HMAC-DRBG & 300 & 188 & 0 & 197 & 98.931536 & 0.004743 \\
+Hybrid without whitening & 300 & 187 & 1 & 185 & 98.998315 & 2.5e-05 \\
+Hybrid with whitening & 300 & 188 & 0 & 192 & 98.975593 & 0.011532 \\
+\hline
+\end{tabular}
+\end{table*}

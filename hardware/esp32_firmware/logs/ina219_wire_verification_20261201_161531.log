@@ -1,0 +1,481 @@
+--- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+Executing action: monitor
+Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/esp32_firmware
+Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.elf -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (28) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (32) boot: chip revision: v1.0[0m
+[0;32mI (36) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (41) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (45) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (59) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (66) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (81) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (93) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (166) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (169) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (407) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (410) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (462) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (462) boot: Disabling RNG early entropy source...[0m
+[0;32mI (474) cpu_start: Multicore app[0m
+[0;32mI (483) cpu_start: Pro cpu start user code[0m
+[0;32mI (483) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (483) cpu_start: Application information:[0m
+[0;32mI (486) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (497) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (503) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (508) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (513) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (518) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (547) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (553) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (567) spi_flash: detected chip: generic[0m
+[0;32mI (570) spi_flash: flash io: dio[0m
+[0;33mW (574) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (588) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (599) main_task: Started on CPU0[0m
+[0;32mI (609) main_task: Calling app_main()[0m
+[0;32mI (609) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (659) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (659) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5669) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5669) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5669) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+[0;32mI (5670) ESP32-IOT: No energy reset gesture detected; retaining NVS accumulator[0m
+[0;31mE (5670) INA219: Sensor reset failed at address 0x40: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: INA219 initialization failed: ESP_FAIL[0m
+[0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
+
+abort() was called at PC 0x400e43c4 on core 0
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+
+
+Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
+--- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+
+
+
+
+ELF file SHA256: 01e906a7e
+
+Rebooting...
+ets Jun  8 2016 00:22:57
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15532
+load:0x40080400,len:4
+--- 0x40080400: _init at ??:?
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (29) boot: ESP-IDF v5.2 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov 27 2026 12:26:11[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (33) boot: chip revision: v1.0[0m
+[0;32mI (37) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (42) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (60) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (74) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (82) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (89) boot: End of partition table[0m
+[0;32mI (94) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=2e1c8h (188872) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=0003e1f0 vaddr=3ffb0000 size=01e28h (  7720) load[0m
+[0;32mI (170) esp_image: segment 2: paddr=00040020 vaddr=400d0020 size=a784ch (686156) map[0m
+[0;32mI (408) esp_image: segment 3: paddr=000e7874 vaddr=3ffb1e28 size=01e44h (  7748) load[0m
+[0;32mI (411) esp_image: segment 4: paddr=000e96c0 vaddr=40080000 size=17ae8h ( 97000) load[0m
+[0;32mI (463) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (463) boot: Disabling RNG early entropy source...[0m
+[0;32mI (475) cpu_start: Multicore app[0m
+[0;32mI (484) cpu_start: Pro cpu start user code[0m
+[0;32mI (484) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (484) cpu_start: Application information:[0m
+[0;32mI (487) cpu_start: Project name:     esp32_four_device_firmware[0m
+[0;32mI (493) cpu_start: App version:      1[0m
+[0;32mI (498) cpu_start: Compile time:     Nov 27 2026 12:26:10[0m
+[0;32mI (504) cpu_start: ELF file SHA256:  01e906a7e...[0m
+[0;32mI (509) cpu_start: ESP-IDF:          v5.2[0m
+[0;32mI (514) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (519) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (523) cpu_start: Chip rev:         v1.0[0m
+[0;32mI (528) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (535) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (541) heap_init: At 3FFBD248 len 00022DB8 (139 KiB): DRAM[0m
+[0;32mI (548) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (554) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (560) heap_init: At 40097AE8 len 00008518 (33 KiB): IRAM[0m
+[0;32mI (568) spi_flash: detected chip: generic[0m
+[0;32mI (571) spi_flash: flash io: dio[0m
+[0;33mW (575) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (589) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (600) main_task: Started on CPU0[0m
+[0;32mI (610) main_task: Calling app_main()[0m
+[0;32mI (610) ESP32-IOT: Starting device DEVICE_01[0m
+[0;32mI (660) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (660) ESP32-IOT: Energy reset window: press BOOT after startup and hold 1.5 s within the next 5 s[0m
+

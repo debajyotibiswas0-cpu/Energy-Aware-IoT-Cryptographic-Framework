@@ -1,0 +1,42 @@
+{
+  "command_line": [
+    "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/src/energy_aware_iot_crypto/experiments/security_games.py",
+    "--trials",
+    "1",
+    "--output-dir",
+    "results/security_games_validation/run_20261202T060038Z"
+  ],
+  "confidence_interval": "two-sided 99.00% Wilson score interval",
+  "confidence_level": 0.99,
+  "configuration_file": "config/controller_parameters.yaml",
+  "configuration_sha256": "b7cbfdebcc021aeb6d103dea414dc7e925a7c5252adbc91ff3915a926c5bf2c4",
+  "configured_seed_end": 1300,
+  "experiment": "EA-IoT empirical security games",
+  "experiment_type": "implementation-level empirical diagnostics using actual protocol HKDF key evolution; not formal cryptographic proofs",
+  "generated_utc": "2026-12-02T06:01:08Z",
+  "machine": "x86_64",
+  "number_of_detailed_outcome_series": 9,
+  "number_of_games": 7,
+  "package_versions": {
+    "PyYAML": "5.3.1",
+    "cryptography": "36.0.2"
+  },
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "python_implementation": "CPython",
+  "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "random_seed_end": 1001,
+  "random_seed_start": 1001,
+  "security_game_categories": [
+    "confidentiality",
+    "key_indistinguishability",
+    "authentication_forgery",
+    "replay_resistance",
+    "state_compromise",
+    "key_evolution_diagnostic",
+    "bounded_synchronization_recovery"
+  ],
+  "security_games_source": "src/energy_aware_iot_crypto/experiments/security_games.py",
+  "security_games_source_sha256": "edc875bea6937400618825adc3135d9769227e5f5618c29b1fea5125ac36e14e",
+  "significance_level": 0.01,
+  "trials_per_game": 1
+}
