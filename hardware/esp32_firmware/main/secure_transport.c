@@ -93,7 +93,7 @@ static int make_nonce(
 
 static int make_aad(
     const iv_a_packet_context_t *context,
-    uint8_t aad[IV_A_PACKET_HEADER_SIZE])
+    uint8_t aad[IV_A_PACKET_HEADER_SIZE + 32U])
 {
     if (context == NULL || aad == NULL ||
         context->device_id_len == 0 ||
@@ -119,6 +119,8 @@ static int make_aad(
 
     /* Authenticate the complete session context. */
     memcpy(aad + 85, context->t_sess, 32);
+    memcpy(aad + IV_A_PACKET_HEADER_SIZE,
+           context->state_digest, 32U);
 
     return 0;
 }
@@ -134,7 +136,7 @@ int iv_a_secure_packet_encrypt(
     size_t *packet_len)
 {
     uint8_t nonce[12];
-    uint8_t aad[IV_A_PACKET_HEADER_SIZE];
+    uint8_t aad[IV_A_PACKET_HEADER_SIZE + 32U];
     uint8_t tag[16];
 
     if (k_aead == NULL || k_enc_nonce == NULL ||
@@ -178,7 +180,7 @@ int iv_a_secure_packet_encrypt(
         goto error;
     }
 
-    memcpy(packet, aad, sizeof(aad));
+    memcpy(packet, aad, IV_A_PACKET_HEADER_SIZE);
     memcpy(packet + IV_A_PACKET_HEADER_SIZE + plaintext_len,
            tag, sizeof(tag));
 
@@ -210,7 +212,7 @@ int iv_a_secure_packet_decrypt(
     size_t *plaintext_len)
 {
     uint8_t nonce[12];
-    uint8_t aad[IV_A_PACKET_HEADER_SIZE];
+    uint8_t aad[IV_A_PACKET_HEADER_SIZE + 32U];
 
     if (k_aead == NULL || k_enc_nonce == NULL ||
         expected_context == NULL || packet == NULL ||
@@ -246,7 +248,7 @@ int iv_a_secure_packet_decrypt(
         goto error;
     }
 
-    if (memcmp(packet, aad, sizeof(aad)) != 0) {
+    if (memcmp(packet, aad, IV_A_PACKET_HEADER_SIZE) != 0) {
         goto error;
     }
 

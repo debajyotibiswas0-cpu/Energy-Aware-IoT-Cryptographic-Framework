@@ -114,7 +114,7 @@ static int ack_make_aad(
     }
 
     const size_t required =
-        IV_A_ACK_HEADER_SIZE + context->device_id_len + 32;
+        IV_A_ACK_HEADER_SIZE + context->device_id_len + 64U;
 
     if (aad_capacity < required) {
         return -1;
@@ -140,6 +140,9 @@ static int ack_make_aad(
     memcpy(aad + offset, context->t_sess, 32);
     offset += 32;
 
+    memcpy(aad + offset, context->state_digest, 32U);
+    offset += 32U;
+
     *aad_len = offset;
     return 0;
 }
@@ -155,7 +158,7 @@ int iv_a_ack_create(
 {
     uint8_t nonce[12] = {0};
     uint8_t header[IV_A_ACK_HEADER_SIZE] = {0};
-    uint8_t aad[IV_A_ACK_HEADER_SIZE + 64 + 32] = {0};
+    uint8_t aad[IV_A_ACK_HEADER_SIZE + 64 + 64] = {0};
     uint8_t plaintext[IV_A_ACK_STATUS_SIZE] = {status};
     uint8_t tag[IV_A_AEAD_TAG_SIZE] = {0};
     size_t aad_len = 0;
@@ -231,7 +234,7 @@ int iv_a_ack_verify(
 {
     uint8_t nonce[12] = {0};
     uint8_t header[IV_A_ACK_HEADER_SIZE] = {0};
-    uint8_t aad[IV_A_ACK_HEADER_SIZE + 64 + 32] = {0};
+    uint8_t aad[IV_A_ACK_HEADER_SIZE + 64 + 64] = {0};
     uint8_t plaintext[IV_A_ACK_STATUS_SIZE] = {0};
     size_t aad_len = 0;
 

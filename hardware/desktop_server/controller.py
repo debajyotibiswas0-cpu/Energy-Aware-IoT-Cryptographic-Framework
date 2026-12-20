@@ -18,6 +18,7 @@ TRAFFIC_THRESHOLD_PPS = 2.0
 
 MIN_KEY_UPDATE_INTERVAL_S = 10
 MID_KEY_UPDATE_INTERVAL_S = 20
+MAX_KEY_UPDATE_INTERVAL_S = 40
 
 VALID_SYNC_STATES = frozenset({
     "SYNCED",
@@ -113,7 +114,7 @@ def choose_config(
         base_interval = MID_KEY_UPDATE_INTERVAL_S
 
     else:
-        base_interval = MIN_KEY_UPDATE_INTERVAL_S
+        base_interval = MAX_KEY_UPDATE_INTERVAL_S
 
     # IV-G(a): synchronization-dependent adjustment.
     if sync == "SYNCED":
@@ -132,7 +133,7 @@ def choose_config(
     if not (
         MIN_KEY_UPDATE_INTERVAL_S
         <= key_interval
-        <= MID_KEY_UPDATE_INTERVAL_S
+        <= MAX_KEY_UPDATE_INTERVAL_S
     ):
         raise RuntimeError(
             "Controller produced an invalid key-update interval"

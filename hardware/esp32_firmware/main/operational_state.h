@@ -17,6 +17,7 @@ typedef struct {
     iv_a_auxiliary_t auxiliary;
     iv_a_key_manager_t key_manager;
     iv_a_epoch_keys_t epoch_keys;
+    uint8_t state_digest[32];
     uint64_t epoch;
     bool whitening_applied;
     bool initialized;

@@ -1,0 +1,198 @@
+
+theory EAC_HKDF_Key_Separation
+begin
+
+/*
+ Symbolic HKDF abstraction.
+
+ HKDF is modeled as a public constructor:
+ hkdf(IKM, salt, info).
+
+ The abstraction assumes HKDF's PRF and
+ domain_separation properties.
+
+ It does not prove SHA_256 or the concrete
+ HKDF implementation.
+*/
+
+functions:
+    hkdf/3
+
+rule Provision:
+    [ Fr(~master), Fr(~shared) ]
+    --[ MasterProvisioned('device',~master),
+        SessionProvisioned('device',~shared) ]->
+    [ !Master('device',~master),
+      !SessionSecret('device',~shared),
+      Out('device') ]
+
+
+rule Derive_Master_Keys:
+    let
+        kmac = hkdf(master,'empty',<device,'MASTER_MAC'>)
+
+        kaead = hkdf(master,'empty',<device,'MASTER_AEAD'>)
+
+        krekey = hkdf(master,'empty',<device,'MASTER_REKEY'>)
+    in
+    [ !Master(device,master) ]
+    --[ MasterKeySet(
+            device,master,kmac,kaead,krekey) ]->
+    [ !MasterDerived(device,kmac,kaead,krekey) ]
+
+
+rule Derive_Session_Keys:
+    let
+        kmac = hkdf(shared,transcript,<'IV_A_SESSION_V1',device,'K_MAC'>)
+
+        kaead = hkdf(shared,transcript,<'IV_A_SESSION_V1',device,'K_AEAD'>)
+
+        ksync = hkdf(shared,transcript,<'IV_A_SESSION_V1',device,'K_SYNC'>)
+
+        knonce = hkdf(shared,transcript,<'IV_A_SESSION_V1',device,'K_NONCE'>)
+
+        krekey = hkdf(shared,transcript,<'IV_A_SESSION_V1',device,'K_REKEY'>)
+    in
+    [ !SessionSecret(device,shared),
+      In(transcript) ]
+    --[ SessionKeySet(
+            device,shared,transcript,
+            kmac,kaead,ksync,knonce,krekey) ]->
+    [ !SessionDerived(
+            device,kmac,kaead,ksync,knonce,krekey) ]
+
+
+rule Reveal_Master:
+    [ !Master(device,master) ]
+    --[ MasterReveal(device,master) ]->
+    [ Out(master) ]
+
+
+rule Reveal_Session_Secret:
+    [ !SessionSecret(device,shared) ]
+    --[ SessionReveal(device,shared) ]->
+    [ Out(shared) ]
+
+
+lemma master_key_separation:
+    "All d m km ka kr #i.
+        MasterKeySet(d,m,km,ka,kr) @ i
+        ==>
+        not (km = ka)
+        & not (km = kr)
+        & not (ka = kr)"
+
+
+lemma session_key_separation:
+    "All d s t km ka ks kn kr #i.
+        SessionKeySet(
+            d,s,t,km,ka,ks,kn,kr) @ i
+        ==>
+        not (km = ka)
+        & not (km = ks)
+        & not (km = kn)
+        & not (km = kr)
+        & not (ka = ks)
+        & not (ka = kn)
+        & not (ka = kr)
+        & not (ks = kn)
+        & not (ks = kr)
+        & not (kn = kr)"
+
+
+lemma master_key_confidentiality:
+    "All d m km ka kr #i #j.
+        MasterKeySet(d,m,km,ka,kr) @ i
+        & K(km) @ j
+        ==>
+        Ex #r.
+            MasterReveal(d,m) @ r
+            & r < j"
+
+
+lemma session_key_confidentiality:
+    "All d s t km ka ks kn kr #i #j.
+        SessionKeySet(
+            d,s,t,km,ka,ks,kn,kr) @ i
+        & K(ka) @ j
+        ==>
+        Ex #r.
+            SessionReveal(d,s) @ r
+            & r < j"
+
+
+
+lemma master_aead_confidentiality:
+    "All d m km ka kr #i #j.
+        MasterKeySet(d,m,km,ka,kr) @ i
+        & K(ka) @ j
+        ==>
+        Ex #r.
+            MasterReveal(d,m) @ r
+            & r < j"
+
+
+lemma master_rekey_confidentiality:
+    "All d m km ka kr #i #j.
+        MasterKeySet(d,m,km,ka,kr) @ i
+        & K(kr) @ j
+        ==>
+        Ex #r.
+            MasterReveal(d,m) @ r
+            & r < j"
+
+
+
+lemma session_mac_confidentiality:
+    "All d s t km ka ks kn kr #i #j.
+        SessionKeySet(d,s,t,km,ka,ks,kn,kr) @ i
+        & K(km) @ j
+        ==>
+        Ex #r.
+            SessionReveal(d,s) @ r
+            & r < j"
+
+
+lemma session_sync_confidentiality:
+    "All d s t km ka ks kn kr #i #j.
+        SessionKeySet(d,s,t,km,ka,ks,kn,kr) @ i
+        & K(ks) @ j
+        ==>
+        Ex #r.
+            SessionReveal(d,s) @ r
+            & r < j"
+
+
+lemma session_nonce_confidentiality:
+    "All d s t km ka ks kn kr #i #j.
+        SessionKeySet(d,s,t,km,ka,ks,kn,kr) @ i
+        & K(kn) @ j
+        ==>
+        Ex #r.
+            SessionReveal(d,s) @ r
+            & r < j"
+
+
+lemma session_rekey_confidentiality:
+    "All d s t km ka ks kn kr #i #j.
+        SessionKeySet(d,s,t,km,ka,ks,kn,kr) @ i
+        & K(kr) @ j
+        ==>
+        Ex #r.
+            SessionReveal(d,s) @ r
+            & r < j"
+
+
+lemma master_derivation_executable:
+    exists-trace
+    "Ex d m km ka kr #i.
+        MasterKeySet(d,m,km,ka,kr) @ i"
+
+
+lemma session_derivation_executable:
+    exists-trace
+    "Ex d s t km ka ks kn kr #i.
+        SessionKeySet(
+            d,s,t,km,ka,ks,kn,kr) @ i"
+
+end

@@ -42,6 +42,14 @@ int iv_a_derive_master_keys(
     const char *device_id,
     iv_a_master_keys_t *keys)
 {
+    /*
+     * Simulation-compatible master-key domains.
+     *
+     * identity = uint16_be(length) || UTF-8 device ID
+     * salt = SHA256(identity)
+     * info = "EA-IOT-v1/" || identity || purpose
+     */
+
     if (master_key == NULL || device_id == NULL ||
         device_id[0] == '\0' || keys == NULL) {
         return -1;
@@ -49,15 +57,14 @@ int iv_a_derive_master_keys(
 
     iv_a_clear_master_keys(keys);
 
-    /*
-     * IV-A derivation:
-     * K_MAC  = HKDF(K_m, ID_i || "MASTER-MAC")
-     * K_AEAD = HKDF(K_m, ID_i || "MASTER-AEAD")
-     * K_REKEY= HKDF(K_m, ID_i || "MASTER-REKEY")
-     *
-     * Implementation convention shared with the desktop server:
-     * HKDF-SHA256, no explicit salt, and ID_i || label as info.
-     */
+    const size_t id_len = strlen(device_id);
+
+    if (id_len == 0 || id_len > 64) {
+        return -1;
+    }
+
+    static const uint8_t prefix[] = "EA-IOT-v1/";
+
     static const char *labels[] = {
         "MASTER-MAC",
         "MASTER-AEAD",
@@ -70,43 +77,87 @@ int iv_a_derive_master_keys(
         keys->k_rekey
     };
 
-    size_t id_len = strlen(device_id);
-    uint8_t info[256];
+    uint8_t identity[66] = {0};
+    uint8_t salt[32] = {0};
+    uint8_t info[256] = {0};
 
-    if (id_len == 0 || id_len > 64 || id_len + 16 > sizeof(info)) {
-        return -1;
+    identity[0] = (uint8_t)(id_len >> 8);
+    identity[1] = (uint8_t)(id_len & 0xffU);
+
+    memcpy(identity + 2, device_id, id_len);
+
+    const size_t identity_len = id_len + 2;
+    const size_t prefix_len = sizeof(prefix) - 1;
+
+    const mbedtls_md_info_t *md =
+        mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+
+    int rc = -1;
+
+    if (md == NULL) {
+        goto cleanup;
     }
 
-    for (size_t i = 0; i < 3; ++i) {
-        size_t label_len = strlen(labels[i]);
+    rc = mbedtls_md(
+        md, identity, identity_len, salt
+    );
 
-        if (id_len + label_len > sizeof(info)) {
-            iv_a_clear_master_keys(keys);
-            return -1;
+    if (rc != 0) {
+        goto cleanup;
+    }
+
+    memcpy(info, prefix, prefix_len);
+
+    memcpy(
+        info + prefix_len,
+        identity,
+        identity_len
+    );
+
+    const size_t base_len =
+        prefix_len + identity_len;
+
+    for (size_t i = 0; i < 3; ++i) {
+
+        const size_t label_len = strlen(labels[i]);
+
+        if (base_len + label_len > sizeof(info)) {
+            rc = -1;
+            goto cleanup;
         }
 
-        memcpy(info, device_id, id_len);
-        memcpy(info + id_len, labels[i], label_len);
+        memcpy(
+            info + base_len,
+            labels[i],
+            label_len
+        );
 
-        int rc = derive_hkdf_sha256(
+        rc = derive_hkdf_sha256(
             master_key,
             IV_A_KDF_KEY_SIZE,
-            NULL,
-            0,
+            salt,
+            sizeof(salt),
             info,
-            id_len + label_len,
+            base_len + label_len,
             outputs[i]
         );
 
         if (rc != 0) {
-            mbedtls_platform_zeroize(info, sizeof(info));
-            iv_a_clear_master_keys(keys);
-            return rc;
+            goto cleanup;
         }
     }
 
+cleanup:
+
+    mbedtls_platform_zeroize(identity, sizeof(identity));
+    mbedtls_platform_zeroize(salt, sizeof(salt));
     mbedtls_platform_zeroize(info, sizeof(info));
-    return 0;
+
+    if (rc != 0) {
+        iv_a_clear_master_keys(keys);
+    }
+
+    return rc;
 }
 
 int iv_a_derive_session_keys(
@@ -183,6 +234,12 @@ int iv_a_derive_bootstrap_seed(
     const char *center_id,
     uint8_t seed[IV_A_KDF_KEY_SIZE])
 {
+    /*
+     * Simulation-compatible bootstrap context:
+     * EA-IOT-v1/ || encoded device identity ||
+     * encoded controller identity || BOOTSTRAP
+     */
+    static const uint8_t prefix[] = "EA-IOT-v1/";
     static const uint8_t label[] = "BOOTSTRAP";
 
     if (shared_secret == NULL || transcript_hash == NULL ||
@@ -195,16 +252,37 @@ int iv_a_derive_bootstrap_seed(
     size_t device_len = strlen(device_id);
     size_t center_len = strlen(center_id);
     size_t label_len = sizeof(label) - 1;
-    uint8_t info[64 + 64 + sizeof(label) - 1];
+    uint8_t info[
+        sizeof(prefix) - 1
+        + 2 + 64
+        + 2 + 64
+        + sizeof(label) - 1
+    ];
 
     if (device_len == 0 || device_len > 64 ||
         center_len == 0 || center_len > 64) {
         return -1;
     }
 
-    memcpy(info, device_id, device_len);
-    memcpy(info + device_len, center_id, center_len);
-    memcpy(info + device_len + center_len, label, label_len);
+    size_t offset = 0;
+
+    memcpy(info + offset, prefix, sizeof(prefix) - 1);
+    offset += sizeof(prefix) - 1;
+
+    info[offset++] = (uint8_t)(device_len >> 8);
+    info[offset++] = (uint8_t)(device_len & 0xffU);
+
+    memcpy(info + offset, device_id, device_len);
+    offset += device_len;
+
+    info[offset++] = (uint8_t)(center_len >> 8);
+    info[offset++] = (uint8_t)(center_len & 0xffU);
+
+    memcpy(info + offset, center_id, center_len);
+    offset += center_len;
+
+    memcpy(info + offset, label, label_len);
+    offset += label_len;
 
     int rc = derive_hkdf_sha256(
         shared_secret,
@@ -212,7 +290,7 @@ int iv_a_derive_bootstrap_seed(
         transcript_hash,
         IV_A_KDF_KEY_SIZE,
         info,
-        device_len + center_len + label_len,
+        offset,
         seed
     );
 

@@ -17,9 +17,9 @@
   "experimental_acceptance": false,
   "firmware_source_attested": false,
   "input_sha256": {
-    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/controlled_server_events.jsonl": "f4f964646a5cd842440189e24164591bf1a8b1344fbaac707518d05bd97c80c0",
-    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/esp32_firmware.log": "10904ad5faf403818ea879851b60678e8273ff716597d5de43a4cc7a7d83b71d",
-    "/home/researcher/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/server_experiment_manifest.json": "28a2f3311931a6977cba58726840e490a94cd706950e3e5acd9678e26fa01f21"
+    "/home/REDACTED_USER/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/controlled_server_events.jsonl": "f4f964646a5cd842440189e24164591bf1a8b1344fbaac707518d05bd97c80c0",
+    "/home/REDACTED_USER/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/esp32_firmware.log": "10904ad5faf403818ea879851b60678e8273ff716597d5de43a4cc7a7d83b71d",
+    "/home/REDACTED_USER/Desktop/EAS/hardware/results/controlled_experiments/DYNAMIC_COMPLETE_20261206_185109/server_experiment_manifest.json": "28a2f3311931a6977cba58726840e490a94cd706950e3e5acd9678e26fa01f21"
   },
   "performance_measurement_valid": false,
   "physical_energy_measurement_enabled": false,

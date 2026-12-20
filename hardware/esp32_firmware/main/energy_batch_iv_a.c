@@ -1066,11 +1066,9 @@ int iv_g_batch_iv_a_transcript_execute(
         ctx->local_public,
         ctx->peer_public,
         ctx->request_ciphertext,
-        ctx->request_ciphertext_length -
-            IV_A_REG_TAG_SIZE,
+        ctx->request_ciphertext_length,
         ctx->response_ciphertext,
-        ctx->response_ciphertext_length -
-            IV_A_REG_TAG_SIZE,
+        ctx->response_ciphertext_length,
         ctx->transcript_hash
     );
 
@@ -1137,11 +1135,9 @@ int iv_g_batch_iv_a_initial_state_prepare(
         ctx->local_public,
         ctx->peer_public,
         ctx->request_ciphertext,
-        ctx->request_ciphertext_length -
-            IV_A_REG_TAG_SIZE,
+        ctx->request_ciphertext_length,
         ctx->response_ciphertext,
-        ctx->response_ciphertext_length -
-            IV_A_REG_TAG_SIZE,
+        ctx->response_ciphertext_length,
         ctx->transcript_hash
     );
 

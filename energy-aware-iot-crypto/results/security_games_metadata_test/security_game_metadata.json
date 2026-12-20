@@ -1,6 +1,6 @@
 {
   "command_line": [
-    "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/src/energy_aware_iot_crypto/experiments/security_games.py",
+    "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/src/energy_aware_iot_crypto/experiments/security_games.py",
     "--trials",
     "2",
     "--output-dir",

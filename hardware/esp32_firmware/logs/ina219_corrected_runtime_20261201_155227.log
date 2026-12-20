@@ -1,8 +1,8 @@
 --- esp-idf-monitor 1.10.0 on /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 115200
 --- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
 Executing action: monitor
-Running idf_monitor in directory /home/researcher/Desktop/EAS/hardware/esp32_firmware
-Executing "/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/researcher/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.elf -m '/home/researcher/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/researcher/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
+Running idf_monitor in directory /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware
+Executing "/home/REDACTED_USER/.espressif/python_env/idf5.2_py3.8_env/bin/python /home/REDACTED_USER/esp/esp-idf/tools/idf_monitor.py -p /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/esp32_four_device_firmware.elf -m '/home/REDACTED_USER/.espressif/python_env/idf5.2_py3.8_env/bin/python' '/home/REDACTED_USER/esp/esp-idf/tools/idf.py' '-p' '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'"...
 ets Jun  8 2016 00:22:57
 
 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
@@ -129,16 +129,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -212,16 +212,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -295,16 +295,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -378,16 +378,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -461,16 +461,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -544,16 +544,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -627,16 +627,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -710,16 +710,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -793,16 +793,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -896,16 +896,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -979,16 +979,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1110,16 +1110,16 @@ Multicore bootloader[0m
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1193,16 +1193,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1276,16 +1276,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1359,16 +1359,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1442,16 +1442,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1525,16 +1525,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1608,16 +1608,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1691,16 +1691,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1774,16 +1774,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1857,16 +1857,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -1940,16 +1940,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2023,16 +2023,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2106,16 +2106,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2189,16 +2189,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2309,16 +2309,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2392,16 +2392,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2536,16 +2536,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2619,16 +2619,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2855,16 +2855,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -2938,16 +2938,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3021,16 +3021,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3104,16 +3104,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3187,16 +3187,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3270,16 +3270,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3353,16 +3353,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3486,16 +3486,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3569,16 +3569,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3652,16 +3652,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3735,16 +3735,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3835,16 +3835,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -3920,16 +3920,16 @@ load:0x40080404,len:3904
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4003,16 +4003,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4086,16 +4086,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4198,16 +4198,16 @@ entry 0x40080640
 [0;31mE (5669) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4281,16 +4281,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4364,16 +4364,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4447,16 +4447,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4530,16 +4530,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4613,16 +4613,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4696,16 +4696,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4779,16 +4779,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4862,16 +4862,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -4945,16 +4945,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5028,16 +5028,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5111,16 +5111,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5194,16 +5194,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5277,16 +5277,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5360,16 +5360,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5443,16 +5443,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5526,16 +5526,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5609,16 +5609,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5692,16 +5692,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5775,16 +5775,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5858,16 +5858,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -5941,16 +5941,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -6024,16 +6024,16 @@ entry 0x40080640
 [0;31mE (5670) ESP32-IOT: Cannot start without INA219 energy measurements[0m
 
 abort() was called at PC 0x400e43c4 on core 0
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
 
 
 Backtrace: 0x400818ee:0x3ffbf460 0x4008a305:0x3ffbf480 0x40091d01:0x3ffbf4a0 0x400e43c4:0x3ffbf510 0x40175857:0x3ffbf540 0x4008ae51:0x3ffbf570
---- 0x400818ee: panic_abort at /home/researcher/esp/esp-idf/components/esp_system/panic.c:472
---- 0x4008a305: esp_system_abort at /home/researcher/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
---- 0x40091d01: abort at /home/researcher/esp/esp-idf/components/newlib/abort.c:38
---- 0x400e43c4: app_main at /home/researcher/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
---- 0x40175857: main_task at /home/researcher/esp/esp-idf/components/freertos/app_startup.c:208
---- 0x4008ae51: vPortTaskWrapper at /home/researcher/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
+--- 0x400818ee: panic_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/panic.c:472
+--- 0x4008a305: esp_system_abort at /home/REDACTED_USER/esp/esp-idf/components/esp_system/port/esp_system_chip.c:93
+--- 0x40091d01: abort at /home/REDACTED_USER/esp/esp-idf/components/newlib/abort.c:38
+--- 0x400e43c4: app_main at /home/REDACTED_USER/Desktop/EAS/hardware/esp32_firmware/build/../main/main.c:14355
+--- 0x40175857: main_task at /home/REDACTED_USER/esp/esp-idf/components/freertos/app_startup.c:208
+--- 0x4008ae51: vPortTaskWrapper at /home/REDACTED_USER/esp/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:134
 
 
 
@@ -6134,7 +6134,7 @@ entry 0x40080640
 [0;32mI (5850) wifi_init: WiFi IRAM OP enabled[0m
 [0;32mI (5860) wifi_init: WiFi RX IRAM OP enabled[0m
 [0;32mI (5870) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06[0m
-[0;32mI (5950) wifi:mode : sta (02:00:00:00:00:02)[0m
+[0;32mI (5950) wifi:mode : sta (REDACTED_MAC_001)[0m
 [0;32mI (5950) wifi:enable tsf[0m
 [0;31mE (5960) ESP32-IOT: Invalid INA219 measurement[0m
 [0;31mE (6010) ESP32-IOT: Invalid INA219 measurement[0m

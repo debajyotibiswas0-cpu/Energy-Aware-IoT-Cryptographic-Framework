@@ -3894,7 +3894,8 @@ static int apply_config(
      */
     if (
         config.key_update_interval_s != 10 &&
-        config.key_update_interval_s != 20
+        config.key_update_interval_s != 20 &&
+        config.key_update_interval_s != 40
     ) {
         return -1;
     }
@@ -4674,7 +4675,7 @@ static int iv_g_udp_receive_authenticated_response(
          */
 
         if (iv_a_ack_verify(
-                plane->operational_state->epoch_keys.k_aead,
+                plane->operational_state->epoch_keys.k_ack_aead,
                 plane->operational_state->epoch_keys.k_ack_nonce,
                 &plane->pending_context,
                 ack,
@@ -8650,6 +8651,8 @@ static int iv_a_recovery_probe_verify_callback(
     packet_context.epoch = target_epoch;
     packet_context.sequence = sequence;
     packet_context.direction = 0U;
+    memcpy(packet_context.state_digest,
+           context->candidate.candidate.state_digest, 32U);
 
     /*
      * Measure actual candidate-state AEAD protection,
@@ -8983,7 +8986,7 @@ static int iv_a_recovery_probe_verify_callback(
 
     const int ack_verification_result =
         iv_a_ack_verify(
-            context->candidate.candidate.epoch_keys.k_aead,
+            context->candidate.candidate.epoch_keys.k_ack_aead,
             context->candidate.candidate.epoch_keys.k_ack_nonce,
             &packet_context,
             ack,
@@ -11096,7 +11099,7 @@ static int perform_iv_a_session_establishment(uint64_t session_counter)
     }
 
     /*
-     * Transcript includes ciphertext bodies but excludes 16-byte AEAD tags.
+     * Transcript includes complete ciphertexts and 16-byte AEAD tags.
      */
     if (request_ciphertext_length <= IV_A_REG_TAG_SIZE ||
         response_ciphertext_length <= IV_A_REG_TAG_SIZE ||
@@ -11110,9 +11113,9 @@ static int perform_iv_a_session_establishment(uint64_t session_counter)
             device_public_key,
             center_public_key,
             request_ciphertext,
-            request_ciphertext_length - IV_A_REG_TAG_SIZE,
+            request_ciphertext_length,
             response_ciphertext,
-            response_ciphertext_length - IV_A_REG_TAG_SIZE,
+            response_ciphertext_length,
             iv_a_transcript_hash_value) != 0) {
         ESP_LOGE(TAG, "Could not compute IV-A handshake transcript");
         goto cleanup;
@@ -17974,6 +17977,7 @@ static int iv_g_kdf_batch_prepare(void *opaque)
         rc = iv_a_key_manager_get_epoch_keys(
             &context->manager,
             context->t_sess,
+            CONFIG_DEVICE_ID,
             &context->epoch_keys
         );
     }
@@ -18090,6 +18094,7 @@ static int iv_g_kdf_batch_execute(
     rc = iv_a_key_manager_get_epoch_keys(
         &context->manager,
         context->t_sess,
+        CONFIG_DEVICE_ID,
         &context->epoch_keys
     );
 
@@ -21307,7 +21312,9 @@ static int iv_g_iv_e_batch_prepare(void *opaque)
             if (iv_a_secure_packet_encrypt(
                     context->state.epoch_keys.k_aead,
                     context->state.epoch_keys.k_enc_nonce,
-                    &context->packet_context,
+                    iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
                     context->plaintext,
                     context->payload_bytes,
                     context->prepared_packets +
@@ -21362,9 +21369,11 @@ static int iv_g_iv_e_batch_prepare(void *opaque)
                 (uint64_t)i + 1ULL;
 
             if (iv_a_ack_create(
-                    context->state.epoch_keys.k_aead,
+                    context->state.epoch_keys.k_ack_aead,
                     context->state.epoch_keys.k_ack_nonce,
-                    &context->packet_context,
+                    iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
                     IV_A_ACK_STATUS_OK,
                     context->prepared_acks +
                         (size_t)i * IV_A_ACK_MAX_SIZE,
@@ -21459,7 +21468,9 @@ static int iv_g_iv_e_batch_execute(
         result = iv_a_secure_packet_encrypt(
             context->state.epoch_keys.k_aead,
             context->state.epoch_keys.k_enc_nonce,
-            &context->packet_context,
+            iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
             context->plaintext,
             context->payload_bytes,
             context->packet,
@@ -21497,7 +21508,9 @@ static int iv_g_iv_e_batch_execute(
         result = iv_a_secure_packet_decrypt(
             context->state.epoch_keys.k_aead,
             context->state.epoch_keys.k_enc_nonce,
-            &context->packet_context,
+            iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
             context->prepared_packets +
                 (size_t)execution_index *
                 context->prepared_packet_stride,
@@ -21531,9 +21544,11 @@ static int iv_g_iv_e_batch_execute(
         iv_g_cycle_begin(&stamp);
 
         result = iv_a_ack_create(
-            context->state.epoch_keys.k_aead,
+            context->state.epoch_keys.k_ack_aead,
             context->state.epoch_keys.k_ack_nonce,
-            &context->packet_context,
+            iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
             IV_A_ACK_STATUS_OK,
             context->ack,
             sizeof(context->ack),
@@ -21564,9 +21579,11 @@ static int iv_g_iv_e_batch_execute(
         iv_g_cycle_begin(&stamp);
 
         result = iv_a_ack_verify(
-            context->state.epoch_keys.k_aead,
+            context->state.epoch_keys.k_ack_aead,
             context->state.epoch_keys.k_ack_nonce,
-            &context->packet_context,
+            iv_a_packet_context_bind_digest(
+                &context->packet_context,
+                context->state.state_digest),
             context->prepared_acks +
                 (size_t)execution_index *
                 IV_A_ACK_MAX_SIZE,

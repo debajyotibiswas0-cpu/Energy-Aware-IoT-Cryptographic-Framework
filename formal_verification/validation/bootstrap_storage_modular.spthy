@@ -1,0 +1,269 @@
+theory EAC_Bootstrap_Storage_Modular
+begin
+
+builtins: hashing
+
+functions:
+    hkdf/3,
+    aead_enc/4,
+    aead_dec/4
+
+equations:
+    aead_dec(aead_enc(m,k,n,a),k,n,a) = m
+
+/*
+   Modular post-handshake storage model.
+
+   Assumes an honestly established authenticated session.
+
+   The fresh DH secret abstracts the output of the
+   previously modeled X25519 handshake.
+
+   This model does not independently prove handshake
+   authentication, DH security, or secure erasure.
+
+   Storage exposure and master-key exposure remain
+   independent adversarial capabilities.
+*/
+
+rule Establish_Abstract_Session:
+    let
+        c = 'controller'
+        transcript = h(<~d,c,~sd,~sc,~context>)
+        binding = h(<transcript,'SESSION_BIND'>)
+
+        seed = hkdf(
+            ~z,transcript,
+            <'EA_IOT_V1',~d,c,'BOOTSTRAP'>)
+
+        krekey = hkdf(
+            ~master,h(~d),
+            <'EA_IOT_V1',~d,'MASTER_REKEY'>)
+    in
+    [ Fr(~d),
+      Fr(~master),
+      Fr(~sd),
+      Fr(~sc),
+      Fr(~context),
+      Fr(~z) ]
+    --[ DeviceSessionEstablished(
+            ~d,c,~sd,~sc,binding,~z,seed) ]->
+    [ !Master(~d,c,~master),
+      BootstrapPersistPending(
+          ~d,c,~sd,~sc,binding,~z,seed,krekey),
+      !RetainedBootstrap(
+          ~d,c,~sd,~sc,binding,~z,seed),
+      Out(<~d,c,~sd,~sc,transcript,binding>) ]
+
+rule Reveal_Master:
+    [ !Master(d,c,master) ]
+    --[ MasterReveal(d,c,master) ]->
+    [ Out(master) ]
+
+rule Persist_Bootstrap:
+    let
+        aad = <'BOOTSTRAP_RESUMPTION_V1',d,~sid>
+        key = hkdf(master,'ZERO_SALT',aad)
+        payload = <d,c,sd,sc,binding,z,seed,krekey>
+        envelope = aead_enc(payload,key,~sn,aad)
+    in
+    [ BootstrapPersistPending(
+          d,c,sd,sc,binding,z,seed,krekey),
+      !Master(d,c,master),
+      Fr(~sid),
+      Fr(~sn) ]
+    --[ BootstrapPersisted(
+            d,c,sd,sc,binding,~sid) ]->
+    [ !BootstrapEnvelope(
+          d,c,sd,sc,binding,~sid,~sn,envelope),
+      Out(~sid) ]
+
+rule Reveal_Bootstrap_Storage:
+    [ !BootstrapEnvelope(
+          d,c,sd,sc,binding,sid,sn,envelope) ]
+    --[ BootstrapStorageReveal(
+            d,c,sd,sc,binding,sid) ]->
+    [ Out(<sid,sn,envelope>) ]
+
+rule Reveal_Retained_DH_Secret:
+    [ !RetainedBootstrap(
+          d,c,sd,sc,binding,z,seed) ]
+    --[ RetainedDHReveal(
+            d,c,sd,sc,binding,z) ]->
+    [ Out(z) ]
+
+rule Reveal_Retained_Bootstrap_Seed:
+    [ !RetainedBootstrap(
+          d,c,sd,sc,binding,z,seed) ]
+    --[ RetainedSeedReveal(
+            d,c,sd,sc,binding,seed) ]->
+    [ Out(seed) ]
+
+lemma bootstrap_storage_executable:
+    exists-trace
+    "Ex d c sd sc binding z seed sid #i #p.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & BootstrapPersisted(
+            d,c,sd,sc,binding,sid) @ p
+        & i < p"
+
+lemma storage_only_exposure_executable:
+    exists-trace
+    "Ex d c sd sc binding z seed sid #i #s.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & BootstrapStorageReveal(
+            d,c,sd,sc,binding,sid) @ s
+        & i < s
+        & not (Ex master #r.
+            MasterReveal(d,c,master) @ r)
+        & not (Ex value #r.
+            RetainedDHReveal(
+                d,c,sd,sc,binding,value) @ r)
+        & not (Ex value #r.
+            RetainedSeedReveal(
+                d,c,sd,sc,binding,value) @ r)"
+
+lemma master_only_with_storage_executable:
+    exists-trace
+    "Ex d c sd sc binding z seed sid master
+        #i #p #r #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & BootstrapPersisted(
+            d,c,sd,sc,binding,sid) @ p
+        & MasterReveal(d,c,master) @ r
+        & K(master) @ j
+        & i < p
+        & p < r
+        & r < j
+        & not (Ex m #q.
+            MasterReveal(d,c,m) @ q
+            & q < i)
+        & not (Ex s #q.
+            BootstrapStorageReveal(
+                d,c,sd,sc,binding,s) @ q)
+        & not (Ex value #q.
+            RetainedDHReveal(
+                d,c,sd,sc,binding,value) @ q)
+        & not (Ex value #q.
+            RetainedSeedReveal(
+                d,c,sd,sc,binding,value) @ q)"
+
+lemma negative_master_and_storage_compromise:
+    exists-trace
+    "Ex d c sd sc binding z seed sid master
+        #i #r #s #j #k.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & MasterReveal(d,c,master) @ r
+        & BootstrapStorageReveal(
+            d,c,sd,sc,binding,sid) @ s
+        & K(z) @ j
+        & K(seed) @ k
+        & i < r
+        & i < s
+        & r < j
+        & s < j
+        & r < k
+        & s < k
+        & not (Ex m #q.
+            MasterReveal(d,c,m) @ q
+            & q < i)
+        & not (Ex value #q.
+            RetainedDHReveal(
+                d,c,sd,sc,binding,value) @ q)
+        & not (Ex value #q.
+            RetainedSeedReveal(
+                d,c,sd,sc,binding,value) @ q)"
+
+lemma negative_retained_dh_compromise:
+    exists-trace
+    "Ex d c sd sc binding z seed #i #r #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & RetainedDHReveal(
+            d,c,sd,sc,binding,z) @ r
+        & K(z) @ j
+        & i < r
+        & r < j
+        & not (Ex master #q.
+            MasterReveal(d,c,master) @ q)
+        & not (Ex sid #q.
+            BootstrapStorageReveal(
+                d,c,sd,sc,binding,sid) @ q)
+        & not (Ex value #q.
+            RetainedSeedReveal(
+                d,c,sd,sc,binding,value) @ q)"
+
+lemma negative_retained_seed_compromise:
+    exists-trace
+    "Ex d c sd sc binding z seed #i #r #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & RetainedSeedReveal(
+            d,c,sd,sc,binding,seed) @ r
+        & K(seed) @ j
+        & i < r
+        & r < j
+        & not (Ex master #q.
+            MasterReveal(d,c,master) @ q)
+        & not (Ex sid #q.
+            BootstrapStorageReveal(
+                d,c,sd,sc,binding,sid) @ q)
+        & not (Ex value #q.
+            RetainedDHReveal(
+                d,c,sd,sc,binding,value) @ q)"
+
+/* Conditional confidentiality of the retained DH secret. */
+
+lemma modular_dh_secret_confidentiality:
+    "All d c sd sc binding z seed #i #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & K(z) @ j
+        ==>
+        (
+          (Ex #r.
+              RetainedDHReveal(
+                  d,c,sd,sc,binding,z) @ r
+              & r < j)
+          |
+          (Ex master sid #r #s.
+              MasterReveal(d,c,master) @ r
+              & BootstrapStorageReveal(
+                  d,c,sd,sc,binding,sid) @ s
+              & r < j
+              & s < j)
+        )"
+
+
+/* Conditional confidentiality of the bootstrap seed. */
+
+lemma modular_bootstrap_seed_confidentiality:
+    "All d c sd sc binding z seed #i #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & K(seed) @ j
+        ==>
+        (
+          (Ex #r.
+              RetainedDHReveal(
+                  d,c,sd,sc,binding,z) @ r
+              & r < j)
+          |
+          (Ex #r.
+              RetainedSeedReveal(
+                  d,c,sd,sc,binding,seed) @ r
+              & r < j)
+          |
+          (Ex master sid #r #s.
+              MasterReveal(d,c,master) @ r
+              & BootstrapStorageReveal(
+                  d,c,sd,sc,binding,sid) @ s
+              & r < j
+              & s < j)
+        )"
+
+end

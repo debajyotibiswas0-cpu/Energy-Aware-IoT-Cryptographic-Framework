@@ -36,7 +36,19 @@ class TestSessionKeyDerivation(unittest.TestCase):
             hashlib.sha256,
         ).digest()
 
-        info = b"DEVICE_01CENTER_01BOOTSTRAP"
+        device = self.device_id.encode("utf-8")
+        center = self.center_id.encode("utf-8")
+
+        # Canonical bootstrap context with domain
+        # separation and length-prefixed identities.
+        info = (
+            b"EA-IOT-v1/"
+            + len(device).to_bytes(2, "big")
+            + device
+            + len(center).to_bytes(2, "big")
+            + center
+            + b"BOOTSTRAP"
+        )
 
         expected = hmac.new(
             prk,

@@ -1,0 +1,253 @@
+theory EAC_HKDF_Key_Separation begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, hkdf/3, pair/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+
+
+
+
+rule (modulo E) Provision:
+   [ Fr( ~master ), Fr( ~shared ) ]
+  --[
+  MasterProvisioned( 'device', ~master ),
+  SessionProvisioned( 'device', ~shared )
+  ]->
+   [
+   !Master( 'device', ~master ), !SessionSecret( 'device', ~shared ),
+   Out( 'device' )
+   ]
+
+rule (modulo E) Derive_Master_Keys:
+   [ !Master( device, master ) ]
+  --[
+  MasterKeySet( device, master,
+                hkdf(master, 'empty', <device, 'MASTER_MAC'>),
+                hkdf(master, 'empty', <device, 'MASTER_AEAD'>),
+                hkdf(master, 'empty', <device, 'MASTER_REKEY'>)
+  )
+  ]->
+   [
+   !MasterDerived( device, hkdf(master, 'empty', <device, 'MASTER_MAC'>),
+                   hkdf(master, 'empty', <device, 'MASTER_AEAD'>),
+                   hkdf(master, 'empty', <device, 'MASTER_REKEY'>)
+   )
+   ]
+
+rule (modulo E) Derive_Session_Keys:
+   [ !SessionSecret( device, shared ), In( transcript ) ]
+  --[
+  SessionKeySet( device, shared, transcript,
+                 hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_MAC'>),
+                 hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_AEAD'>),
+                 hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_SYNC'>),
+                 hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_NONCE'>),
+                 hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_REKEY'>)
+  )
+  ]->
+   [
+   !SessionDerived( device,
+                    hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_MAC'>),
+                    hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_AEAD'>),
+                    hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_SYNC'>),
+                    hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_NONCE'>),
+                    hkdf(shared, transcript, <'IV_A_SESSION_V1', device, 'K_REKEY'>)
+   )
+   ]
+
+rule (modulo E) Reveal_Master:
+   [ !Master( device, master ) ]
+  --[ MasterReveal( device, master ) ]->
+   [ Out( master ) ]
+
+rule (modulo E) Reveal_Session_Secret:
+   [ !SessionSecret( device, shared ) ]
+  --[ SessionReveal( device, shared ) ]->
+   [ Out( shared ) ]
+
+lemma master_key_separation:
+  all-traces
+  "∀ d m km ka kr #i.
+    (MasterKeySet( d, m, km, ka, kr ) @ #i) ⇒
+    (((¬(km = ka)) ∧ (¬(km = kr))) ∧ (¬(ka = kr)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d m km ka kr #i.
+  (MasterKeySet( d, m, km, ka, kr ) @ #i)
+ ∧
+  ((km = ka) ∨ (km = kr) ∨ (ka = kr))"
+*/
+by sorry
+
+lemma session_key_separation:
+  all-traces
+  "∀ d s t km ka ks kn kr #i.
+    (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ⇒
+    ((((((((((¬(km = ka)) ∧ (¬(km = ks))) ∧ (¬(km = kn))) ∧ (¬(km = kr))) ∧
+          (¬(ka = ks))) ∧
+         (¬(ka = kn))) ∧
+        (¬(ka = kr))) ∧
+       (¬(ks = kn))) ∧
+      (¬(ks = kr))) ∧
+     (¬(kn = kr)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i)
+ ∧
+  ((km = ka) ∨
+   (km = ks) ∨
+   (km = kn) ∨
+   (km = kr) ∨
+   (ka = ks) ∨
+   (ka = kn) ∨
+   (ka = kr) ∨
+   (ks = kn) ∨
+   (ks = kr) ∨
+   (kn = kr))"
+*/
+by sorry
+
+lemma master_key_confidentiality:
+  all-traces
+  "∀ d m km ka kr #i #j.
+    ((MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( km ) @ #j)) ⇒
+    (∃ #r. (MasterReveal( d, m ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d m km ka kr #i #j.
+  (MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( km ) @ #j)
+ ∧
+  ∀ #r. (MasterReveal( d, m ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma session_key_confidentiality:
+  all-traces
+  "∀ d s t km ka ks kn kr #i #j.
+    ((SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( ka ) @ #j)) ⇒
+    (∃ #r. (SessionReveal( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i #j.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( ka ) @ #j)
+ ∧
+  ∀ #r. (SessionReveal( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma master_aead_confidentiality:
+  all-traces
+  "∀ d m km ka kr #i #j.
+    ((MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( ka ) @ #j)) ⇒
+    (∃ #r. (MasterReveal( d, m ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d m km ka kr #i #j.
+  (MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( ka ) @ #j)
+ ∧
+  ∀ #r. (MasterReveal( d, m ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma master_rekey_confidentiality:
+  all-traces
+  "∀ d m km ka kr #i #j.
+    ((MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( kr ) @ #j)) ⇒
+    (∃ #r. (MasterReveal( d, m ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d m km ka kr #i #j.
+  (MasterKeySet( d, m, km, ka, kr ) @ #i) ∧ (K( kr ) @ #j)
+ ∧
+  ∀ #r. (MasterReveal( d, m ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma session_mac_confidentiality:
+  all-traces
+  "∀ d s t km ka ks kn kr #i #j.
+    ((SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( km ) @ #j)) ⇒
+    (∃ #r. (SessionReveal( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i #j.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( km ) @ #j)
+ ∧
+  ∀ #r. (SessionReveal( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma session_sync_confidentiality:
+  all-traces
+  "∀ d s t km ka ks kn kr #i #j.
+    ((SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( ks ) @ #j)) ⇒
+    (∃ #r. (SessionReveal( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i #j.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( ks ) @ #j)
+ ∧
+  ∀ #r. (SessionReveal( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma session_nonce_confidentiality:
+  all-traces
+  "∀ d s t km ka ks kn kr #i #j.
+    ((SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( kn ) @ #j)) ⇒
+    (∃ #r. (SessionReveal( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i #j.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( kn ) @ #j)
+ ∧
+  ∀ #r. (SessionReveal( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma session_rekey_confidentiality:
+  all-traces
+  "∀ d s t km ka ks kn kr #i #j.
+    ((SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( kr ) @ #j)) ⇒
+    (∃ #r. (SessionReveal( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s t km ka ks kn kr #i #j.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i) ∧ (K( kr ) @ #j)
+ ∧
+  ∀ #r. (SessionReveal( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+by sorry
+
+lemma master_derivation_executable:
+  exists-trace "∃ d m km ka kr #i. MasterKeySet( d, m, km, ka, kr ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d m km ka kr #i. (MasterKeySet( d, m, km, ka, kr ) @ #i)"
+*/
+by sorry
+
+lemma session_derivation_executable:
+  exists-trace
+  "∃ d s t km ka ks kn kr #i.
+    SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d s t km ka ks kn kr #i.
+  (SessionKeySet( d, s, t, km, ka, ks, kn, kr ) @ #i)"
+*/
+by sorry
+
+
+
+
+
+
+
+
+
+end
+

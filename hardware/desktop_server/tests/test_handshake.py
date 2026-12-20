@@ -387,8 +387,8 @@ class TestIVAAHandshake(unittest.TestCase):
             center_nonce,
             public,
             center_public,
-            bytes.fromhex(request["ciphertext"])[:-16],
-            response_ciphertext[:-16],
+            bytes.fromhex(request["ciphertext"]),
+            response_ciphertext,
         )
 
         bootstrap = derive_bootstrap_seed(

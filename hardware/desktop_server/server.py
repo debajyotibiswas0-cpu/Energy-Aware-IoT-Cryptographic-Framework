@@ -101,32 +101,55 @@ from iv_e_partial_rekey import (
     PartialRekeyProtocolError,
 )
 
-def derive_hardware_epoch_keys(session_key: bytes,
-                               t_sess: bytes) -> dict:
-    """Derive the three IV-D operational keys exactly as ESP32 key_manager.c.
+def derive_hardware_epoch_keys(
+    session_key: bytes,
+    t_sess: bytes,
+    device_id: str,
+    epoch: int,
+) -> dict:
+    """Derive four context-bound operational keys."""
 
-    HKDF-SHA256:
-        IKM  = K_s
-        salt = empty
-        info = T_sess || label
-        L    = 32 bytes
-    """
     if not isinstance(session_key, bytes) or len(session_key) != 32:
-        raise ValueError("IV-D session key must be exactly 32 bytes")
-    if not isinstance(t_sess, bytes) or len(t_sess) != 32:
-        raise ValueError("T_sess must be exactly 32 bytes")
+        raise ValueError("Invalid session key")
 
-    def derive(label: bytes) -> bytes:
+    if not isinstance(t_sess, bytes) or len(t_sess) != 32:
+        raise ValueError("Invalid session binding")
+
+    if not isinstance(device_id, str) or not device_id:
+        raise ValueError("Invalid device identity")
+
+    if type(epoch) is not int or not 0 <= epoch < (1 << 64):
+        raise ValueError("Invalid epoch")
+
+    device = device_id.encode("utf-8")
+
+    if not 1 <= len(device) <= 64:
+        raise ValueError("Invalid device identity length")
+
+    session = t_sess.hex().encode("ascii")
+
+    context = (
+        len(device).to_bytes(4, "big") + device
+        + len(session).to_bytes(4, "big") + session
+        + epoch.to_bytes(8, "big")
+        + t_sess
+    )
+
+    def derive(label):
         return HKDF(
             algorithm=hashes.SHA256(),
             length=32,
             salt=None,
-            info=t_sess + label,
+            info=(
+                b"EA-IOT-v1/KEY-DERIVATION/OPERATIONAL/"
+                + context + b"/" + label
+            ),
         ).derive(session_key)
 
     return {
-        "k_aead": derive(b"AEAD"),
-        "k_enc_nonce": derive(b"ENC-NONCE"),
+        "k_aead": derive(b"APPLICATION-AEAD"),
+        "k_enc_nonce": derive(b"APPLICATION-ENC-NONCE"),
+        "k_ack_aead": derive(b"ACK-AEAD"),
         "k_ack_nonce": derive(b"ACK-NONCE"),
     }
 
@@ -1640,7 +1663,8 @@ def runtime_key_update_timing(
 
     if (
         type(interval_s) is not int
-        or interval_s not in (10, 20)
+        or interval_s not in (10, 20, 40)
+        or (interval_s == 40 and config.mode != "LOW")
     ):
         raise ValueError(
             "Invalid adaptive key-update interval"
@@ -1745,7 +1769,8 @@ def serialize_config(
 
     if (
         type(config.key_update_interval_s) is not int
-        or config.key_update_interval_s not in (10, 20)
+        or config.key_update_interval_s not in (10, 20, 40)
+        or (config.key_update_interval_s == 40 and config.mode != "LOW")
     ):
         raise ValueError(
             "Invalid runtime key-update interval"
@@ -1893,7 +1918,10 @@ async def _advance_server_key_epoch_locked(
         operational_keys = derive_hardware_epoch_keys(
             candidate_key,
             bootstrap["session_binding_token"],
+            device_id,
+            next_epoch,
         )
+        operational_keys["state_digest"] = candidate_digest
 
         # Construct a separate manager; do not mutate the committed one.
         candidate_key_manager = KeyManager(previous_epoch_state)
@@ -2260,7 +2288,10 @@ def _commit_server_partial_rekey(
     candidate_operational_keys = derive_hardware_epoch_keys(
         candidate_epoch_state.session_key,
         t_sess,
+        device_id,
+        candidate_epoch_state.epoch,
     )
+    candidate_operational_keys["state_digest"] = candidate_epoch_state.state_digest
 
     # Prepare replacement runtime records before publishing them.
     candidate_iv_b_state = {
@@ -3500,7 +3531,10 @@ async def handle_client(reader: asyncio.StreamReader,
             operational_keys = derive_hardware_epoch_keys(
                 epoch_state.session_key,
                 session_result["session_binding_token"],
+                device_id,
+                epoch_state.epoch,
             )
+            operational_keys["state_digest"] = epoch_state.state_digest
             initial_state_digest = epoch_state.state_digest
 
             drbg_output = None
@@ -3551,7 +3585,10 @@ async def handle_client(reader: asyncio.StreamReader,
             operational_keys = derive_hardware_epoch_keys(
                 initial_session_key,
                 session_result["session_binding_token"],
+                device_id,
+                epoch_state.epoch,
             )
+            operational_keys["state_digest"] = epoch_state.state_digest
 
             initial_key_lifetime = _iv_g_new_key_lifetime()
 
@@ -3814,6 +3851,7 @@ async def handle_client(reader: asyncio.StreamReader,
                         current_epoch,
                         0,
                         packet,
+                        state_digest=keys["state_digest"],
                     )
 
                     # Only authenticated experimental APPLICATION
@@ -6330,6 +6368,7 @@ async def handle_client(reader: asyncio.StreamReader,
                         received_epoch,
                         0,
                         decrypt_packet,
+                        state_digest=keys["state_digest"],
                     )
 
             except InvalidTag:
@@ -6571,7 +6610,7 @@ async def handle_client(reader: asyncio.StreamReader,
                     raise ValueError("Malformed IV-D recovery probe")
 
                 recovery_ack = create_ack(
-                    keys["k_aead"],
+                    keys["k_ack_aead"],
                     keys["k_ack_nonce"],
                     device_id,
                     t_sess,
@@ -6579,6 +6618,7 @@ async def handle_client(reader: asyncio.StreamReader,
                     sequence,
                     0,
                     ACK_STATUS_OK,
+                    state_digest=keys["state_digest"],
                 )
 
                 # Persist authenticated IVRP acceptance before ACK delivery.
@@ -6998,7 +7038,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 ):
 
                     rejection_ack_frame = create_ack(
-                        keys["k_aead"],
+                        keys["k_ack_aead"],
                         keys["k_ack_nonce"],
                         device_id,
                         t_sess,
@@ -7006,6 +7046,7 @@ async def handle_client(reader: asyncio.StreamReader,
                         sequence,
                         0,
                         ACK_STATUS_KEY_EXPIRED,
+                        state_digest=keys["state_digest"],
                     )
 
                     # Consume the authenticated request without
@@ -7402,7 +7443,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 # Exactly one authenticated response pair.
                 # No normal configuration has been encrypted.
                 refresh_ack_frame = create_ack(
-                    keys["k_aead"],
+                    keys["k_ack_aead"],
                     keys["k_ack_nonce"],
                     device_id,
                     t_sess,
@@ -7410,6 +7451,7 @@ async def handle_client(reader: asyncio.StreamReader,
                     sequence,
                     0,
                     ACK_STATUS_OK,
+                    state_digest=keys["state_digest"],
                 )
 
                 refresh_config_frame = encrypt_data_packet(
@@ -7421,6 +7463,7 @@ async def handle_client(reader: asyncio.StreamReader,
                     sequence,
                     1,
                     IV_G_REFRESH_REQUIRED_BODY,
+                    state_digest=keys["state_digest"],
                 )
 
                 # Consume the authenticated request before sending.
@@ -7487,7 +7530,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 if final_application_key_timing["due"]:
 
                     rejection_ack_frame = create_ack(
-                        keys["k_aead"],
+                        keys["k_ack_aead"],
                         keys["k_ack_nonce"],
                         device_id,
                         t_sess,
@@ -7495,6 +7538,7 @@ async def handle_client(reader: asyncio.StreamReader,
                         sequence,
                         0,
                         ACK_STATUS_KEY_EXPIRED,
+                        state_digest=keys["state_digest"],
                     )
 
                     last_sequence = sequence
@@ -7591,7 +7635,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 if final_application_configuration_expired:
 
                     rejection_ack_frame = create_ack(
-                        keys["k_aead"],
+                        keys["k_ack_aead"],
                         keys["k_ack_nonce"],
                         device_id,
                         t_sess,
@@ -7599,6 +7643,7 @@ async def handle_client(reader: asyncio.StreamReader,
                         sequence,
                         0,
                         ACK_STATUS_CONFIG_EXPIRED,
+                        state_digest=keys["state_digest"],
                     )
 
                     # Retire the authenticated request sequence.
@@ -7662,7 +7707,7 @@ async def handle_client(reader: asyncio.StreamReader,
             # durable cryptographic state commitment.
 
             ack_frame = create_ack(
-                keys["k_aead"],
+                keys["k_ack_aead"],
                 keys["k_ack_nonce"],
                 device_id,
                 t_sess,
@@ -7670,6 +7715,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 sequence,
                 0,
                 ACK_STATUS_OK,
+                state_digest=keys["state_digest"],
             )
 
             config_frame = encrypt_data_packet(
@@ -7681,6 +7727,7 @@ async def handle_client(reader: asyncio.StreamReader,
                 sequence,
                 1,
                 wire_config.encode("ascii"),
+                state_digest=keys["state_digest"],
             )
 
             if not rekey_due:

@@ -17,7 +17,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 
 MAGIC = b"PR"
-VERSION = 1
+VERSION = 2
 MESSAGE_REQUEST = 1
 MESSAGE_RESPONSE = 2
 
@@ -27,11 +27,11 @@ KEY_SIZE = 32
 MAX_ID_SIZE = 64
 MAX_UINT64 = (1 << 64) - 1
 
-LABEL_MAC_KEY = b"EA-IOT-v1/IV-E/PARTIAL-REKEY/MAC-KEY"
-LABEL_AEAD_KEY = b"EA-IOT-v1/IV-E/PARTIAL-REKEY/AEAD-KEY"
-LABEL_REQUEST_AAD = b"EA-IOT-v1/IV-E/PARTIAL-REKEY/REQUEST-AAD"
-LABEL_RESPONSE_AAD = b"EA-IOT-v1/IV-E/PARTIAL-REKEY/RESPONSE-AAD"
-LABEL_NEW_SEED = b"EA-IOT-v1/IV-E/PARTIAL-REKEY/NEW-SEED"
+LABEL_MAC_KEY = b"EA-IOT-v1/IV-F/PARTIAL-REKEY/MAC-KEY"
+LABEL_AEAD_KEY = b"EA-IOT-v1/IV-F/PARTIAL-REKEY/AEAD-KEY"
+LABEL_REQUEST_AAD = b"EA-IOT-v1/IV-F/PARTIAL-REKEY/REQUEST-AAD"
+LABEL_RESPONSE_AAD = b"EA-IOT-v1/IV-F/PARTIAL-REKEY/RESPONSE-AAD"
+LABEL_NEW_SEED = b"EA-IOT-v1/IV-F/PARTIAL-REKEY/NEW-SEED"
 
 DEVICE_NONCE_LABEL = b"PARTIAL-REKEY-D"
 CONTROLLER_NONCE_LABEL = b"PARTIAL-REKEY-C"
@@ -85,16 +85,27 @@ def derive_protocol_keys(k_m_i):
     }
 
 
+
+def _field(value):
+    return struct.pack(">I", len(value)) + value
+
+
+def _session_identity(device_id_bytes, t_sess):
+    return (
+        _field(device_id_bytes)
+        + _field(t_sess.hex().encode("ascii"))
+    )
+
+
 def _derive_nonce(mac_key, t_sess, device_id_bytes, counter, label):
     if len(t_sess) != 32:
         raise ValueError("T_sess must be exactly 32 bytes")
 
     message = (
         label
-        + struct.pack(">I", len(device_id_bytes))
-        + device_id_bytes
+        + _session_identity(device_id_bytes, t_sess)
         + _u64(counter)
-        + t_sess
+        + _field(t_sess)
     )
     return hmac.new(mac_key, message, hashlib.sha256).digest()[:NONCE_SIZE]
 
@@ -102,29 +113,27 @@ def _derive_nonce(mac_key, t_sess, device_id_bytes, counter, label):
 def _request_aad(device_id_bytes, device_counter, t_sess):
     return (
         LABEL_REQUEST_AAD
-        + DEVICE_DIRECTION
-        + struct.pack(">I", len(device_id_bytes))
-        + device_id_bytes
+        + _session_identity(device_id_bytes, t_sess)
         + _u64(device_counter)
-        + t_sess
+        + _field(t_sess)
+        + DEVICE_DIRECTION
     )
 
 
 def _response_aad(
     device_id_bytes, device_counter, controller_counter,
-    nonce_device, t_sess
+    nonce_device, nonce_controller, t_sess
 ):
     return (
         LABEL_RESPONSE_AAD
-        + CONTROLLER_DIRECTION
-        + struct.pack(">I", len(device_id_bytes))
-        + device_id_bytes
+        + _session_identity(device_id_bytes, t_sess)
         + _u64(device_counter)
         + _u64(controller_counter)
-        + nonce_device
-        + t_sess
+        + _field(nonce_device)
+        + _field(nonce_controller)
+        + _field(t_sess)
+        + CONTROLLER_DIRECTION
     )
-
 
 def parse_request(k_m_i, t_sess, expected_device_id, frame):
     """Authenticate and decode the ESP32 PR/type-1 request frame."""
@@ -137,7 +146,7 @@ def parse_request(k_m_i, t_sess, expected_device_id, frame):
 
     # Header + ID + device counter + device nonce +
     # encrypted(uint32 ID length + ID + counter + nonce) + tag.
-    expected_length = 8 + len(identity) + 8 + 12 + (4 + len(identity) + 8 + 12) + 16
+    expected_length = 8 + len(identity) + 8 + 12 + (4 + len(identity) + 8 + 4 + 12) + 16
     if len(frame) != expected_length:
         raise PartialRekeyProtocolError("Invalid request frame length")
 
@@ -158,6 +167,9 @@ def parse_request(k_m_i, t_sess, expected_device_id, frame):
     offset += 8
     nonce_device = frame[offset:offset + NONCE_SIZE]
     offset += NONCE_SIZE
+
+    if device_counter == 0:
+        raise PartialRekeyProtocolError("Zero device counter")
 
     ciphertext_and_tag = frame[offset:]
     keys = derive_protocol_keys(k_m_i)
@@ -183,7 +195,7 @@ def parse_request(k_m_i, t_sess, expected_device_id, frame):
         struct.pack(">I", len(identity))
         + identity
         + _u64(device_counter)
-        + nonce_device
+        + _field(nonce_device)
     )
     if not hmac.compare_digest(plaintext, expected_plaintext):
         raise PartialRekeyProtocolError("Request plaintext binding mismatch")
@@ -209,10 +221,11 @@ def derive_new_seed(
 
     info = (
         LABEL_NEW_SEED
-        + nonce_device
-        + nonce_controller
+        + _field(nonce_device)
+        + _field(nonce_controller)
         + _u64(device_counter)
         + _u64(controller_counter)
+        + _field(t_sess)
         + SEED_SUFFIX
     )
     return _hkdf(k_m_i, t_sess, info)
@@ -230,6 +243,9 @@ def build_response(
     if len(nonce_device) != NONCE_SIZE:
         raise ValueError("Device nonce must be exactly 12 bytes")
 
+    if device_counter == 0 or controller_counter == 0:
+        raise ValueError("Partial-rekey counters must be non-zero")
+
     keys = derive_protocol_keys(k_m_i)
     nonce_controller = _derive_nonce(
         keys["mac"], t_sess, identity,
@@ -238,12 +254,12 @@ def build_response(
 
     aad = _response_aad(
         identity, device_counter, controller_counter,
-        nonce_device, t_sess
+        nonce_device, nonce_controller, t_sess
     )
     plaintext = (
-        nonce_device
+        _field(nonce_device)
         + _u64(controller_counter)
-        + nonce_controller
+        + _field(nonce_controller)
     )
 
     encrypted = ChaCha20Poly1305(keys["aead"]).encrypt(
@@ -268,7 +284,7 @@ def build_response(
         + tag
     )
 
-    expected_length = 96 + len(identity)
+    expected_length = 104 + len(identity)
     if len(frame) != expected_length:
         raise PartialRekeyProtocolError("Internal response length mismatch")
 

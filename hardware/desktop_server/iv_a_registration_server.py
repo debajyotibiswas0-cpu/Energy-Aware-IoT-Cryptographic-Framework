@@ -144,13 +144,22 @@ def derive_master_subkeys(master_key: bytes, device_id: str) -> dict:
         "K_REKEY": b"MASTER-REKEY",
     }
 
+    encoded_identity = (
+        len(identity).to_bytes(2, "big")
+        + identity
+    )
+
+    digest = hashes.Hash(hashes.SHA256())
+    digest.update(encoded_identity)
+    salt = digest.finalize()
+
     result = {}
     for name, label in labels.items():
         result[name] = HKDF(
             algorithm=hashes.SHA256(),
             length=32,
-            salt=None,
-            info=identity + label,
+            salt=salt,
+            info=b"EA-IOT-v1/" + encoded_identity + label,
         ).derive(master_key)
 
     return result

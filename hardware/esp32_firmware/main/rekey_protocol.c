@@ -10,7 +10,7 @@
 
 #define REKEY_MAGIC_0 0x50U
 #define REKEY_MAGIC_1 0x52U
-#define REKEY_VERSION 0x01U
+#define REKEY_VERSION 2U
 
 #define REKEY_ID_MAX 64U
 #define REKEY_PREFIX_SIZE 8U
@@ -19,13 +19,13 @@
 #define REKEY_DIRECTION_CONTROLLER "CONTROLLER_TO_DEVICE"
 
 static const uint8_t label_mac_key[] =
-    "EA-IOT-v1/IV-E/PARTIAL-REKEY/MAC-KEY";
+    "EA-IOT-v1/IV-F/PARTIAL-REKEY/MAC-KEY";
 static const uint8_t label_aead_key[] =
-    "EA-IOT-v1/IV-E/PARTIAL-REKEY/AEAD-KEY";
+    "EA-IOT-v1/IV-F/PARTIAL-REKEY/AEAD-KEY";
 static const uint8_t label_request_aad[] =
-    "EA-IOT-v1/IV-E/PARTIAL-REKEY/REQUEST-AAD";
+    "EA-IOT-v1/IV-F/PARTIAL-REKEY/REQUEST-AAD";
 static const uint8_t label_response_aad[] =
-    "EA-IOT-v1/IV-E/PARTIAL-REKEY/RESPONSE-AAD";
+    "EA-IOT-v1/IV-F/PARTIAL-REKEY/RESPONSE-AAD";
 
 static void store_u32_be(uint8_t out[4], uint32_t value)
 {
@@ -120,16 +120,58 @@ static int derive_nonce_checked(
         nonce);
 }
 
+
+static int append_field(
+    uint8_t *out, size_t capacity, size_t *offset,
+    const uint8_t *data, size_t length)
+{
+    if (out == NULL || offset == NULL || data == NULL ||
+        length > UINT32_MAX ||
+        *offset > capacity ||
+        capacity - *offset < 4U ||
+        capacity - *offset - 4U < length) {
+        return -1;
+    }
+
+    store_u32_be(out + *offset, (uint32_t)length);
+    *offset += 4U;
+
+    memcpy(out + *offset, data, length);
+    *offset += length;
+    return 0;
+}
+
+static int append_rekey_identity(
+    uint8_t *out, size_t capacity, size_t *offset,
+    const char *device_id, size_t id_length,
+    const uint8_t t_sess[32])
+{
+    static const char hex[] = "0123456789abcdef";
+    uint8_t session_id[64];
+
+    for (size_t i = 0; i < 32U; ++i) {
+        session_id[2U * i] = hex[t_sess[i] >> 4];
+        session_id[2U * i + 1U] = hex[t_sess[i] & 0x0fU];
+    }
+
+    if (append_identity(out, capacity, offset,
+                        device_id, id_length) != 0) {
+        return -1;
+    }
+
+    return append_field(out, capacity, offset,
+                        session_id, sizeof(session_id));
+}
+
 static int build_request_aad(
     const uint8_t t_sess[32],
     const char *device_id,
     size_t id_length,
     uint64_t device_counter,
-    uint8_t aad[256],
+    uint8_t aad[320],
     size_t *aad_length)
 {
     static const uint8_t direction[] = REKEY_DIRECTION_DEVICE;
-    uint8_t counter_be[8];
     size_t offset = 0U;
 
     if (t_sess == NULL || device_id == NULL ||
@@ -137,26 +179,25 @@ static int build_request_aad(
         return -1;
     }
 
-    memcpy(aad + offset, label_request_aad,
-           sizeof(label_request_aad) - 1U);
+    memcpy(aad, label_request_aad, sizeof(label_request_aad) - 1U);
     offset += sizeof(label_request_aad) - 1U;
+
+    if (append_rekey_identity(aad, 320U, &offset,
+                              device_id, id_length, t_sess) != 0) {
+        return -1;
+    }
+
+    store_u64_be(aad + offset, device_counter);
+    offset += 8U;
+
+    if (append_field(aad, 320U, &offset, t_sess, 32U) != 0) {
+        return -1;
+    }
 
     memcpy(aad + offset, direction, sizeof(direction) - 1U);
     offset += sizeof(direction) - 1U;
 
-    if (append_identity(aad, 256U, &offset, device_id, id_length) != 0) {
-        return -1;
-    }
-
-    store_u64_be(counter_be, device_counter);
-    memcpy(aad + offset, counter_be, sizeof(counter_be));
-    offset += sizeof(counter_be);
-
-    memcpy(aad + offset, t_sess, 32U);
-    offset += 32U;
-
     *aad_length = offset;
-    mbedtls_platform_zeroize(counter_be, sizeof(counter_be));
     return 0;
 }
 
@@ -167,42 +208,43 @@ static int build_response_aad(
     uint64_t device_counter,
     uint64_t coordinator_counter,
     const uint8_t nonce_device[12],
-    uint8_t aad[256],
+    const uint8_t nonce_coordinator[12],
+    uint8_t aad[320],
     size_t *aad_length)
 {
     static const uint8_t direction[] = REKEY_DIRECTION_CONTROLLER;
-    uint8_t counters_be[16];
     size_t offset = 0U;
 
     if (t_sess == NULL || device_id == NULL ||
-        nonce_device == NULL || aad == NULL || aad_length == NULL) {
+        nonce_device == NULL || nonce_coordinator == NULL ||
+        aad == NULL || aad_length == NULL) {
         return -1;
     }
 
-    memcpy(aad + offset, label_response_aad,
-           sizeof(label_response_aad) - 1U);
+    memcpy(aad, label_response_aad, sizeof(label_response_aad) - 1U);
     offset += sizeof(label_response_aad) - 1U;
+
+    if (append_rekey_identity(aad, 320U, &offset,
+                              device_id, id_length, t_sess) != 0) {
+        return -1;
+    }
+
+    store_u64_be(aad + offset, device_counter);
+    offset += 8U;
+
+    store_u64_be(aad + offset, coordinator_counter);
+    offset += 8U;
+
+    if (append_field(aad, 320U, &offset, nonce_device, 12U) != 0 ||
+        append_field(aad, 320U, &offset, nonce_coordinator, 12U) != 0 ||
+        append_field(aad, 320U, &offset, t_sess, 32U) != 0) {
+        return -1;
+    }
 
     memcpy(aad + offset, direction, sizeof(direction) - 1U);
     offset += sizeof(direction) - 1U;
 
-    if (append_identity(aad, 256U, &offset, device_id, id_length) != 0) {
-        return -1;
-    }
-
-    store_u64_be(counters_be, device_counter);
-    store_u64_be(counters_be + 8U, coordinator_counter);
-    memcpy(aad + offset, counters_be, sizeof(counters_be));
-    offset += sizeof(counters_be);
-
-    memcpy(aad + offset, nonce_device, 12U);
-    offset += 12U;
-
-    memcpy(aad + offset, t_sess, 32U);
-    offset += 32U;
-
     *aad_length = offset;
-    mbedtls_platform_zeroize(counters_be, sizeof(counters_be));
     return 0;
 }
 
@@ -315,8 +357,8 @@ int iv_a_rekey_build_request(
     size_t *message_len)
 {
     uint8_t expected_nonce[12] = {0};
-    uint8_t aad[256] = {0};
-    uint8_t plaintext[4U + REKEY_ID_MAX + 8U + 12U] = {0};
+    uint8_t aad[320] = {0};
+    uint8_t plaintext[4U + REKEY_ID_MAX + 8U + 4U + 12U] = {0};
     uint8_t tag[16] = {0};
     size_t id_length = 0U;
     size_t aad_length = 0U;
@@ -330,7 +372,7 @@ int iv_a_rekey_build_request(
     }
 
     if (keys == NULL || !keys->initialized ||
-        t_sess == NULL || nonce_device == NULL ||
+        t_sess == NULL || nonce_device == NULL || device_counter == 0U ||
         message == NULL || message_len == NULL ||
         validate_device_id(device_id, &id_length) != 0) {
         return -1;
@@ -338,7 +380,7 @@ int iv_a_rekey_build_request(
 
     const size_t required =
         REKEY_PREFIX_SIZE + id_length + 8U + 12U +
-        (4U + id_length + 8U + 12U) + 16U;
+        (4U + id_length + 8U + 4U + 12U) + 16U;
 
     if (required > message_capacity ||
         required > IV_A_REKEY_PROTOCOL_MAX_SIZE) {
@@ -374,8 +416,10 @@ int iv_a_rekey_build_request(
     }
     store_u64_be(plaintext + plaintext_length, device_counter);
     plaintext_length += 8U;
-    memcpy(plaintext + plaintext_length, nonce_device, 12U);
-    plaintext_length += 12U;
+    if (append_field(plaintext, sizeof(plaintext),
+                     &plaintext_length, nonce_device, 12U) != 0) {
+        goto cleanup;
+    }
 
     mbedtls_chachapoly_init(&cipher);
     rc = mbedtls_chachapoly_setkey(&cipher, keys->aead_key);
@@ -426,10 +470,10 @@ int iv_a_rekey_accept_response(
     uint64_t *authenticated_coordinator_counter,
     uint8_t nonce_coordinator[12])
 {
-    uint8_t aad[256] = {0};
+    uint8_t aad[320] = {0};
     uint8_t expected_nonce[12] = {0};
-    uint8_t plaintext[32] = {0};
-    uint8_t expected_plaintext[32] = {0};
+    uint8_t plaintext[40] = {0};
+    uint8_t expected_plaintext[40] = {0};
     uint8_t tag[16] = {0};
     uint8_t nonce[12] = {0};
     size_t id_length = 0U;
@@ -458,7 +502,7 @@ int iv_a_rekey_accept_response(
     }
 
     const size_t required =
-        REKEY_PREFIX_SIZE + id_length + 8U + 8U + 12U + 12U + 32U + 16U;
+        REKEY_PREFIX_SIZE + id_length + 8U + 8U + 12U + 12U + 40U + 16U;
 
     if (message_len != required ||
         required > IV_A_REKEY_PROTOCOL_MAX_SIZE) {
@@ -471,7 +515,7 @@ int iv_a_rekey_accept_response(
     coordinator_counter = load_u64_be(message + offset);
     offset += 8U;
 
-    if (device_counter != expected_device_counter ||
+    if (device_counter == 0U || device_counter != expected_device_counter ||
         coordinator_counter <= minimum_coordinator_counter) {
         goto cleanup;
     }
@@ -485,7 +529,7 @@ int iv_a_rekey_accept_response(
     const uint8_t *wire_nonce_coordinator = message + offset;
     offset += 12U;
     const uint8_t *ciphertext = message + offset;
-    offset += 32U;
+    offset += 40U;
     const uint8_t *wire_tag = message + offset;
 
     if (derive_nonce_checked(
@@ -495,7 +539,7 @@ int iv_a_rekey_accept_response(
         build_response_aad(
             t_sess, device_id, id_length,
             device_counter, coordinator_counter,
-            wire_nonce_device, aad, &aad_length) != 0) {
+            wire_nonce_device, wire_nonce_coordinator, aad, &aad_length) != 0) {
         goto cleanup;
     }
 
@@ -515,9 +559,11 @@ int iv_a_rekey_accept_response(
         goto cleanup;
     }
 
-    memcpy(expected_plaintext, expected_nonce_device, 12U);
-    store_u64_be(expected_plaintext + 12U, coordinator_counter);
-    memcpy(expected_plaintext + 20U, wire_nonce_coordinator, 12U);
+    store_u32_be(expected_plaintext, 12U);
+    memcpy(expected_plaintext + 4U, expected_nonce_device, 12U);
+    store_u64_be(expected_plaintext + 16U, coordinator_counter);
+    store_u32_be(expected_plaintext + 24U, 12U);
+    memcpy(expected_plaintext + 28U, wire_nonce_coordinator, 12U);
 
     if (memcmp(plaintext, expected_plaintext,
                sizeof(expected_plaintext)) != 0) {

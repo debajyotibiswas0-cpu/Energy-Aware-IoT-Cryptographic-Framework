@@ -28,7 +28,7 @@ class TestRuntimeConfiguration(unittest.TestCase):
 
         self.assertEqual(config.mode, "LOW")
         self.assertEqual(config.whitening_probability, 0.0)
-        self.assertEqual(config.key_update_interval_s, 10)
+        self.assertEqual(config.key_update_interval_s, 40)
         self.assertEqual(config.tx_limit_pps, 1)
         self.assertEqual(config.recovery_depth, 3)
 
@@ -73,11 +73,21 @@ class TestRuntimeConfiguration(unittest.TestCase):
             self.assertEqual(config.tx_limit_pps, 5)
             self.assertEqual(config.recovery_depth, 10)
 
+    def test_low_mode_synchronization_intervals(self):
+        for sync, expected in (
+            ("SYNCED", 40),
+            ("DEGRADED", 20),
+            ("UNSYNC", 10),
+        ):
+            config = choose_config(0.20, 1.0, sync)
+            self.assertEqual(config.mode, "LOW")
+            self.assertEqual(config.key_update_interval_s, expected)
+
     def test_canonical_serialization(self):
         cases = [
             (0.85, "mode=HIGH;p=1.0;key_interval=20;tx_limit=5;recovery_depth=10"),
             (0.50, "mode=MEDIUM;p=0.5;key_interval=20;tx_limit=2;recovery_depth=6"),
-            (0.20, "mode=LOW;p=0.0;key_interval=10;tx_limit=1;recovery_depth=3"),
+            (0.20, "mode=LOW;p=0.0;key_interval=40;tx_limit=1;recovery_depth=3"),
         ]
 
         for energy, expected in cases:

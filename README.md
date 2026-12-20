@@ -295,3 +295,30 @@ Machine-readable citation metadata is provided in
 
 The software citation is distinct from the citation
 of the associated research manuscript.
+
+<!-- REVISED_VALIDATION_BEGIN -->
+## Revised validation evidence
+
+The revised framework includes:
+
+- Six selected Tamarin models with 58 verified symbolic lemma instances.
+- 444 passed Python regression tests.
+- 480 applicable NIST HMAC-DRBG test vectors.
+- 918 independent HKDF implementation comparisons.
+- 3,300 simulation trials across the primary statistical evaluation.
+- 48,150 statistical numerical comparisons.
+- 1,800 seconds of controlled hardware communication experiments.
+- 12,000 successful hardware computation benchmark executions.
+- 38 validated fresh hardware sessions.
+
+Formal verification artifacts are available under
+`formal_verification/validation/`.
+
+Simulation energy expenditure represents normalized model-based
+costs, not directly measured physical energy. The controlled
+hardware experiments use configured energy inputs rather than
+validated physical energy measurements.
+
+Formal guarantees remain conditional on the symbolic models
+and their assumptions.
+<!-- REVISED_VALIDATION_END -->

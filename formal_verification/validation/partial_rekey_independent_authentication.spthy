@@ -1,0 +1,96 @@
+theory PartialRekeyIndependentAuthentication
+begin
+
+functions:
+    hkdf/3,
+    mac/2,
+    enc/4,
+    dec/4
+
+equations:
+    dec(enc(m,k,n,a),k,n,a) = m
+
+rule EstablishSession:
+    [ Fr(~d), Fr(~s),
+      Fr(~master), Fr(~binding) ]
+    --[ Established(~d,~s) ]->
+    [ !Session(~d,~s,~master,~binding),
+      Out(<~d,~s,~binding>) ]
+
+rule DeviceRequest:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,~cd,binding>)
+        aad = <d,s,~cd,binding,'D2C'>
+        req = enc(<d,s,~cd,nd>,ka,nd,aad)
+    in
+    [ !Session(d,s,master,binding),
+      Fr(~cd) ]
+    --[ RequestSent(d,s,~cd,nd),
+        NonceUsed(ka,nd) ]->
+    [ PendingRequest(d,s,~cd,nd),
+      Out(<d,s,~cd,nd,req>) ]
+
+rule ControllerResponse:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,cd,binding>)
+        nc = mac(km,
+                 <'RESPONSE_NONCE',d,s,~cc,binding>)
+        reqaad = <d,s,cd,binding,'D2C'>
+        resaad = <d,s,cd,~cc,nd,nc,binding,'C2D'>
+        seed = hkdf(master,binding,
+                    <'NEW_SEED',nd,nc,cd,~cc,
+                     binding,'PARTIAL_REKEY'>)
+        response = enc(<nd,~cc,nc>,ka,nc,resaad)
+    in
+    [ !Session(d,s,master,binding),
+      Fr(~cc),
+      In(<d,s,cd,nd,
+          enc(<d,s,cd,nd>,ka,nd,reqaad)>) ]
+    --[ RequestAccepted(d,s,cd,nd),
+        ResponseSent(d,s,cd,~cc,nd,nc,seed),
+        NonceUsed(ka,nc) ]->
+    [ Out(<d,s,cd,~cc,nd,nc,response>) ]
+
+rule DeviceComplete:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,cd,binding>)
+        nc = mac(km,
+                 <'RESPONSE_NONCE',d,s,cc,binding>)
+        aad = <d,s,cd,cc,nd,nc,binding,'C2D'>
+        seed = hkdf(master,binding,
+                    <'NEW_SEED',nd,nc,cd,cc,
+                     binding,'PARTIAL_REKEY'>)
+    in
+    [ !Session(d,s,master,binding),
+      PendingRequest(d,s,cd,nd),
+      In(<d,s,cd,cc,nd,nc,
+          enc(<nd,cc,nc>,ka,nc,aad)>) ]
+    --[ RekeyCompleted(d,s,cd,cc,nd,nc,seed) ]->
+    [ ]
+
+rule RevealMaster:
+    [ !Session(d,s,master,binding) ]
+    --[ MasterRevealed(d,s) ]->
+    [ Out(master) ]
+
+lemma partial_rekey_request_authentication:
+    "All d s cd nd #i.
+        RequestAccepted(d,s,cd,nd) @ i
+        ==>
+        (Ex #j.
+            RequestSent(d,s,cd,nd) @ j
+            & j < i)
+        | (Ex #r.
+            MasterRevealed(d,s) @ r
+            & r < i)"
+
+end

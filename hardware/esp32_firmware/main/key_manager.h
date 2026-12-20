@@ -13,6 +13,7 @@ typedef struct {
 typedef struct {
     uint8_t k_aead[32];
     uint8_t k_enc_nonce[32];
+    uint8_t k_ack_aead[32];
     uint8_t k_ack_nonce[32];
 } iv_a_epoch_keys_t;
 
@@ -56,6 +57,7 @@ int iv_a_key_manager_advance(
 int iv_a_key_manager_get_epoch_keys(
     const iv_a_key_manager_t *manager,
     const uint8_t t_sess[32],
+    const char *device_id,
     iv_a_epoch_keys_t *keys
 );
 

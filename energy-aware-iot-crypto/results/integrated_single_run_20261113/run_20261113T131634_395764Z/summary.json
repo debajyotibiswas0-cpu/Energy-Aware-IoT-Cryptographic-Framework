@@ -55,10 +55,10 @@
     "total_normalized_energy_cost": 2.1270970650000014
   },
   "outputs": {
-    "checkpoint_database": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/bootstrap_counters.sqlite3",
-    "per_device_csv": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/per_device.csv",
-    "step_metrics_csv": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/step_metrics.csv",
-    "summary_json": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/summary.json"
+    "checkpoint_database": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/bootstrap_counters.sqlite3",
+    "per_device_csv": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/per_device.csv",
+    "step_metrics_csv": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/step_metrics.csv",
+    "summary_json": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/integrated_single_run_20261113/run_20261113T131634_395764Z/summary.json"
   },
   "per_device": [
     {

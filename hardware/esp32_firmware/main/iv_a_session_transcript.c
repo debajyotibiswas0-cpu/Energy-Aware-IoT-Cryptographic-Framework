@@ -77,6 +77,12 @@ int iv_a_session_transcript_hash(
     int rc = mbedtls_md_setup(&ctx, md, 0);
     if (rc == 0) rc = mbedtls_md_starts(&ctx);
 
+    static const uint8_t domain[] =
+        "EA-IOT-v1/HANDSHAKE-TRANSCRIPT/";
+
+    if (rc == 0) rc = mbedtls_md_update(
+        &ctx, domain, sizeof(domain) - 1);
+
     /* ID_i */
     write_u16_be(length16, device_length);
     if (rc == 0) rc = mbedtls_md_update(&ctx, length16, 2);
@@ -97,16 +103,24 @@ int iv_a_session_transcript_hash(
     if (rc == 0) rc = mbedtls_md_update(&ctx, counter, 8);
 
     /* Nonces and ephemeral public keys */
+    write_u32_be(length32, IV_A_SESSION_NONCE_SIZE);
+    if (rc == 0) rc = mbedtls_md_update(&ctx, length32, 4);
     if (rc == 0) rc = mbedtls_md_update(
         &ctx, device_nonce, IV_A_SESSION_NONCE_SIZE);
+    write_u32_be(length32, IV_A_SESSION_NONCE_SIZE);
+    if (rc == 0) rc = mbedtls_md_update(&ctx, length32, 4);
     if (rc == 0) rc = mbedtls_md_update(
         &ctx, center_nonce, IV_A_SESSION_NONCE_SIZE);
+    write_u32_be(length32, IV_A_SESSION_PUBLIC_KEY_SIZE);
+    if (rc == 0) rc = mbedtls_md_update(&ctx, length32, 4);
     if (rc == 0) rc = mbedtls_md_update(
         &ctx, device_public_key, IV_A_SESSION_PUBLIC_KEY_SIZE);
+    write_u32_be(length32, IV_A_SESSION_PUBLIC_KEY_SIZE);
+    if (rc == 0) rc = mbedtls_md_update(&ctx, length32, 4);
     if (rc == 0) rc = mbedtls_md_update(
         &ctx, center_public_key, IV_A_SESSION_PUBLIC_KEY_SIZE);
 
-    /* Ciphertext bodies only: AEAD tags are deliberately excluded. */
+    /* Complete authenticated ciphertexts, including AEAD tags. */
     write_u32_be(length32, request_ciphertext_length);
     if (rc == 0) rc = mbedtls_md_update(&ctx, length32, 4);
     if (rc == 0) rc = mbedtls_md_update(

@@ -65,17 +65,21 @@ def build_session_transcript(
     device = device_id.encode("utf-8")
     center = center_id.encode("utf-8")
 
+    def _simulation_field(value):
+        return len(value).to_bytes(4, "big") + value
+
     return (
-        _length16(device)
-        + _length16(center)
-        + struct.pack(">Q", device_session_counter)
-        + struct.pack(">Q", center_session_counter)
-        + device_nonce
-        + center_nonce
-        + device_public_key
-        + center_public_key
-        + _length32(request_ciphertext)
-        + _length32(response_ciphertext)
+        b"EA-IOT-v1/HANDSHAKE-TRANSCRIPT/"
+        + (_length16(device))
+        + (_length16(center))
+        + (struct.pack(">Q", device_session_counter))
+        + (struct.pack(">Q", center_session_counter))
+        + _simulation_field(device_nonce)
+        + _simulation_field(center_nonce)
+        + _simulation_field(device_public_key)
+        + _simulation_field(center_public_key)
+        + (_length32(request_ciphertext))
+        + (_length32(response_ciphertext))
     )
 
 

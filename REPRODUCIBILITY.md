@@ -353,3 +353,51 @@ coverage and regeneration limitations.
 The historical reference software versions are
 retained for research reproducibility and are not
 current production-security recommendations.
+
+<!-- REVISED_VALIDATION_BEGIN -->
+## Revised validation and reproducibility scope
+
+The revised public repository includes six selected formal models,
+their associated proof evidence, an additional persistent-counter
+concurrency regression test, and consolidated simulation and
+controlled hardware validation summaries.
+
+### Formal verification
+
+| Model | Verified lemma instances |
+|---|---:|
+| Authenticated handshake | 23 |
+| Bootstrap storage | 8 |
+| HKDF key separation | 12 |
+| Authenticated synchronization | 6 |
+| Authenticated partial rekey | 8 |
+| Independent partial-rekey authentication | 1 |
+| Total | 58 |
+
+The HKDF audit includes twelve individual proof logs.
+The symbolic results do not independently establish complete
+implementation security.
+
+### Revised simulation evidence
+
+The primary statistical evaluation comprises 3,300 trials,
+5,190 summary records and 48,150 numerical comparisons.
+Simulation energy quantities are normalized costs.
+
+### Revised hardware evidence
+
+The controlled hardware evaluation comprises 1,800 seconds
+of communication experiments, 12,000 successful computation
+benchmark executions and 38 validated fresh sessions.
+
+Physical energy consumption was not validated in these controlled
+experiments. Independent hardware replications were not established.
+Heap measurements represent sampled utilization.
+
+The consolidated summaries document accepted validation outcomes.
+They do not constitute the complete underlying experimental archives.
+
+Historical results remain associated with their original
+experimental configurations and must not be attributed
+automatically to the revised implementation.
+<!-- REVISED_VALIDATION_END -->

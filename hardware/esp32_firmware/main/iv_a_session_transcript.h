@@ -15,7 +15,7 @@
  *
  * Variable-length fields use uint16/uint32 big-endian length prefixes
  * as an unambiguous binary-encoding convention.
- * M_req and M_res are ciphertext bodies WITHOUT their 16-byte AEAD tags.
+ * M_req and M_res include their 16-byte AEAD authentication tags.
  */
 int iv_a_session_transcript_hash(
     const char *device_id,

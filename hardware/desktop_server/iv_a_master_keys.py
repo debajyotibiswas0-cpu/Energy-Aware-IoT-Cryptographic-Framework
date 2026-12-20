@@ -1,9 +1,9 @@
 """IV-A master-key separation using HKDF-SHA256.
 
-Derivation convention shared with the ESP32 implementation:
-    K_MAC   = HKDF-SHA256(K_m, salt=None, info=ID_i || MASTER-MAC)
-    K_AEAD  = HKDF-SHA256(K_m, salt=None, info=ID_i || MASTER-AEAD)
-    K_REKEY = HKDF-SHA256(K_m, salt=None, info=ID_i || MASTER-REKEY)
+Simulation-compatible derivation convention:
+    identity = uint16_be(length) || UTF-8 device ID
+    salt = SHA256(identity)
+    info = EA-IOT-v1/ || identity || purpose label
 """
 
 from cryptography.hazmat.primitives import hashes
@@ -28,12 +28,21 @@ def _derive(master_key: bytes, device_id: str, label: bytes) -> bytes:
     if not 1 <= len(device_id_bytes) <= 64:
         raise ValueError("Device ID must contain 1 to 64 UTF-8 bytes")
 
-    info = device_id_bytes + label
+    identity = (
+        len(device_id_bytes).to_bytes(2, "big")
+        + device_id_bytes
+    )
+
+    digest = hashes.Hash(hashes.SHA256())
+    digest.update(identity)
+    salt = digest.finalize()
+
+    info = b"EA-IOT-v1/" + identity + label
 
     return HKDF(
         algorithm=hashes.SHA256(),
         length=KEY_SIZE,
-        salt=None,
+        salt=salt,
         info=info,
     ).derive(master_key)
 

@@ -49,7 +49,7 @@ int iv_a_rekey_derive_nonce(
     static const uint8_t device_label[] = "PARTIAL-REKEY-D";
     static const uint8_t coordinator_label[] = "PARTIAL-REKEY-C";
 
-    uint8_t input[sizeof(coordinator_label) - 1 + 4 + 64 + 8 + 32];
+    uint8_t input[sizeof(coordinator_label) - 1 + 4 + 64 + 4 + 64 + 8 + 4 + 32];
     uint8_t digest[32];
     uint8_t id_length_be[4];
     const uint8_t *label = NULL;
@@ -92,9 +92,21 @@ int iv_a_rekey_derive_nonce(
     memcpy(input + offset, device_id, id_length);
     offset += id_length;
 
+    /* Canonical session identity: lowercase hexadecimal T_sess. */
+    static const char hex[] = "0123456789abcdef";
+    memcpy(input + offset, (const uint8_t[]){0, 0, 0, 64}, 4U);
+    offset += 4U;
+
+    for (size_t i = 0; i < 32U; ++i) {
+        input[offset++] = hex[t_sess[i] >> 4];
+        input[offset++] = hex[t_sess[i] & 0x0fU];
+    }
+
     store_u64_be(input + offset, transaction_counter);
     offset += 8U;
 
+    memcpy(input + offset, (const uint8_t[]){0, 0, 0, 32}, 4U);
+    offset += 4U;
     memcpy(input + offset, t_sess, 32U);
     offset += 32U;
 
@@ -128,14 +140,14 @@ int iv_a_rekey_derive_seed(
     uint8_t new_seed_i[32])
 {
     static const uint8_t label[] =
-        "EA-IOT-v1/IV-E/PARTIAL-REKEY/NEW-SEED";
+        "EA-IOT-v1/IV-F/PARTIAL-REKEY/NEW-SEED";
     static const uint8_t suffix[] = "PARTIAL-REKEY";
 
     uint8_t info[
         sizeof(label) - 1U +
-        IV_A_REKEY_NONCE_SIZE +
-        IV_A_REKEY_NONCE_SIZE +
-        8U + 8U +
+        4U + IV_A_REKEY_NONCE_SIZE +
+        4U + IV_A_REKEY_NONCE_SIZE +
+        8U + 8U + 4U + 32U +
         sizeof(suffix) - 1U
     ];
     uint8_t counter_be[8];
@@ -150,9 +162,13 @@ int iv_a_rekey_derive_seed(
     memcpy(info + offset, label, sizeof(label) - 1U);
     offset += sizeof(label) - 1U;
 
+    memcpy(info + offset, (const uint8_t[]){0, 0, 0, IV_A_REKEY_NONCE_SIZE}, 4U);
+    offset += 4U;
     memcpy(info + offset, nonce_device, IV_A_REKEY_NONCE_SIZE);
     offset += IV_A_REKEY_NONCE_SIZE;
 
+    memcpy(info + offset, (const uint8_t[]){0, 0, 0, IV_A_REKEY_NONCE_SIZE}, 4U);
+    offset += 4U;
     memcpy(info + offset, nonce_coordinator, IV_A_REKEY_NONCE_SIZE);
     offset += IV_A_REKEY_NONCE_SIZE;
 
@@ -163,6 +179,11 @@ int iv_a_rekey_derive_seed(
     store_u64_be(counter_be, coordinator_counter);
     memcpy(info + offset, counter_be, sizeof(counter_be));
     offset += sizeof(counter_be);
+
+    memcpy(info + offset, (const uint8_t[]){0, 0, 0, 32}, 4U);
+    offset += 4U;
+    memcpy(info + offset, t_sess, 32U);
+    offset += 32U;
 
     memcpy(info + offset, suffix, sizeof(suffix) - 1U);
     offset += sizeof(suffix) - 1U;

@@ -147,3 +147,39 @@ The corresponding active `sdkconfig` files are
 excluded from Git. In a private working copy,
 copy the appropriate public reference to
 `sdkconfig` and configure local deployment values.
+
+<!-- REVISED_VALIDATION_BEGIN -->
+## Revised controlled hardware validation
+
+The revised hardware evaluation includes:
+
+- Controlled HIGH, MEDIUM, LOW and dynamic operating modes.
+- 1,800 seconds of controlled communication experiments.
+- 12,000 successful computation benchmark executions.
+- 27,000 reconstructed benchmark epochs.
+- 38 validated fresh sessions.
+- 19 reconstructed epochs in live bounded recovery.
+- Three live partial-rekey invocations.
+
+The controlled energy inputs are experimental configuration
+values, not measurements of physical energy consumption.
+
+Physical energy consumption remains outside the validated
+scope of these controlled experiments.
+
+Independent hardware replications were not established.
+Reported processor-cycle measurements are nonexclusive,
+and heap utilization is sampled.
+
+The MEDIUM live-recovery firmware provenance is incomplete.
+
+### Public configuration
+
+Public firmware configurations use a documentation-only server
+address, generic hostname and sanitized credential placeholders.
+
+Users must supply their own network configuration and securely
+provision their own cryptographic credentials before deployment.
+
+Public placeholders must not be used as production credentials.
+<!-- REVISED_VALIDATION_END -->

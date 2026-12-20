@@ -135,11 +135,23 @@ int iv_a_runtime_config_parse(
     } else if (strcmp(
             base,
             "mode=LOW;p=0.0;key_interval=10;tx_limit=1;recovery_depth=3"
+        ) == 0 ||
+        strcmp(
+            base,
+            "mode=LOW;p=0.0;key_interval=20;tx_limit=1;recovery_depth=3"
+        ) == 0 ||
+        strcmp(
+            base,
+            "mode=LOW;p=0.0;key_interval=40;tx_limit=1;recovery_depth=3"
         ) == 0) {
 
         strcpy(candidate.mode, "LOW");
         candidate.whitening_probability = 0.0f;
-        candidate.key_update_interval_s = 10;
+        candidate.key_update_interval_s =
+            strstr(base, ";key_interval=40;") != NULL
+                ? 40
+                : (strstr(base, ";key_interval=20;") != NULL
+                    ? 20 : 10);
         candidate.tx_limit_pps = 1;
         candidate.recovery_depth = 3;
 
@@ -152,7 +164,7 @@ int iv_a_runtime_config_parse(
      * of the profile matching above.
      */
     if (candidate.key_update_interval_s < 10 ||
-        candidate.key_update_interval_s > 20) {
+        candidate.key_update_interval_s > 40) {
         return -1;
     }
 

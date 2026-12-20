@@ -506,8 +506,8 @@ def process_session_request(message, device_id, master_key):
         center_nonce,
         device_public_key,
         center_public_key,
-        request_ciphertext[:-TAG_SIZE],
-        response_ciphertext[:-TAG_SIZE],
+        request_ciphertext,
+        response_ciphertext,
     )
 
     bootstrap_seed = derive_bootstrap_seed(

@@ -84,7 +84,20 @@ def derive_bootstrap_seed(shared_secret, transcript_hash, device_id, center_id):
     if not 1 <= len(device) <= 64 or not 1 <= len(center) <= 64:
         raise ValueError("Identity length must be between 1 and 64 bytes")
 
-    info = device + center + b"BOOTSTRAP"
+    device_identity = (
+        len(device).to_bytes(2, "big") + device
+    )
+
+    center_identity = (
+        len(center).to_bytes(2, "big") + center
+    )
+
+    info = (
+        b"EA-IOT-v1/"
+        + device_identity
+        + center_identity
+        + b"BOOTSTRAP"
+    )
     return HKDF(
         algorithm=hashes.SHA256(),
         length=KEY_SIZE,

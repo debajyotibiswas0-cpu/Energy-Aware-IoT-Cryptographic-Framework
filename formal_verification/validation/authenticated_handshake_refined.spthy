@@ -1,0 +1,542 @@
+theory EAC_Handshake_Refined
+begin
+
+builtins: diffie-hellman, hashing
+
+functions:
+    hkdf/3,
+    hmac/2,
+    aead_enc/4,
+    aead_dec/4
+
+equations:
+    aead_dec(aead_enc(m,k,n,a),k,n,a) = m
+
+restriction Equality:
+    "All x y #i.
+        Eq(x,y) @ i ==> x = y"
+
+/*
+   Registration-stage symbolic model.
+
+   Fresh public counter tokens abstract unique
+   counter allocation for one registration per
+   provisioned identity.
+
+   Numeric monotonicity, persistent storage,
+   repeated registration and crash recovery
+   are not established by this model.
+*/
+
+/* Unique device identity and shared master key */
+
+rule Provision:
+    let
+        kmac = hkdf(~master,h(~device),<'EA_IOT_V1',~device,'MASTER_MAC'>)
+        kaead = hkdf(~master,h(~device),<'EA_IOT_V1',~device,'MASTER_AEAD'>)
+        krekey = hkdf(~master,h(~device),<'EA_IOT_V1',~device,'MASTER_REKEY'>)
+    in
+    [ Fr(~device), Fr(~master) ]
+    --[ Provisioned(~device,'controller',~master) ]->
+    [ !Master(~device,'controller',~master),
+      DeviceReady(~device,'controller',
+                  kmac,kaead,krekey),
+      ControllerReady(~device,'controller',
+                      kmac,kaead,krekey),
+      Out(~device) ]
+
+/* Explicit long-term key compromise */
+
+rule Reveal_Master:
+    [ !Master(d,c,master) ]
+    --[ MasterReveal(d,c,master) ]->
+    [ Out(master) ]
+
+/* M1: Device registration request */
+
+rule Device_Send_Registration:
+    let
+        nd = hmac(<'BOOTSTRAP_NONCE','DEVICE',d,~cd>,kmac)
+        aad = <'REGISTRATION',d,c,~cd>
+        plaintext = <d,c,~cd,nd>
+        ciphertext = aead_enc(plaintext,kaead,nd,aad)
+    in
+    [ DeviceReady(d,c,kmac,kaead,krekey),
+      Fr(~cd) ]
+    --[ RegistrationSent(d,c,~cd,nd),
+        RegistrationNonceUsed(kaead,nd) ]->
+    [ DevicePending(d,c,kmac,kaead,krekey,
+                    ~cd,nd),
+      Out(<'REGISTRATION',d,c,~cd,nd,ciphertext>) ]
+
+/* M1 verification and M2 generation */
+
+rule Controller_Accept_Registration:
+    let
+        expected_nd = hmac(<'BOOTSTRAP_NONCE','DEVICE',d,cd>,kmac)
+        request_aad = <'REGISTRATION',d,c,cd>
+        request_plain = aead_dec(ciphertext,
+                                kaead,nd,request_aad)
+
+        nc = hmac(<'BOOTSTRAP_NONCE','CTRL_ROLE',<c,d>,~cc>,kmac)
+
+        response_aad = <'REGISTRATION_ACK',
+                        d,c,cd,~cc>
+
+        response_plain = <'REGISTRATION_ACCEPTED',
+                          cd,~cc,nd>
+
+        response_cipher = aead_enc(response_plain,
+                                  kaead,nc,response_aad)
+    in
+    [ ControllerReady(d,c,kmac,kaead,krekey),
+      In(<'REGISTRATION',d,c,cd,nd,ciphertext>),
+      Fr(~cc) ]
+    --[ Eq(nd,expected_nd),
+        Eq(request_plain,<d,c,cd,nd>),
+        RegistrationAccepted(d,c,cd,nd),
+        RegistrationAckSent(d,c,cd,~cc,nd,nc),
+        RegistrationNonceUsed(kaead,nc) ]->
+    [ ControllerRegistered(d,c,kmac,kaead,krekey,
+                           cd,~cc),
+      Out(<'REGISTRATION_ACK',d,c,cd,~cc,
+           nc,response_cipher>) ]
+
+/* M2 verification and device registration completion */
+
+rule Device_Accept_Registration_Ack:
+    let
+        expected_nc = hmac(<'BOOTSTRAP_NONCE','CTRL_ROLE',<c,d>,cc>,kmac)
+        aad = <'REGISTRATION_ACK',d,c,cd,cc>
+        plaintext = aead_dec(ciphertext,kaead,nc,aad)
+    in
+    [ DevicePending(d,c,kmac,kaead,krekey,cd,nd),
+      In(<'REGISTRATION_ACK',d,c,cd,cc,nc,ciphertext>) ]
+    --[ Eq(nc,expected_nc),
+        Eq(plaintext,<'REGISTRATION_ACCEPTED',
+                      cd,cc,nd>),
+        DeviceRegisteredEvent(d,c,cd,cc,nd,nc) ]->
+    [ DeviceRegistered(d,c,kmac,kaead,krekey,cd,cc) ]
+
+/* 1. Honest registration executability */
+
+lemma registration_executable:
+    exists-trace
+    "Ex d c cd cc nd nc #i #j #k.
+        RegistrationSent(d,c,cd,nd) @ i
+        & RegistrationAckSent(d,c,cd,cc,nd,nc) @ j
+        & DeviceRegisteredEvent(d,c,cd,cc,nd,nc) @ k
+        & i < j
+        & j < k
+        & not (Ex master #r.
+            MasterReveal(d,c,master) @ r)"
+
+/* 2. Device authentication at the controller */
+
+lemma registration_request_authentication:
+    "All d c cd nd #i.
+        RegistrationAccepted(d,c,cd,nd) @ i
+        ==>
+        (
+          (Ex #j.
+            RegistrationSent(d,c,cd,nd) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* 3. Controller authentication at the device */
+
+lemma registration_ack_authentication:
+    "All d c cd cc nd nc #i.
+        DeviceRegisteredEvent(d,c,cd,cc,nd,nc) @ i
+        ==>
+        (
+          (Ex #j.
+            RegistrationAckSent(d,c,cd,cc,nd,nc) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* 4. Request acceptance is not duplicated */
+
+lemma registration_request_replay_rejection:
+    "All d c cd nd #i #j.
+        RegistrationAccepted(d,c,cd,nd) @ i
+        & RegistrationAccepted(d,c,cd,nd) @ j
+        ==> #i = #j"
+
+/* 5. Acknowledgment acceptance is not duplicated */
+
+lemma registration_ack_replay_rejection:
+    "All d c cd cc nd nc #i #j.
+        DeviceRegisteredEvent(d,c,cd,cc,nd,nc) @ i
+        & DeviceRegisteredEvent(d,c,cd,cc,nd,nc) @ j
+        ==> #i = #j"
+
+/* 6. Symbolic nonce uniqueness for honest encryption */
+
+lemma registration_nonce_uniqueness:
+    "All key nonce #i #j.
+        RegistrationNonceUsed(key,nonce) @ i
+        & RegistrationNonceUsed(key,nonce) @ j
+        ==> #i = #j"
+
+/* 7. Master-key secrecy */
+
+lemma registration_master_secrecy:
+    "All d c master #i #j.
+        Provisioned(d,c,master) @ i
+        & K(master) @ j
+        ==>
+        (Ex #r.
+            MasterReveal(d,c,master) @ r
+            & r < j)"
+
+/* 8. Negative control:
+      forged registration after master compromise */
+
+lemma negative_registration_forgery_after_compromise:
+    exists-trace
+    "Ex d c master cd nd #r #i.
+        MasterReveal(d,c,master) @ r
+        & RegistrationAccepted(d,c,cd,nd) @ i
+        & r < i
+        & not (Ex #j.
+            RegistrationSent(d,c,cd,nd) @ j)"
+
+/* 9. Negative control:
+      forged acknowledgment after master compromise */
+
+lemma negative_ack_forgery_after_compromise:
+    exists-trace
+    "Ex d c master cd cc nd nc #r #i.
+        MasterReveal(d,c,master) @ r
+        & DeviceRegisteredEvent(d,c,cd,cc,nd,nc) @ i
+        & r < i
+        & not (Ex #j.
+            RegistrationAckSent(d,c,cd,cc,nd,nc) @ j)"
+
+
+/*
+   Session-establishment extension.
+
+   Fresh symbolic session counters abstract unique
+   counter allocation. This model uses the simulation
+   transcript convention with complete AEAD ciphertexts.
+
+   DH models idealized X25519 group agreement.
+   Byte encodings and invalid-point handling are
+   outside the symbolic abstraction.
+*/
+
+/* M3: Authenticated session request */
+
+
+rule Allocate_Controller_Session_Counter:
+    [ ControllerRegistered(
+          d,c,kmac,kaead,krekey,cd,cc),
+      Fr(~sc) ]
+    --[ ControllerSessionCounterAllocated(d,c,~sc) ]->
+    [ ControllerSessionReady(
+          d,c,kmac,kaead,krekey,cd,cc,~sc),
+      DeviceCounterContext(d,c,cd,cc,~sc),
+      Out(~sc) ]
+
+rule Device_Send_Session_Request:
+    let
+        xd = 'g'^~ed
+        nd = hmac(<'BOOTSTRAP_NONCE','DEVICE',<d,'SESSION'>,~sd>,kmac)
+        aad = <'SESSION_REQUEST',d,c,~sd,sc>
+        plain = <d,c,~sd,nd,xd>
+        req = aead_enc(plain,kaead,nd,aad)
+    in
+    [ DeviceRegistered(d,c,kmac,kaead,krekey,cd,cc),
+      DeviceCounterContext(d,c,cd,cc,sc),
+      Fr(~sd),
+      Fr(~ed) ]
+    --[ SessionRequestSent(d,c,~sd,nd,xd),
+        CounterBoundRequestSent(d,c,~sd,sc),
+        SessionNonceUsed(kaead,nd) ]->
+    [ DeviceSessionPending(
+          d,c,kmac,kaead,krekey,
+          ~sd,sc,nd,~ed,xd,req),
+      Out(<'SESSION_REQUEST',d,c,~sd,nd,req>) ]
+
+/* M3 verification and M4 generation */
+
+rule Controller_Accept_Session_Request:
+    let
+        expected_nd =
+            hmac(<'BOOTSTRAP_NONCE','DEVICE',<d,'SESSION'>,sd>,kmac)
+
+        request_aad = <'SESSION_REQUEST',d,c,sd,sc>
+
+        request_plain =
+            aead_dec(req,kaead,nd,request_aad)
+
+        xd = snd(snd(snd(snd(request_plain))))
+
+        xc = 'g'^~ec
+
+        nc = hmac(<'BOOTSTRAP_NONCE','CTRL_ROLE',<c,d,'SESSION'>,sc>,kmac)
+
+        response_aad =
+            <'SESSION_RESPONSE',d,c,sd,sc>
+
+        response_plain =
+            <d,c,sd,sc,nd,nc,xc>
+
+        resp =
+            aead_enc(response_plain,
+                     kaead,nc,response_aad)
+
+        z = xd^~ec
+
+        transcript =
+            h(<d,c,sd,sc,nd,nc,xd,xc,req,resp>)
+
+        binding = h(<transcript,'SESSION_BIND'>)
+
+        seed =
+            hkdf(z,transcript,<'EA_IOT_V1',d,c,'BOOTSTRAP'>)
+    in
+    [ ControllerSessionReady(
+          d,c,kmac,kaead,krekey,cd,cc,sc),
+      In(<'SESSION_REQUEST',d,c,sd,nd,req>),
+      Fr(~ec) ]
+    --[ Eq(nd,expected_nd),
+        Eq(request_plain,<d,c,sd,nd,xd>),
+        SessionRequestAccepted(d,c,sd,nd,xd),
+        CounterBoundRequestAccepted(d,c,sd,sc),
+        SessionResponseSent(
+            d,c,sd,sc,nd,nc,xd,xc),
+        ControllerSessionEstablished(
+            d,c,sd,sc,binding,z,seed),
+        SessionNonceUsed(kaead,nc) ]->
+    [ ControllerEstablished(
+          d,c,sd,sc,binding,z,seed,krekey),
+      Out(<'SESSION_RESPONSE',d,c,sd,sc,nc,resp>) ]
+
+/* M4 verification and device session establishment */
+
+rule Device_Accept_Session_Response:
+    let
+        expected_nc =
+            hmac(<'BOOTSTRAP_NONCE','CTRL_ROLE',<c,d,'SESSION'>,sc>,kmac)
+
+        response_aad =
+            <'SESSION_RESPONSE',d,c,sd,sc>
+
+        response_plain =
+            aead_dec(resp,kaead,nc,response_aad)
+
+        xc =
+            snd(snd(snd(snd(snd(snd(response_plain))))))
+
+        z = xc^ed
+
+        transcript =
+            h(<d,c,sd,sc,nd,nc,xd,xc,req,resp>)
+
+        binding = h(<transcript,'SESSION_BIND'>)
+
+        seed =
+            hkdf(z,transcript,<'EA_IOT_V1',d,c,'BOOTSTRAP'>)
+    in
+    [ DeviceSessionPending(
+          d,c,kmac,kaead,krekey,
+          sd,sc,nd,ed,xd,req),
+      In(<'SESSION_RESPONSE',d,c,sd,sc,nc,resp>) ]
+    --[ Eq(nc,expected_nc),
+        Eq(response_plain,<d,c,sd,sc,nd,nc,xc>),
+        SessionResponseAccepted(
+            d,c,sd,sc,nd,nc,xd,xc),
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) ]->
+    [ DeviceEstablished(
+          d,c,sd,sc,binding,z,seed,krekey) ]
+
+/* H1: Complete honest handshake is reachable */
+
+lemma handshake_executable:
+    exists-trace
+    "Ex d c sd sc binding z seed #i #j.
+        ControllerSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ j
+        & i < j
+        & not (Ex master #r.
+            MasterReveal(d,c,master) @ r)"
+
+/* H2: Session request authentication */
+
+lemma session_request_authentication:
+    "All d c sd nd xd #i.
+        SessionRequestAccepted(d,c,sd,nd,xd) @ i
+        ==>
+        (
+          (Ex #j.
+            SessionRequestSent(d,c,sd,nd,xd) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* H3: Session response authentication */
+
+lemma session_response_authentication:
+    "All d c sd sc nd nc xd xc #i.
+        SessionResponseAccepted(
+            d,c,sd,sc,nd,nc,xd,xc) @ i
+        ==>
+        (
+          (Ex #j.
+            SessionResponseSent(
+                d,c,sd,sc,nd,nc,xd,xc) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* H4: Device-side agreement on established session */
+
+lemma device_session_agreement:
+    "All d c sd sc binding z seed #i.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        ==>
+        (
+          (Ex #j.
+            ControllerSessionEstablished(
+                d,c,sd,sc,binding,z,seed) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* H5: Session request replay rejection */
+
+lemma session_request_replay_rejection:
+    "All d c sd nd xd #i #j.
+        SessionRequestAccepted(d,c,sd,nd,xd) @ i
+        & SessionRequestAccepted(d,c,sd,nd,xd) @ j
+        ==> #i = #j"
+
+/* H6: Session response replay rejection */
+
+lemma session_response_replay_rejection:
+    "All d c sd sc binding z seed #i #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ j
+        ==> #i = #j"
+
+/* H7: Symbolic session nonce uniqueness */
+
+lemma session_nonce_uniqueness:
+    "All key nonce #i #j.
+        SessionNonceUsed(key,nonce) @ i
+        & SessionNonceUsed(key,nonce) @ j
+        ==> #i = #j"
+
+/* H8: DH shared-secret secrecy with
+       master compromise permitted after completion */
+
+lemma device_dh_secret_secrecy:
+    "All d c sd sc binding z seed #i #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & K(z) @ j
+        ==>
+        (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)"
+
+/* H9: Bootstrap seed secrecy with
+       master compromise permitted after completion */
+
+lemma device_bootstrap_seed_secrecy:
+    "All d c sd sc binding z seed #i #j.
+        DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & K(seed) @ j
+        ==>
+        (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)"
+
+/* H10: Subsequent master compromise is reachable */
+
+lemma post_handshake_master_compromise_executable:
+    exists-trace
+    "Ex d c sd sc binding z seed master #i #j #r.
+        ControllerSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ i
+        & DeviceSessionEstablished(
+            d,c,sd,sc,binding,z,seed) @ j
+        & MasterReveal(d,c,master) @ r
+        & i < j
+        & j < r
+        & not (Ex m #q.
+            MasterReveal(d,c,m) @ q
+            & q < j)"
+
+/* Controller counter allocation precedes
+   the authenticated request. */
+
+lemma controller_counter_allocation_order:
+    "All d c sd sc #i.
+        CounterBoundRequestSent(d,c,sd,sc) @ i
+        ==>
+        (Ex #j.
+            ControllerSessionCounterAllocated(
+                d,c,sc) @ j
+            & j < i)"
+
+/* Both counters are authenticated by the request. */
+
+lemma session_request_counter_binding:
+    "All d c sd sc #i.
+        CounterBoundRequestAccepted(d,c,sd,sc) @ i
+        ==>
+        (
+          (Ex #j.
+            CounterBoundRequestSent(d,c,sd,sc) @ j
+            & j < i)
+          |
+          (Ex master #r.
+            MasterReveal(d,c,master) @ r
+            & r < i)
+        )"
+
+/* The allocated controller counter is consumed
+   by at most one accepted session request. */
+
+lemma controller_session_counter_single_acceptance:
+    "All d c sd1 sd2 sc #i #j.
+        CounterBoundRequestAccepted(d,c,sd1,sc) @ i
+        & CounterBoundRequestAccepted(d,c,sd2,sc) @ j
+        ==> #i = #j"
+
+
+lemma cross_phase_nonce_uniqueness:
+    "All key nonce #i #j.
+        RegistrationNonceUsed(key,nonce) @ i
+        & SessionNonceUsed(key,nonce) @ j
+        ==> #i = #j"
+
+end

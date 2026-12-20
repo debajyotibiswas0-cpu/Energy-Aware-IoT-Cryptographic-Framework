@@ -187,3 +187,28 @@ for the public research artifacts.
 The Python and ESP32 auxiliary generator files contain additional third-party licensing comments for public distribution. Their original source content is preserved after the added comments. Python AST equivalence was verified.
 
 The public source hashes therefore differ from the original historical source hashes. Historical checksum records remain unchanged. No firmware rebuild or experiment rerun was performed to validate the comment-only changes.
+
+<!-- REVISED_VALIDATION_BEGIN -->
+## Revised artifact provenance and public sanitization
+
+The revised public source incorporates the selected validated
+implementation changes and formal verification artifacts.
+
+Laboratory-specific network addresses, host identifiers,
+personal filesystem paths and configuration credentials have
+been sanitized in selected public copies.
+
+The public checksum manifest describes the current public
+artifact bytes, not the original private evidence archives.
+
+Historical evidence containing sanitized metadata is a public
+derivative of the original evidence. Original private archives
+and their integrity manifests remain unchanged.
+
+The revised experimental summaries are included without
+publishing the complete private validation archives.
+
+The privacy inspection is limited to the inspected artifacts
+and detection rules; it does not constitute a comprehensive
+security audit or removal of previously published information.
+<!-- REVISED_VALIDATION_END -->

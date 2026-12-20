@@ -32,17 +32,17 @@ class TestSessionTranscriptValidation(unittest.TestCase):
         center = b"CENTER_01"
 
         expected = (
-            struct.pack(">H", len(device)) + device
-            + struct.pack(">H", len(center)) + center
-            + struct.pack(">QQ", 7, 7)
-            + self.args[4]
-            + self.args[5]
-            + self.args[6]
-            + self.args[7]
-            + struct.pack(">I", len(self.args[8]))
-            + self.args[8]
-            + struct.pack(">I", len(self.args[9]))
-            + self.args[9]
+            b"EA-IOT-v1/HANDSHAKE-TRANSCRIPT/"
+            + len(self.args[0].encode("utf-8")).to_bytes(2, "big")
+            + self.args[0].encode("utf-8")
+            + len(self.args[1].encode("utf-8")).to_bytes(2, "big")
+            + self.args[1].encode("utf-8")
+            + self.args[2].to_bytes(8, "big")
+            + self.args[3].to_bytes(8, "big")
+            + b"".join(
+                len(value).to_bytes(4, "big") + value
+                for value in self.args[4:]
+            )
         )
 
         self.assertEqual(

@@ -72,6 +72,9 @@ int iv_a_data_plane_protect(
     context.epoch = plane->operational_state->epoch;
     context.sequence = plane->next_sequence;
 
+    memcpy(context.state_digest,
+           plane->operational_state->state_digest, 32U);
+
     rc = iv_a_secure_packet_encrypt(
         plane->operational_state->epoch_keys.k_aead,
         plane->operational_state->epoch_keys.k_enc_nonce,
@@ -120,7 +123,7 @@ int iv_a_data_plane_accept_ack(
     }
 
     rc = iv_a_ack_verify(
-        plane->operational_state->epoch_keys.k_aead,
+        plane->operational_state->epoch_keys.k_ack_aead,
         plane->operational_state->epoch_keys.k_ack_nonce,
         &plane->pending_context,
         ack,

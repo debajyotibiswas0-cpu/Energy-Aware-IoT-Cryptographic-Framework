@@ -199,7 +199,7 @@
       "traffic_threshold_packets_per_second": 2.0
     }
   },
-  "configuration_path": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/config/controller_parameters.yaml",
+  "configuration_path": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/config/controller_parameters.yaml",
   "configuration_sha256": "b7cbfdebcc021aeb6d103dea414dc7e925a7c5252adbc91ff3915a926c5bf2c4",
   "configurations": 49,
   "controller_interval_steps": 10,
@@ -209,7 +209,7 @@
   "energy_units": "normalized",
   "experiment": "data_loss_ack_loss_sensitivity",
   "mode_attribution": "Effective mode at beginning of device-step",
-  "output_directory": "/home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/monte_carlo/loss_sensitivity/run_20261203T044000_951644Z",
+  "output_directory": "/home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/monte_carlo/loss_sensitivity/run_20261203T044000_951644Z",
   "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
   "python_executable": "/usr/bin/python3",
   "python_version": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",

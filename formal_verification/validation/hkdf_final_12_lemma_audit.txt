@@ -1,0 +1,31 @@
+HKDF FINAL FORMAL VERIFICATION AUDIT
+====================================
+
+Model: formal_verification/validation/hkdf_key_separation.spthy
+Lemma count: 12
+Individual proofs: 12/12 verified
+Model parsing: PASS
+Candidate integrity: PASS
+Handshake preservation: PASS
+Bootstrap storage preservation: PASS
+Original release integrity: PASS
+
+Proof logs:
+hkdf_master_separation_final_proof.log
+hkdf_session_separation_final_proof.log
+hkdf_master_confidentiality_final_proof.log
+hkdf_session_confidentiality_final_proof.log
+hkdf_master_aead_confidentiality_final_proof.log
+hkdf_master_rekey_confidentiality_final_proof.log
+hkdf_session_mac_confidentiality_final_proof.log
+hkdf_session_sync_confidentiality_final_proof.log
+hkdf_session_nonce_confidentiality_final_proof.log
+hkdf_session_rekey_confidentiality_final_proof.log
+hkdf_master_derivation_final_proof.log
+hkdf_session_derivation_final_proof.log
+
+Scope limitation:
+Results establish the listed properties under
+the assumptions and abstraction of the Tamarin model.
+They do not independently establish implementation
+security or correctness of the complete protocol.

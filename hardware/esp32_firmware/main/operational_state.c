@@ -1,4 +1,5 @@
 #include "operational_state.h"
+#include "mbedtls/md.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -19,6 +20,32 @@ static void secure_zero(void *ptr, size_t len)
     while (len-- > 0U) {
         *p++ = 0U;
     }
+}
+
+
+static int make_state_digest(
+    const uint8_t whitened_output[32],
+    const uint8_t temporary_material[32],
+    uint8_t digest[32])
+{
+    uint8_t material[64];
+
+    memcpy(material, whitened_output, 32U);
+    memcpy(material + 32U, temporary_material, 32U);
+
+    const mbedtls_md_info_t *md =
+        mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+
+    int rc = md == NULL ? -1 :
+        mbedtls_md(md, material, sizeof(material), digest);
+
+    secure_zero(material, sizeof(material));
+
+    if (rc != 0) {
+        secure_zero(digest, 32U);
+    }
+
+    return rc;
 }
 
 static void make_epoch_counter(uint64_t epoch, uint8_t ctr[16])
@@ -132,7 +159,12 @@ int iv_a_operational_state_initialize(
 
     if (iv_a_key_manager_get_epoch_keys(
             &candidate.key_manager,
-            t_sess, &candidate.epoch_keys) != 0) {
+            t_sess, device_id, &candidate.epoch_keys) != 0) {
+        goto cleanup;
+    }
+
+    if (make_state_digest(w_t, k_temp_0,
+                          candidate.state_digest) != 0) {
         goto cleanup;
     }
 
@@ -249,7 +281,12 @@ int iv_a_operational_state_initialize_initial(
 
     if (iv_a_key_manager_get_epoch_keys(
             &candidate.key_manager,
-            t_sess, &candidate.epoch_keys) != 0) {
+            t_sess, device_id, &candidate.epoch_keys) != 0) {
+        goto cleanup;
+    }
+
+    if (make_state_digest(w_t, k_temp_0,
+                          candidate.state_digest) != 0) {
         goto cleanup;
     }
 
@@ -565,7 +602,7 @@ int iv_a_operational_state_advance_measured(
 
     component_result = iv_a_key_manager_get_epoch_keys(
         &candidate.key_manager,
-        t_sess, &candidate.epoch_keys
+        t_sess, device_id, &candidate.epoch_keys
     );
 
     if (measurement != NULL) {
@@ -579,6 +616,11 @@ int iv_a_operational_state_advance_measured(
     }
 
     if (component_result != 0) {
+        goto cleanup;
+    }
+
+    if (make_state_digest(w_t, k_temp_next,
+                          candidate.state_digest) != 0) {
         goto cleanup;
     }
 

@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 RESULTS FOR THE UNIFORMITY OF P-VALUES AND THE PROPORTION OF PASSING SEQUENCES
 ------------------------------------------------------------------------------
-   generator is </home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/nist_sp800_22/hybrid_full_300/hybrid_without_whitening/combined_300_streams.bits>
+   generator is </home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/nist_sp800_22/hybrid_full_300/hybrid_without_whitening/combined_300_streams.bits>
 ------------------------------------------------------------------------------
  C1  C2  C3  C4  C5  C6  C7  C8  C9 C10  P-VALUE  PROPORTION  STATISTICAL TEST
 ------------------------------------------------------------------------------

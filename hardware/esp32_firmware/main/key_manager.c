@@ -376,44 +376,91 @@ int iv_a_key_manager_advance(
 int iv_a_key_manager_get_epoch_keys(
     const iv_a_key_manager_t *manager,
     const uint8_t t_sess[32],
+    const char *device_id,
     iv_a_epoch_keys_t *keys)
 {
-    uint8_t info[64];
+    static const char prefix[] =
+        "EA-IOT-v1/KEY-DERIVATION/OPERATIONAL/";
 
-    static const uint8_t labels[][16] = {
-        "AEAD",
-        "ENC-NONCE",
+    static const char hex[] = "0123456789abcdef";
+
+    static const char *labels[] = {
+        "APPLICATION-AEAD",
+        "APPLICATION-ENC-NONCE",
+        "ACK-AEAD",
         "ACK-NONCE"
     };
 
-    uint8_t *outputs[] = {
-        keys != NULL ? keys->k_aead : NULL,
-        keys != NULL ? keys->k_enc_nonce : NULL,
-        keys != NULL ? keys->k_ack_nonce : NULL
-    };
+    uint8_t info[256];
+    size_t offset = 0;
+    size_t device_len;
 
     if (manager == NULL || !manager->initialized ||
-        t_sess == NULL || keys == NULL) {
+        t_sess == NULL || device_id == NULL ||
+        keys == NULL) {
         return -1;
     }
 
+    device_len = strlen(device_id);
+
+    if (device_len == 0U || device_len > 64U) {
+        return -1;
+    }
+
+    uint8_t *outputs[] = {
+        keys->k_aead,
+        keys->k_enc_nonce,
+        keys->k_ack_aead,
+        keys->k_ack_nonce
+    };
+
     mbedtls_platform_zeroize(keys, sizeof(*keys));
 
-    for (size_t i = 0; i < 3; ++i) {
-        size_t label_len = strlen((const char *)labels[i]);
-        size_t offset = 0;
+    memcpy(info + offset, prefix, sizeof(prefix) - 1U);
+    offset += sizeof(prefix) - 1U;
 
-        memcpy(info + offset, t_sess, 32U);
-        offset += 32U;
+    /* Simulation-compatible device identity: BE32 length. */
+    info[offset++] = 0U;
+    info[offset++] = 0U;
+    info[offset++] = 0U;
+    info[offset++] = (uint8_t)device_len;
+
+    memcpy(info + offset, device_id, device_len);
+    offset += device_len;
+
+    /* Canonical hardware session identifier: lowercase hex(T_sess). */
+    info[offset++] = 0U;
+    info[offset++] = 0U;
+    info[offset++] = 0U;
+    info[offset++] = 64U;
+
+    for (size_t i = 0U; i < 32U; ++i) {
+        info[offset++] = (uint8_t)hex[t_sess[i] >> 4];
+        info[offset++] = (uint8_t)hex[t_sess[i] & 0x0fU];
+    }
+
+    /* Explicit epoch binding. */
+    for (size_t i = 0U; i < 8U; ++i) {
+        info[offset++] =
+            (uint8_t)(manager->epoch >> (56U - 8U * i));
+    }
+
+    memcpy(info + offset, t_sess, 32U);
+    offset += 32U;
+
+    info[offset++] = '/';
+
+    for (size_t i = 0U; i < 4U; ++i) {
+
+        size_t label_len = strlen(labels[i]);
 
         memcpy(info + offset, labels[i], label_len);
-        offset += label_len;
 
         int rc = hkdf_sha256(
-            manager->k_session, 32,
+            manager->k_session, 32U,
             NULL, 0U,
-            info, offset,
-            outputs[i], 32
+            info, offset + label_len,
+            outputs[i], 32U
         );
 
         if (rc != 0) {

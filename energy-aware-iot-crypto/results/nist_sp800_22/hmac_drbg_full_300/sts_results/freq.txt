@@ -1,6 +1,6 @@
 ________________________________________________________________________________
 
-		FILE = /home/researcher/Desktop/EAS/energy-aware-iot-crypto/results/nist_sp800_22/hmac_drbg_full_300/combined_300_streams.bits		ALPHA = 0.0100
+		FILE = /home/REDACTED_USER/Desktop/EAS/energy-aware-iot-crypto/results/nist_sp800_22/hmac_drbg_full_300/combined_300_streams.bits		ALPHA = 0.0100
 ________________________________________________________________________________
 
 		BITSREAD = 1000000 0s = 499658 1s = 500342

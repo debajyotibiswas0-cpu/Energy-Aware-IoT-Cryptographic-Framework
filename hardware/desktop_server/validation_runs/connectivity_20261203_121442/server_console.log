@@ -1,7 +1,7 @@
 2026-12-03 12:14:47,245 INFO Persistent IV-E controller interval: 10 seconds
-2026-12-03 12:14:47,246 INFO Experimental UDP endpoint: 192.0.2.1:8766
+2026-12-03 12:14:47,246 INFO Experimental UDP endpoint: REDACTED_IP_001:8766
 2026-12-03 12:14:47,246 INFO Experimental UDP parameters: {'udp_port': 8766, 'payload_bytes': 128, 'loss_percent': 0, 'seed': 1001}
-2026-12-03 12:14:47,246 INFO Control server listening on 192.0.2.1:8765
+2026-12-03 12:14:47,246 INFO Control server listening on REDACTED_IP_001:8765
 2026-12-03 12:14:47,246 INFO Provisioned device IDs: DEVICE_01, DEVICE_02, DEVICE_03, DEVICE_04
 2026-12-03 12:14:47,246 INFO Connected devices: 0/4 []
 2026-12-03 12:14:57,253 INFO Connected devices: 0/4 []

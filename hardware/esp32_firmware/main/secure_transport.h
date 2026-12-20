@@ -14,10 +14,23 @@ typedef struct {
     uint8_t device_id[64];
     uint8_t device_id_len;
     uint8_t t_sess[32];
+    uint8_t state_digest[32];
     uint64_t epoch;
     uint64_t sequence;
     uint8_t direction;
 } iv_a_packet_context_t;
+
+static inline const iv_a_packet_context_t *
+iv_a_packet_context_bind_digest(
+    iv_a_packet_context_t *context,
+    const uint8_t digest[32])
+{
+    for (size_t i = 0; i < 32U; ++i) {
+        context->state_digest[i] = digest[i];
+    }
+
+    return context;
+}
 
 int iv_a_secure_packet_encrypt(
     const uint8_t k_aead[32],
