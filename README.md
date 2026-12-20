@@ -322,3 +322,14 @@ validated physical energy measurements.
 Formal guarantees remain conditional on the symbolic models
 and their assumptions.
 <!-- REVISED_VALIDATION_END -->
+
+<!-- FINAL_REVISION_NOTE_BEGIN -->
+### Repository version and historical release
+
+The v1.0 tag identifies the original historical release.
+The main branch incorporates the revised implementation,
+formal verification artifacts and additional validation summaries.
+
+Historical experimental results remain associated with
+their original implementation and configuration.
+<!-- FINAL_REVISION_NOTE_END -->

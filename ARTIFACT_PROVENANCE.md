@@ -212,3 +212,15 @@ The privacy inspection is limited to the inspected artifacts
 and detection rules; it does not constitute a comprehensive
 security audit or removal of previously published information.
 <!-- REVISED_VALIDATION_END -->
+
+<!-- FINAL_REVISION_NOTE_BEGIN -->
+### Historical source-equivalence statement
+
+The previously reported auxiliary-generator source-equivalence
+checks apply to the original public release.
+
+The revised Python and ESP32 auxiliary-generator implementations
+incorporate subsequent validated source changes. Consequently,
+historical source-equivalence statements must not be interpreted
+as byte-level equivalence between the original and revised releases.
+<!-- FINAL_REVISION_NOTE_END -->

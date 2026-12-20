@@ -179,3 +179,31 @@ See:
 - [Desktop server documentation](../desktop_server/README.md)
 - [Reproducibility information](../../REPRODUCIBILITY.md)
 - [Artifact provenance](../../ARTIFACT_PROVENANCE.md)
+
+<!-- FINAL_REVISION_NOTE_BEGIN -->
+## Revised firmware implementation
+
+The revised firmware incorporates updates to:
+
+- Cryptographic key derivation and key management.
+- Auxiliary-generator processing.
+- Authenticated session transcript processing.
+- Secure data and acknowledgment processing.
+- Runtime configuration and operational state.
+- Synchronization recovery and authenticated partial rekeying.
+
+The public configuration uses a documentation-only server
+address, generic hostname and sanitized credential placeholders.
+
+Configure a valid local server address and independently
+generated credentials in a private working configuration.
+
+The revised controlled hardware experiments use configured
+energy inputs. These inputs are not measured physical energy.
+
+Historical firmware snapshots and experimental results
+remain associated with their original configurations.
+
+See `../README.md` and `../../REPRODUCIBILITY.md`
+for the revised validation scope.
+<!-- FINAL_REVISION_NOTE_END -->

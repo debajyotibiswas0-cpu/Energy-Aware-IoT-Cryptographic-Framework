@@ -134,3 +134,25 @@ publication limitations:
 
 - [Reproducibility information](../../REPRODUCIBILITY.md)
 - [Artifact provenance](../../ARTIFACT_PROVENANCE.md)
+
+<!-- FINAL_REVISION_NOTE_BEGIN -->
+## Revised server implementation
+
+The revised implementation incorporates updates to:
+
+- Authenticated registration and session establishment.
+- Master-key derivation and session transcript validation.
+- Secure transport and session management.
+- Runtime controller coordination.
+- Authenticated partial-rekey processing.
+
+Use independently generated deployment credentials and
+private provisioning records. Configure the server and
+ESP32 consistently before execution.
+
+The revised controlled hardware validation summaries are
+available under `../results/hardware_revalidation/`.
+
+See `../../REPRODUCIBILITY.md` for validation scope
+and experimental limitations.
+<!-- FINAL_REVISION_NOTE_END -->
