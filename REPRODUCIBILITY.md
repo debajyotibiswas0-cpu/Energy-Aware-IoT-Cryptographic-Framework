@@ -355,7 +355,7 @@ retained for research reproducibility and are not
 current production-security recommendations.
 
 <!-- REVISED_VALIDATION_BEGIN -->
-## Revised validation and reproducibility scope
+## Validation and reproducibility scope
 
 The revised public repository includes six selected formal models,
 their associated proof evidence, an additional persistent-counter
@@ -399,5 +399,5 @@ They do not constitute the complete underlying experimental archives.
 
 Historical results remain associated with their original
 experimental configurations and must not be attributed
-automatically to the revised implementation.
+automatically to the framework implementation.
 <!-- REVISED_VALIDATION_END -->

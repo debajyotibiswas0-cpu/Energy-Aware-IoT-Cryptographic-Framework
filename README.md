@@ -40,6 +40,7 @@ randomness analysis and controlled ESP32 experiments.
 | `energy-aware-iot-crypto/tests/` | Regression tests |
 | `energy-aware-iot-crypto/tools/` | Statistical randomness tools |
 | `energy-aware-iot-crypto/results/` | Archived simulation and security results |
+| `formal_verification/validation/` | Tamarin models and verification evidence |
 | `hardware/esp32_firmware/` | ESP32 firmware source |
 | `hardware/desktop_server/` | Desktop communication and control server |
 | `hardware/experiments/` | Hardware experimental analysis |
@@ -297,15 +298,15 @@ The software citation is distinct from the citation
 of the associated research manuscript.
 
 <!-- REVISED_VALIDATION_BEGIN -->
-## Revised validation evidence
+## Validation evidence
 
-The revised framework includes:
+The framework includes:
 
 - Six selected Tamarin models with 58 verified symbolic lemma instances.
 - 444 passed Python regression tests.
-- 480 applicable NIST HMAC-DRBG test vectors.
+- 480 applicable NIST HMAC-DRBG test vectors passed.
 - 918 independent HKDF implementation comparisons.
-- 3,300 simulation trials across the primary statistical evaluation.
+- 3,300 simulation trials across 110 experimental configurations.
 - 48,150 statistical numerical comparisons.
 - 1,800 seconds of controlled hardware communication experiments.
 - 12,000 successful hardware computation benchmark executions.
@@ -324,12 +325,5 @@ and their assumptions.
 <!-- REVISED_VALIDATION_END -->
 
 <!-- FINAL_REVISION_NOTE_BEGIN -->
-### Repository version and historical release
+Historical experimental results retain their original implementation and configuration provenance.
 
-The v1.0 tag identifies the original historical release.
-The main branch incorporates the revised implementation,
-formal verification artifacts and additional validation summaries.
-
-Historical experimental results remain associated with
-their original implementation and configuration.
-<!-- FINAL_REVISION_NOTE_END -->

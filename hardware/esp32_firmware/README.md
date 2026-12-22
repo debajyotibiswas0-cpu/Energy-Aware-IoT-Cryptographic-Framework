@@ -205,5 +205,5 @@ Historical firmware snapshots and experimental results
 remain associated with their original configurations.
 
 See `../README.md` and `../../REPRODUCIBILITY.md`
-for the revised validation scope.
+for the validation scope.
 <!-- FINAL_REVISION_NOTE_END -->

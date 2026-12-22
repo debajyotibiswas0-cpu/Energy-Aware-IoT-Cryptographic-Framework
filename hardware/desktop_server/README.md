@@ -138,7 +138,7 @@ publication limitations:
 <!-- FINAL_REVISION_NOTE_BEGIN -->
 ## Revised server implementation
 
-The revised implementation incorporates updates to:
+The framework implementation incorporates updates to:
 
 - Authenticated registration and session establishment.
 - Master-key derivation and session transcript validation.

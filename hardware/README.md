@@ -151,7 +151,7 @@ copy the appropriate public reference to
 <!-- REVISED_VALIDATION_BEGIN -->
 ## Revised controlled hardware validation
 
-The revised hardware evaluation includes:
+The hardware evaluation includes:
 
 - Controlled HIGH, MEDIUM, LOW and dynamic operating modes.
 - 1,800 seconds of controlled communication experiments.
