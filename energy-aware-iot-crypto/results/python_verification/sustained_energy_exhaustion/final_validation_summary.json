@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "evaluation_type": "PYTHON_SIMULATION",
+  "paired_trials": 30,
+  "total_simulation_runs": 60,
+  "simulation_duration_seconds": 200,
+  "control_interval_seconds": 10,
+  "saturated_attack_intervals": 600,
+  "rejected_invalid_envelopes": 3000,
+  "unauthorized_reconstruction_work": 0,
+  "unauthorized_partial_rekeys": 0,
+  "normal_authentication_drain": 1e-06,
+  "attack_authentication_drain": 5.00000000000001e-06,
+  "authentication_drain_ratio": 5.00000000000001,
+  "conservative_computational_bounds": [
+    {
+      "mode": "HIGH",
+      "maximum_recovery_depth": 10,
+      "authentication_cost": 1e-05,
+      "per_epoch_recovery_cost": 2e-05,
+      "partial_rekey_cost": 0.0001,
+      "reference_energy": 1.0,
+      "maximum_cost_per_interval": 0.0011500000000000002,
+      "maximum_residual_energy_drain_per_second": 0.00011500000000000002
+    },
+    {
+      "mode": "MEDIUM",
+      "maximum_recovery_depth": 6,
+      "authentication_cost": 1e-05,
+      "per_epoch_recovery_cost": 2e-05,
+      "partial_rekey_cost": 0.0001,
+      "reference_energy": 1.0,
+      "maximum_cost_per_interval": 0.0007500000000000001,
+      "maximum_residual_energy_drain_per_second": 7.500000000000001e-05
+    },
+    {
+      "mode": "LOW",
+      "maximum_recovery_depth": 3,
+      "authentication_cost": 1e-05,
+      "per_epoch_recovery_cost": 2e-05,
+      "partial_rekey_cost": 0.0001,
+      "reference_energy": 1.0,
+      "maximum_cost_per_interval": 0.00045000000000000004,
+      "maximum_residual_energy_drain_per_second": 4.5e-05
+    }
+  ],
+  "physical_measurement": false,
+  "source_modifications": false,
+  "input_manifest_sha256": "a58c96b52a3258c663f7a966e89dd6509f5e63909e50078ead9b78fa05b9809c",
+  "limitations": [
+    "Single simulated device per run.",
+    "Attack evaluation uses controlled invalid synchronization authentication.",
+    "Analytical recovery and partial-rekey bounds are conservative computational bounds.",
+    "Lower total energy expenditure under attack does not imply improved service efficiency.",
+    "Results are normalized simulation energy, not physical energy measurements."
+  ]
+}

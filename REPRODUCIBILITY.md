@@ -401,3 +401,20 @@ Historical results remain associated with their original
 experimental configurations and must not be attributed
 automatically to the framework implementation.
 <!-- REVISED_VALIDATION_END -->
+
+### Sustained energy-exhaustion evaluation
+
+The supplementary evaluation contains 30 paired trials
+(60 simulation runs), 12,000 stepwise records and
+1,200 control-interval records. Statistical summaries
+use sample standard deviations and 95% Student-t
+confidence intervals across 30 trials per scenario.
+
+The consolidated numerical evidence, analytical bounds,
+and manuscript figures are available under
+`energy-aware-iot-crypto/results/python_verification/sustained_energy_exhaustion/`.
+
+The experiment evaluates controlled invalid synchronization
+authentication for a single simulated device per run.
+The analytical bounds concern modeled computational
+expenditure, not total physical energy consumption.

@@ -327,3 +327,37 @@ and their assumptions.
 <!-- FINAL_REVISION_NOTE_BEGIN -->
 Historical experimental results retain their original implementation and configuration provenance.
 
+### Sustained energy-exhaustion evaluation
+
+The supplementary sustained energy-exhaustion evaluation
+comprises 60 simulation runs (30 paired trials), with
+200 seconds per run and 10-second control intervals.
+
+| Metric | Normal operation | Sustained attack |
+|---|---:|---:|
+| Recovery attempts per trial | 20 | 100 |
+| Recovery failures per trial | 0 | 100 |
+| Recovery-budget utilization | 20% | 100% |
+| Cumulative authentication expenditure | 0.0002 | 0.0010 |
+| Authentication drain per second | 1e-6 | 5e-6 |
+| Mean total energy expenditure | 0.114746 | 0.011516 |
+| Mean remaining energy | 88.5254% | 98.8484% |
+| Mean acknowledged packets | 597.1667 | 0 |
+| Unauthorized partial rekeys | 0 | 0 |
+
+All 600 attack intervals reached the recovery-budget limit.
+All 3,000 invalid synchronization envelopes were rejected,
+with no unauthorized reconstruction or partial rekeying.
+
+Energy expenditure represents normalized simulation costs,
+not physical energy measurements. Lower expenditure under
+attack does not indicate improved service efficiency,
+because acknowledged communication was suppressed.
+
+These 60 supplementary runs are distinct from the
+3,300 primary statistical simulation trials.
+
+- [Numerical results](energy-aware-iot-crypto/results/python_verification/sustained_energy_exhaustion/final_simulation_statistics.csv)
+- [Validation summary](energy-aware-iot-crypto/results/python_verification/sustained_energy_exhaustion/final_validation_summary.json)
+- [Vector figure](energy-aware-iot-crypto/results/python_verification/sustained_energy_exhaustion/sustained_energy_exhaustion.pdf)
+- [High-resolution figure](energy-aware-iot-crypto/results/python_verification/sustained_energy_exhaustion/sustained_energy_exhaustion.png)
