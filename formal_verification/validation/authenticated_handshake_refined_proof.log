@@ -1,0 +1,3299 @@
+Running scope as unit: eac-handshake-refined-1797584047.scope
+maude tool: 'maude'
+ checking version: 3.2.1. OK.
+ checking installation: [Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+OK.
+theory EAC_Handshake_Refined begin
+
+// Function signature and definition of the equational theory E
+
+builtins: diffie-hellman
+functions: aead_dec/4, aead_enc/4, fst/1, h/1, hkdf/3, hmac/2, pair/2,
+           snd/1
+equations:
+    aead_dec(aead_enc(m, k, n, a), k, n, a) = m,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+rule (modulo E) Provision:
+   [ Fr( ~device ), Fr( ~master ) ]
+  --[ Provisioned( ~device, 'controller', ~master ) ]->
+   [
+   !Master( ~device, 'controller', ~master ),
+   DeviceReady( ~device, 'controller',
+                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_REKEY'>)
+   ),
+   ControllerReady( ~device, 'controller',
+                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_REKEY'>)
+   ),
+   Out( ~device )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Master:
+   [ !Master( d, c, master ) ]
+  --[ MasterReveal( d, c, master ) ]->
+   [ Out( master ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Device_Send_Registration:
+   [ DeviceReady( d, c, kmac, kaead, krekey ), Fr( ~cd ) ]
+  --[
+  RegistrationSent( d, c, ~cd,
+                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac)
+  ),
+  RegistrationNonceUsed( kaead,
+                         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac)
+  )
+  ]->
+   [
+   DevicePending( d, c, kmac, kaead, krekey, ~cd,
+                  hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac)
+   ),
+   Out( <'REGISTRATION', d, c, ~cd, 
+         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac), 
+         aead_enc(<d, c, ~cd, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac)>,
+                  kaead, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, ~cd>, kmac),
+                  <'REGISTRATION', d, c, ~cd>)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Controller_Accept_Registration:
+   [
+   ControllerReady( d, c, kmac, kaead, krekey ),
+   In( <'REGISTRATION', d, c, cd, nd, ciphertext> ), Fr( ~cc )
+   ]
+  --[
+  Eq( nd, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, cd>, kmac) ),
+  Eq( aead_dec(ciphertext, kaead, nd, <'REGISTRATION', d, c, cd>),
+      <d, c, cd, nd>
+  ),
+  RegistrationAccepted( d, c, cd, nd ),
+  RegistrationAckSent( d, c, cd, ~cc, nd,
+                       hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac)
+  ),
+  RegistrationNonceUsed( kaead,
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac)
+  )
+  ]->
+   [
+   ControllerRegistered( d, c, kmac, kaead, krekey, cd, ~cc ),
+   Out( <'REGISTRATION_ACK', d, c, cd, ~cc, 
+         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac), 
+         aead_enc(<'REGISTRATION_ACCEPTED', cd, ~cc, nd>, kaead,
+                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac),
+                  <'REGISTRATION_ACK', d, c, cd, ~cc>)
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) Controller_Accept_Registration:
+     [
+     ControllerReady( d, c, kmac, kaead, krekey ),
+     In( <'REGISTRATION', d, c, cd, nd, ciphertext> ), Fr( ~cc )
+     ]
+    --[
+    Eq( nd, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', d, cd>, kmac) ),
+    Eq( z, <d, c, cd, nd> ), RegistrationAccepted( d, c, cd, nd ),
+    RegistrationAckSent( d, c, cd, ~cc, nd,
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac)
+    ),
+    RegistrationNonceUsed( kaead,
+                           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac)
+    )
+    ]->
+     [
+     ControllerRegistered( d, c, kmac, kaead, krekey, cd, ~cc ),
+     Out( <'REGISTRATION_ACK', d, c, cd, ~cc, 
+           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac), 
+           aead_enc(<'REGISTRATION_ACCEPTED', cd, ~cc, nd>, kaead,
+                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, ~cc>, kmac),
+                    <'REGISTRATION_ACK', d, c, cd, ~cc>)
+          >
+     )
+     ]
+    variants (modulo AC)
+    1. c     = c.25
+       cd    = cd.26
+       ciphertext
+             = ciphertext.27
+       d     = d.28
+       kaead = kaead.29
+       nd    = nd.32
+       z     = aead_dec(ciphertext.27, kaead.29, nd.32,
+                        <'REGISTRATION', d.28, c.25, cd.26>)
+    
+    2. c     = c.32
+       cd    = cd.33
+       ciphertext
+             = aead_enc(z.46, kaead.36, nd.39, <'REGISTRATION', d.35, c.32, cd.33>)
+       d     = d.35
+       kaead = kaead.36
+       nd    = nd.39
+       z     = z.46
+  */
+
+rule (modulo E) Device_Accept_Registration_Ack:
+   [
+   DevicePending( d, c, kmac, kaead, krekey, cd, nd ),
+   In( <'REGISTRATION_ACK', d, c, cd, cc, nc, ciphertext> )
+   ]
+  --[
+  Eq( nc, hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, cc>, kmac) ),
+  Eq( aead_dec(ciphertext, kaead, nc, <'REGISTRATION_ACK', d, c, cd, cc>),
+      <'REGISTRATION_ACCEPTED', cd, cc, nd>
+  ),
+  DeviceRegisteredEvent( d, c, cd, cc, nd, nc )
+  ]->
+   [ DeviceRegistered( d, c, kmac, kaead, krekey, cd, cc ) ]
+
+  /*
+  rule (modulo AC) Device_Accept_Registration_Ack:
+     [
+     DevicePending( d, c, kmac, kaead, krekey, cd, nd ),
+     In( <'REGISTRATION_ACK', d, c, cd, cc, nc, ciphertext> )
+     ]
+    --[
+    Eq( nc, hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d>, cc>, kmac) ),
+    Eq( z, <'REGISTRATION_ACCEPTED', cd, cc, nd> ),
+    DeviceRegisteredEvent( d, c, cd, cc, nd, nc )
+    ]->
+     [ DeviceRegistered( d, c, kmac, kaead, krekey, cd, cc ) ]
+    variants (modulo AC)
+    1. c     = c.24
+       cc    = cc.25
+       cd    = cd.26
+       ciphertext
+             = ciphertext.27
+       d     = d.28
+       kaead = kaead.29
+       nc    = nc.32
+       z     = aead_dec(ciphertext.27, kaead.29, nc.32,
+                        <'REGISTRATION_ACK', d.28, c.24, cd.26, cc.25>)
+    
+    2. c     = c.29
+       cc    = cc.30
+       cd    = cd.31
+       ciphertext
+             = aead_enc(z.42, kaead.34, nc.37,
+                        <'REGISTRATION_ACK', d.33, c.29, cd.31, cc.30>)
+       d     = d.33
+       kaead = kaead.34
+       nc    = nc.37
+       z     = z.42
+  */
+
+lemma registration_executable:
+  exists-trace
+  "∃ d c cd cc nd nc #i #j #k.
+    (((((RegistrationSent( d, c, cd, nd ) @ #i) ∧
+        (RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j)) ∧
+       (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #k)) ∧
+      (#i < #j)) ∧
+     (#j < #k)) ∧
+    (¬(∃ master #r. MasterReveal( d, c, master ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c cd cc nd nc #i #j #k.
+  (RegistrationSent( d, c, cd, nd ) @ #i) ∧
+  (RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j) ∧
+  (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #k)
+ ∧
+  (#i < #j) ∧
+  (#j < #k) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( DeviceReady( d, c, kmac, kaead, krekey ) ▶₀ #i )
+  case Provision
+  solve( ControllerReady( ~device, 'controller',
+                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                          krekey
+         ) ▶₀ #j )
+    case Provision
+    solve( DevicePending( ~device, 'controller',
+                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                          krekey, ~cd,
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+           ) ▶₀ #k )
+      case Device_Send_Registration
+      solve( !KU( ~cd ) @ #vk.10 )
+        case Device_Send_Registration
+        solve( !KU( ~cc ) @ #vk.17 )
+          case Controller_Accept_Registration
+          solve( !KU( ~device ) @ #vk.8 )
+            case Device_Send_Registration
+            solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                   ) @ #vk.15 )
+              case Device_Send_Registration
+              solve( !KU( aead_enc(<~device, 'controller', ~cd, 
+                                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                   >,
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                   hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                        hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                   <'REGISTRATION', ~device, 'controller', ~cd>)
+                     ) @ #vk.16 )
+                case Device_Send_Registration
+                solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                  <'controller', ~device>, ~cc>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                       ) @ #vk.19 )
+                  case Controller_Accept_Registration
+                  solve( !KU( aead_enc(<'REGISTRATION_ACCEPTED', ~cd, ~cc, 
+                                        hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                       >,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                       hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                       <'REGISTRATION_ACK', ~device, 'controller', ~cd, ~cc>)
+                         ) @ #vk.20 )
+                    case Controller_Accept_Registration
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma registration_request_authentication:
+  all-traces
+  "∀ d c cd nd #i.
+    (RegistrationAccepted( d, c, cd, nd ) @ #i) ⇒
+    ((∃ #j. (RegistrationSent( d, c, cd, nd ) @ #j) ∧ (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c cd nd #i.
+  (RegistrationAccepted( d, c, cd, nd ) @ #i)
+ ∧
+  (∀ #j. (RegistrationSent( d, c, cd, nd ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( ControllerReady( d, c, kmac, kaead, krekey ) ▶₀ #i )
+  case Provision
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.9 )
+    case Device_Send_Registration
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.13 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.18 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma registration_ack_authentication:
+  all-traces
+  "∀ d c cd cc nd nc #i.
+    (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i) ⇒
+    ((∃ #j. (RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c cd cc nd nc #i.
+  (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i)
+ ∧
+  (∀ #j. (RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( DevicePending( d, c, kmac, kaead, krekey, cd, nd ) ▶₀ #i )
+  case Device_Send_Registration
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                    <'controller', ~device>, cc>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.11 )
+    case Controller_Accept_Registration
+    solve( !KU( aead_enc(<'REGISTRATION_ACCEPTED', ~cd, ~cc, 
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                         >,
+                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                              hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                         <'REGISTRATION_ACK', ~device, 'controller', ~cd, ~cc>)
+           ) @ #vk.14 )
+      case Controller_Accept_Registration
+      by contradiction /* from formulas */
+    next
+      case c_aead_enc
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+             ) @ #vk.29 )
+        case c_hkdf
+        solve( !KU( ~master ) @ #vk.33 )
+          case Reveal_Master
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.16 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.21 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma registration_request_replay_rejection:
+  all-traces
+  "∀ d c cd nd #i #j.
+    ((RegistrationAccepted( d, c, cd, nd ) @ #i) ∧
+     (RegistrationAccepted( d, c, cd, nd ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c cd nd #i #j.
+  (RegistrationAccepted( d, c, cd, nd ) @ #i) ∧
+  (RegistrationAccepted( d, c, cd, nd ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( ControllerReady( d, c, kmac, kaead, krekey ) ▶₀ #i )
+    case Provision
+    solve( ControllerReady( ~device, 'controller',
+                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                            krekey
+           ) ▶₀ #j )
+      case Provision
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( ControllerReady( d, c, kmac, kaead, krekey ) ▶₀ #i )
+    case Provision
+    solve( ControllerReady( ~device, 'controller',
+                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                            krekey
+           ) ▶₀ #j )
+      case Provision
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma registration_ack_replay_rejection:
+  all-traces
+  "∀ d c cd cc nd nc #i #j.
+    ((DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i) ∧
+     (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c cd cc nd nc #i #j.
+  (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i) ∧
+  (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( DevicePending( d, c, kmac, kaead, krekey, cd, nd ) ▶₀ #i )
+    case Device_Send_Registration
+    solve( DevicePending( ~device, 'controller',
+                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                          krekey, ~cd,
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+           ) ▶₀ #j )
+      case Device_Send_Registration
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( DevicePending( d, c, kmac, kaead, krekey, cd, nd ) ▶₀ #i )
+    case Device_Send_Registration
+    solve( DevicePending( ~device, 'controller',
+                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                          krekey, ~cd,
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+           ) ▶₀ #j )
+      case Device_Send_Registration
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma registration_nonce_uniqueness:
+  all-traces
+  "∀ key nonce #i #j.
+    ((RegistrationNonceUsed( key, nonce ) @ #i) ∧
+     (RegistrationNonceUsed( key, nonce ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ key nonce #i #j.
+  (RegistrationNonceUsed( key, nonce ) @ #i) ∧
+  (RegistrationNonceUsed( key, nonce ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( RegistrationNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Registration
+    solve( ControllerReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      solve( RegistrationNonceUsed( hkdf(~master, h(~device),
+                                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Controller_Accept_Registration
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case Device_Send_Registration
+    solve( DeviceReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      solve( RegistrationNonceUsed( hkdf(~master, h(~device),
+                                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Device_Send_Registration
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( RegistrationNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Registration
+    solve( ControllerReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      solve( RegistrationNonceUsed( hkdf(~master, h(~device),
+                                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Controller_Accept_Registration
+        by contradiction /* cyclic */
+      qed
+    qed
+  next
+    case Device_Send_Registration
+    solve( DeviceReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      solve( RegistrationNonceUsed( hkdf(~master, h(~device),
+                                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Device_Send_Registration
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma registration_master_secrecy:
+  all-traces
+  "∀ d c master #i #j.
+    ((Provisioned( d, c, master ) @ #i) ∧ (K( master ) @ #j)) ⇒
+    (∃ #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c master #i #j.
+  (Provisioned( d, c, master ) @ #i) ∧ (K( master ) @ #j)
+ ∧
+  ∀ #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #j)"
+*/
+simplify
+solve( !KU( ~master ) @ #vk )
+  case Reveal_Master
+  by contradiction /* from formulas */
+qed
+
+lemma negative_registration_forgery_after_compromise:
+  exists-trace
+  "∃ d c master cd nd #r #i.
+    (((MasterReveal( d, c, master ) @ #r) ∧
+      (RegistrationAccepted( d, c, cd, nd ) @ #i)) ∧
+     (#r < #i)) ∧
+    (¬(∃ #j. RegistrationSent( d, c, cd, nd ) @ #j))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c master cd nd #r #i.
+  (MasterReveal( d, c, master ) @ #r) ∧
+  (RegistrationAccepted( d, c, cd, nd ) @ #i)
+ ∧
+  (#r < #i) ∧ (∀ #j. (RegistrationSent( d, c, cd, nd ) @ #j) ⇒ ⊥)"
+*/
+simplify
+solve( !Master( d, c, master ) ▶₀ #r )
+  case Provision
+  solve( ControllerReady( ~device, 'controller', kmac, kaead, krekey
+         ) ▶₀ #i )
+    case Provision
+    solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd>,
+                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+           ) @ #vk.9 )
+      case c_hmac
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+             ) @ #vk.13 )
+        case c_hkdf
+        solve( !KU( h(~device) ) @ #vk.19 )
+          case c_h
+          solve( !KU( aead_enc(<~device, 'controller', cd, 
+                                hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                               >,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                               hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                               <'REGISTRATION', ~device, 'controller', cd>)
+                 ) @ #vk.17 )
+            case c_aead_enc
+            solve( !KU( hkdf(~master, h(~device),
+                             <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+                   ) @ #vk.29 )
+              case c_hkdf
+              solve( !KU( ~device ) @ #vk.14 )
+                case Device_Send_Registration
+                solve( !KU( ~master ) @ #vk.29 )
+                  case Reveal_Master
+                  SOLVED // trace found
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma negative_ack_forgery_after_compromise:
+  exists-trace
+  "∃ d c master cd cc nd nc #r #i.
+    (((MasterReveal( d, c, master ) @ #r) ∧
+      (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i)) ∧
+     (#r < #i)) ∧
+    (¬(∃ #j. RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c master cd cc nd nc #r #i.
+  (MasterReveal( d, c, master ) @ #r) ∧
+  (DeviceRegisteredEvent( d, c, cd, cc, nd, nc ) @ #i)
+ ∧
+  (#r < #i) ∧
+  (∀ #j. (RegistrationAckSent( d, c, cd, cc, nd, nc ) @ #j) ⇒ ⊥)"
+*/
+simplify
+solve( !Master( d, c, master ) ▶₀ #r )
+  case Provision
+  solve( DevicePending( ~device, 'controller', kmac, kaead, krekey, cd, nd
+         ) ▶₀ #i )
+    case Device_Send_Registration
+    solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                      <'controller', ~device>, cc>,
+                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+           ) @ #vk.11 )
+      case Controller_Accept_Registration
+      solve( !KU( aead_enc(<'REGISTRATION_ACCEPTED', ~cd, ~cc, 
+                            hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                           >,
+                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                           <'REGISTRATION_ACK', ~device, 'controller', ~cd, ~cc>)
+             ) @ #vk.14 )
+        case c_aead_enc
+        solve( !KU( hkdf(~master, h(~device),
+                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+               ) @ #vk.29 )
+          case c_hkdf
+          solve( !KU( h(~device) ) @ #vk.34 )
+            case c_h
+            solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd.1>,
+                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                   ) @ #vk.31 )
+              case c_hmac
+              solve( !KU( hkdf(~master, h(~device),
+                               <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+                     ) @ #vk.40 )
+                case c_hkdf
+                solve( !KU( aead_enc(<~device, 'controller', cd.1, 
+                                      hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd.1>,
+                                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                     >,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                     hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, cd.1>,
+                                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                     <'REGISTRATION', ~device, 'controller', cd.1>)
+                       ) @ #vk.36 )
+                  case c_aead_enc
+                  solve( !KU( ~device ) @ #vk.18 )
+                    case Device_Send_Registration
+                    solve( !KU( ~cd ) @ #vk.37 )
+                      case Device_Send_Registration
+                      solve( !KU( ~cc ) @ #vk.41 )
+                        case Controller_Accept_Registration
+                        solve( !KU( ~master ) @ #vk.47 )
+                          case Reveal_Master
+                          solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                 ) @ #vk.47 )
+                            case Device_Send_Registration
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+rule (modulo E) Allocate_Controller_Session_Counter:
+   [ ControllerRegistered( d, c, kmac, kaead, krekey, cd, cc ), Fr( ~sc ) ]
+  --[ ControllerSessionCounterAllocated( d, c, ~sc ) ]->
+   [
+   ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, ~sc ),
+   DeviceCounterContext( d, c, cd, cc, ~sc ), Out( ~sc )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Device_Send_Session_Request:
+   [
+   DeviceRegistered( d, c, kmac, kaead, krekey, cd, cc ),
+   DeviceCounterContext( d, c, cd, cc, sc ), Fr( ~sd ), Fr( ~ed )
+   ]
+  --[
+  SessionRequestSent( d, c, ~sd,
+                      hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac), 'g'^~ed
+  ),
+  CounterBoundRequestSent( d, c, ~sd, sc ),
+  SessionNonceUsed( kaead,
+                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac)
+  )
+  ]->
+   [
+   DeviceSessionPending( d, c, kmac, kaead, krekey, ~sd, sc,
+                         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac), ~ed,
+                         'g'^~ed,
+                         aead_enc(<d, c, ~sd, 
+                                   hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac), 'g'^~ed>,
+                                  kaead, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac),
+                                  <'SESSION_REQUEST', d, c, ~sd, sc>)
+   ),
+   Out( <'SESSION_REQUEST', d, c, ~sd, 
+         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac), 
+         aead_enc(<d, c, ~sd, 
+                   hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac), 'g'^~ed>,
+                  kaead, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, ~sd>, kmac),
+                  <'SESSION_REQUEST', d, c, ~sd, sc>)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Controller_Accept_Session_Request:
+   [
+   ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc ),
+   In( <'SESSION_REQUEST', d, c, sd, nd, req> ), Fr( ~ec )
+   ]
+  --[
+  Eq( nd, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, sd>, kmac) ),
+  Eq( aead_dec(req, kaead, nd, <'SESSION_REQUEST', d, c, sd, sc>),
+      <d, c, sd, nd, 
+       snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                <'SESSION_REQUEST', d, c, sd, sc>)))))
+      >
+  ),
+  SessionRequestAccepted( d, c, sd, nd,
+                          snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                   <'SESSION_REQUEST', d, c, sd, sc>)))))
+  ),
+  CounterBoundRequestAccepted( d, c, sd, sc ),
+  SessionResponseSent( d, c, sd, sc, nd,
+                       hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac),
+                       snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                <'SESSION_REQUEST', d, c, sd, sc>))))),
+                       'g'^~ec
+  ),
+  ControllerSessionEstablished( d, c, sd, sc,
+                                h(<
+                                   h(<d, c, sd, sc, nd, 
+                                      hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                                      snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                               <'SESSION_REQUEST', d, c, sd, sc>))))), 
+                                      'g'^~ec, req, 
+                                      aead_enc(<d, c, sd, sc, nd, 
+                                                hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                     kmac), 
+                                                'g'^~ec>,
+                                               kaead,
+                                               hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                    kmac),
+                                               <'SESSION_RESPONSE', d, c, sd, sc>)
+                                     >), 
+                                   'SESSION_BIND'>),
+                                snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                         <'SESSION_REQUEST', d, c, sd, sc>)))))^~ec,
+                                hkdf(snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                              <'SESSION_REQUEST', d, c, sd, sc>)))))^~ec,
+                                     h(<d, c, sd, sc, nd, 
+                                        hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                                        snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                                 <'SESSION_REQUEST', d, c, sd, sc>))))), 
+                                        'g'^~ec, req, 
+                                        aead_enc(<d, c, sd, sc, nd, 
+                                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc
+                                                       >,
+                                                       kmac), 
+                                                  'g'^~ec>,
+                                                 kaead,
+                                                 hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                      kmac),
+                                                 <'SESSION_RESPONSE', d, c, sd, sc>)
+                                       >),
+                                     <'EA_IOT_V1', d, c, 'BOOTSTRAP'>)
+  ),
+  SessionNonceUsed( kaead,
+                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac)
+  )
+  ]->
+   [
+   ControllerEstablished( d, c, sd, sc,
+                          h(<
+                             h(<d, c, sd, sc, nd, 
+                                hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                                snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                         <'SESSION_REQUEST', d, c, sd, sc>))))), 
+                                'g'^~ec, req, 
+                                aead_enc(<d, c, sd, sc, nd, 
+                                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                               kmac), 
+                                          'g'^~ec>,
+                                         kaead,
+                                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac),
+                                         <'SESSION_RESPONSE', d, c, sd, sc>)
+                               >), 
+                             'SESSION_BIND'>),
+                          snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                   <'SESSION_REQUEST', d, c, sd, sc>)))))^~ec,
+                          hkdf(snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                        <'SESSION_REQUEST', d, c, sd, sc>)))))^~ec,
+                               h(<d, c, sd, sc, nd, 
+                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                                  snd(snd(snd(snd(aead_dec(req, kaead, nd,
+                                                           <'SESSION_REQUEST', d, c, sd, sc>))))), 
+                                  'g'^~ec, req, 
+                                  aead_enc(<d, c, sd, sc, nd, 
+                                            hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                 kmac), 
+                                            'g'^~ec>,
+                                           kaead,
+                                           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                kmac),
+                                           <'SESSION_RESPONSE', d, c, sd, sc>)
+                                 >),
+                               <'EA_IOT_V1', d, c, 'BOOTSTRAP'>),
+                          krekey
+   ),
+   Out( <'SESSION_RESPONSE', d, c, sd, sc, 
+         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+         aead_enc(<d, c, sd, sc, nd, 
+                   hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                   'g'^~ec>,
+                  kaead,
+                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac),
+                  <'SESSION_RESPONSE', d, c, sd, sc>)
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) Controller_Accept_Session_Request:
+     [
+     ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc ),
+     In( <'SESSION_REQUEST', d, c, sd, nd, req> ), Fr( ~ec )
+     ]
+    --[
+    Eq( nd, hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <d, 'SESSION'>, sd>, kmac) ),
+    Eq( z.2, <d, c, sd, nd, z> ), SessionRequestAccepted( d, c, sd, nd, z ),
+    CounterBoundRequestAccepted( d, c, sd, sc ),
+    SessionResponseSent( d, c, sd, sc, nd,
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), z,
+                         'g'^~ec
+    ),
+    ControllerSessionEstablished( d, c, sd, sc,
+                                  h(<
+                                     h(<d, c, sd, sc, nd, 
+                                        hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                                        z, 'g'^~ec, req, 
+                                        aead_enc(<d, c, sd, sc, nd, 
+                                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc
+                                                       >,
+                                                       kmac), 
+                                                  'g'^~ec>,
+                                                 kaead,
+                                                 hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                      kmac),
+                                                 <'SESSION_RESPONSE', d, c, sd, sc>)
+                                       >), 
+                                     'SESSION_BIND'>),
+                                  z.1,
+                                  hkdf(z.1,
+                                       h(<d, c, sd, sc, nd, 
+                                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                               kmac), 
+                                          z, 'g'^~ec, req, 
+                                          aead_enc(<d, c, sd, sc, nd, 
+                                                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, 
+                                                          sc>,
+                                                         kmac), 
+                                                    'g'^~ec>,
+                                                   kaead,
+                                                   hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc
+                                                        >,
+                                                        kmac),
+                                                   <'SESSION_RESPONSE', d, c, sd, sc>)
+                                         >),
+                                       <'EA_IOT_V1', d, c, 'BOOTSTRAP'>)
+    ),
+    SessionNonceUsed( kaead,
+                      hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac)
+    )
+    ]->
+     [
+     ControllerEstablished( d, c, sd, sc,
+                            h(<
+                               h(<d, c, sd, sc, nd, 
+                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), z, 
+                                  'g'^~ec, req, 
+                                  aead_enc(<d, c, sd, sc, nd, 
+                                            hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                 kmac), 
+                                            'g'^~ec>,
+                                           kaead,
+                                           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                kmac),
+                                           <'SESSION_RESPONSE', d, c, sd, sc>)
+                                 >), 
+                               'SESSION_BIND'>),
+                            z.1,
+                            hkdf(z.1,
+                                 h(<d, c, sd, sc, nd, 
+                                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), z, 
+                                    'g'^~ec, req, 
+                                    aead_enc(<d, c, sd, sc, nd, 
+                                              hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                   kmac), 
+                                              'g'^~ec>,
+                                             kaead,
+                                             hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>,
+                                                  kmac),
+                                             <'SESSION_RESPONSE', d, c, sd, sc>)
+                                   >),
+                                 <'EA_IOT_V1', d, c, 'BOOTSTRAP'>),
+                            krekey
+     ),
+     Out( <'SESSION_RESPONSE', d, c, sd, sc, 
+           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+           aead_enc(<d, c, sd, sc, nd, 
+                     hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac), 
+                     'g'^~ec>,
+                    kaead,
+                    hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac),
+                    <'SESSION_RESPONSE', d, c, sd, sc>)
+          >
+     )
+     ]
+    variants (modulo AC)
+     1. ~ec   = ~ec.38
+        c     = c.39
+        d     = d.42
+        kaead = kaead.43
+        nd    = nd.46
+        req   = req.47
+        sc    = sc.48
+        sd    = sd.49
+        z     = snd(snd(snd(snd(aead_dec(req.47, kaead.43, nd.46,
+                                         <'SESSION_REQUEST', d.42, c.39, sd.49, sc.48>)))))
+        z.1   = snd(snd(snd(snd(aead_dec(req.47, kaead.43, nd.46,
+                                         <'SESSION_REQUEST', d.42, c.39, sd.49, sc.48>)))))^~ec.38
+        z.2   = aead_dec(req.47, kaead.43, nd.46,
+                         <'SESSION_REQUEST', d.42, c.39, sd.49, sc.48>)
+    
+     2. ~ec   = ~ec.51
+        c     = c.52
+        d     = d.55
+        kaead = kaead.56
+        nd    = nd.59
+        req   = aead_enc(z.75, kaead.56, nd.59,
+                         <'SESSION_REQUEST', d.55, c.52, sd.62, sc.61>)
+        sc    = sc.61
+        sd    = sd.62
+        z     = snd(snd(snd(snd(z.75))))
+        z.1   = snd(snd(snd(snd(z.75))))^~ec.51
+        z.2   = z.75
+    
+     3. ~ec   = ~ec.354
+        c     = c.355
+        d     = d.358
+        kaead = kaead.359
+        nd    = nd.362
+        req   = aead_enc(<x.705, x.706>, kaead.359, nd.362,
+                         <'SESSION_REQUEST', d.358, c.355, sd.365, sc.364>)
+        sc    = sc.364
+        sd    = sd.365
+        z     = snd(snd(snd(x.706)))
+        z.1   = snd(snd(snd(x.706)))^~ec.354
+        z.2   = <x.705, x.706>
+    
+     4. ~ec   = ~ec.355
+        c     = c.356
+        d     = d.359
+        kaead = kaead.360
+        nd    = nd.363
+        req   = aead_enc(<x.706, x.707, x.708>, kaead.360, nd.363,
+                         <'SESSION_REQUEST', d.359, c.356, sd.366, sc.365>)
+        sc    = sc.365
+        sd    = sd.366
+        z     = snd(snd(x.708))
+        z.1   = snd(snd(x.708))^~ec.355
+        z.2   = <x.706, x.707, x.708>
+    
+     5. ~ec   = ~ec.356
+        c     = c.357
+        d     = d.360
+        kaead = kaead.361
+        nd    = nd.364
+        req   = aead_enc(<x.707, x.708, x.709, x.710>, kaead.361, nd.364,
+                         <'SESSION_REQUEST', d.360, c.357, sd.367, sc.366>)
+        sc    = sc.366
+        sd    = sd.367
+        z     = snd(x.710)
+        z.1   = snd(x.710)^~ec.356
+        z.2   = <x.707, x.708, x.709, x.710>
+    
+     6. ~ec   = ~ec.356
+        c     = c.357
+        d     = d.360
+        kaead = kaead.361
+        nd    = nd.364
+        req   = aead_enc(<x.707, x.708, x.709, x.710, z.372>, kaead.361, nd.364,
+                         <'SESSION_REQUEST', d.360, c.357, sd.367, sc.366>)
+        sc    = sc.366
+        sd    = sd.367
+        z     = z.372
+        z.1   = z.372^~ec.356
+        z.2   = <x.707, x.708, x.709, x.710, z.372>
+    
+     7. ~ec   = ~ec.357
+        c     = c.358
+        d     = d.361
+        kaead = kaead.362
+        nd    = nd.365
+        req   = aead_enc(<x.709, x.710, x.711, x.712, z.377^inv(~ec.357)>,
+                         kaead.362, nd.365, <'SESSION_REQUEST', d.361, c.358, sd.368, sc.367>)
+        sc    = sc.367
+        sd    = sd.368
+        z     = z.377^inv(~ec.357)
+        z.1   = z.377
+        z.2   = <x.709, x.710, x.711, x.712, z.377^inv(~ec.357)>
+    
+     8. ~ec   = ~ec.358
+        c     = c.359
+        d     = d.362
+        kaead = kaead.363
+        nd    = nd.366
+        req   = aead_enc(<x.709, x.710, x.711, x.712, x.713^x.714>, kaead.363,
+                         nd.366, <'SESSION_REQUEST', d.362, c.359, sd.369, sc.368>)
+        sc    = sc.368
+        sd    = sd.369
+        z     = x.713^x.714
+        z.1   = x.713^(~ec.358*x.714)
+        z.2   = <x.709, x.710, x.711, x.712, x.713^x.714>
+    
+     9. ~ec   = ~ec.359
+        c     = c.360
+        d     = d.363
+        kaead = kaead.364
+        nd    = nd.367
+        req   = aead_enc(<x.711, x.712, x.713, x.714, x.715^inv((~ec.359*x.716))
+                         >,
+                         kaead.364, nd.367, <'SESSION_REQUEST', d.363, c.360, sd.370, sc.369>)
+        sc    = sc.369
+        sd    = sd.370
+        z     = x.715^inv((~ec.359*x.716))
+        z.1   = x.715^inv(x.716)
+        z.2   = <x.711, x.712, x.713, x.714, x.715^inv((~ec.359*x.716))>
+    
+    10. ~ec   = ~ec.359
+        c     = c.360
+        d     = d.363
+        kaead = kaead.364
+        nd    = nd.367
+        req   = aead_enc(<x.711, x.712, x.713, x.714, x.715^(x.716*inv(~ec.359))
+                         >,
+                         kaead.364, nd.367, <'SESSION_REQUEST', d.363, c.360, sd.370, sc.369>)
+        sc    = sc.369
+        sd    = sd.370
+        z     = x.715^(x.716*inv(~ec.359))
+        z.1   = x.715^x.716
+        z.2   = <x.711, x.712, x.713, x.714, x.715^(x.716*inv(~ec.359))>
+    
+    11. ~ec   = ~ec.360
+        c     = c.361
+        d     = d.364
+        kaead = kaead.365
+        nd    = nd.368
+        req   = aead_enc(<x.712, x.713, x.714, x.715, 
+                          x.716^(x.717*inv((~ec.360*x.718)))>,
+                         kaead.365, nd.368, <'SESSION_REQUEST', d.364, c.361, sd.371, sc.370>)
+        sc    = sc.370
+        sd    = sd.371
+        z     = x.716^(x.717*inv((~ec.360*x.718)))
+        z.1   = x.716^(x.717*inv(x.718))
+        z.2   = <x.712, x.713, x.714, x.715, x.716^(x.717*inv((~ec.360*x.718)))>
+    
+    12. c     = c.348
+        d     = d.351
+        kaead = kaead.352
+        nd    = nd.355
+        req   = aead_enc(<x.690, x.691, x.692, x.693, DH_neutral>, kaead.352,
+                         nd.355, <'SESSION_REQUEST', d.351, c.348, sd.358, sc.357>)
+        sc    = sc.357
+        sd    = sd.358
+        z     = DH_neutral
+        z.1   = DH_neutral
+        z.2   = <x.690, x.691, x.692, x.693, DH_neutral>
+  */
+
+rule (modulo E) Device_Accept_Session_Response:
+   [
+   DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed, xd, req
+   ),
+   In( <'SESSION_RESPONSE', d, c, sd, sc, nc, resp> )
+   ]
+  --[
+  Eq( nc,
+      hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac)
+  ),
+  Eq( aead_dec(resp, kaead, nc, <'SESSION_RESPONSE', d, c, sd, sc>),
+      <d, c, sd, sc, nd, nc, 
+       snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                        <'SESSION_RESPONSE', d, c, sd, sc>)))))))
+      >
+  ),
+  SessionResponseAccepted( d, c, sd, sc, nd, nc, xd,
+                           snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                            <'SESSION_RESPONSE', d, c, sd, sc>)))))))
+  ),
+  DeviceSessionEstablished( d, c, sd, sc,
+                            h(<
+                               h(<d, c, sd, sc, nd, nc, xd, 
+                                  snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                                   <'SESSION_RESPONSE', d, c, sd, sc>))))))), 
+                                  req, resp>), 
+                               'SESSION_BIND'>),
+                            snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                             <'SESSION_RESPONSE', d, c, sd, sc>)))))))^ed,
+                            hkdf(snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                                  <'SESSION_RESPONSE', d, c, sd, sc
+                                                                  >)))))))^ed,
+                                 h(<d, c, sd, sc, nd, nc, xd, 
+                                    snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                                     <'SESSION_RESPONSE', d, c, sd, sc
+                                                                     >))))))), 
+                                    req, resp>),
+                                 <'EA_IOT_V1', d, c, 'BOOTSTRAP'>)
+  )
+  ]->
+   [
+   DeviceEstablished( d, c, sd, sc,
+                      h(<
+                         h(<d, c, sd, sc, nd, nc, xd, 
+                            snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                             <'SESSION_RESPONSE', d, c, sd, sc>))))))), 
+                            req, resp>), 
+                         'SESSION_BIND'>),
+                      snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                       <'SESSION_RESPONSE', d, c, sd, sc>)))))))^ed,
+                      hkdf(snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                            <'SESSION_RESPONSE', d, c, sd, sc>)))))))^ed,
+                           h(<d, c, sd, sc, nd, nc, xd, 
+                              snd(snd(snd(snd(snd(snd(aead_dec(resp, kaead, nc,
+                                                               <'SESSION_RESPONSE', d, c, sd, sc>))))))), 
+                              req, resp>),
+                           <'EA_IOT_V1', d, c, 'BOOTSTRAP'>),
+                      krekey
+   )
+   ]
+
+  /*
+  rule (modulo AC) Device_Accept_Session_Response:
+     [
+     DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed, xd, req
+     ),
+     In( <'SESSION_RESPONSE', d, c, sd, sc, nc, resp> )
+     ]
+    --[
+    Eq( nc,
+        hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <c, d, 'SESSION'>, sc>, kmac)
+    ),
+    Eq( z.2, <d, c, sd, sc, nd, nc, z> ),
+    SessionResponseAccepted( d, c, sd, sc, nd, nc, xd, z ),
+    DeviceSessionEstablished( d, c, sd, sc,
+                              h(<h(<d, c, sd, sc, nd, nc, xd, z, req, resp>), 'SESSION_BIND'>), z.1,
+                              hkdf(z.1, h(<d, c, sd, sc, nd, nc, xd, z, req, resp>),
+                                   <'EA_IOT_V1', d, c, 'BOOTSTRAP'>)
+    )
+    ]->
+     [
+     DeviceEstablished( d, c, sd, sc,
+                        h(<h(<d, c, sd, sc, nd, nc, xd, z, req, resp>), 'SESSION_BIND'>), z.1,
+                        hkdf(z.1, h(<d, c, sd, sc, nd, nc, xd, z, req, resp>),
+                             <'EA_IOT_V1', d, c, 'BOOTSTRAP'>),
+                        krekey
+     )
+     ]
+    variants (modulo AC)
+     1. c     = c.36
+        d     = d.37
+        ed    = ed.38
+        kaead = kaead.39
+        nc    = nc.42
+        resp  = resp.45
+        sc    = sc.46
+        sd    = sd.47
+        z     = snd(snd(snd(snd(snd(snd(aead_dec(resp.45, kaead.39, nc.42,
+                                                 <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)))))))
+        z.1   = snd(snd(snd(snd(snd(snd(aead_dec(resp.45, kaead.39, nc.42,
+                                                 <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)))))))^ed.38
+        z.2   = aead_dec(resp.45, kaead.39, nc.42,
+                         <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)
+    
+     2. c     = c.36
+        d     = d.37
+        ed    = one
+        kaead = kaead.39
+        nc    = nc.42
+        resp  = resp.45
+        sc    = sc.46
+        sd    = sd.47
+        z     = snd(snd(snd(snd(snd(snd(aead_dec(resp.45, kaead.39, nc.42,
+                                                 <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)))))))
+        z.1   = snd(snd(snd(snd(snd(snd(aead_dec(resp.45, kaead.39, nc.42,
+                                                 <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)))))))
+        z.2   = aead_dec(resp.45, kaead.39, nc.42,
+                         <'SESSION_RESPONSE', d.37, c.36, sd.47, sc.46>)
+    
+     3. c     = c.47
+        d     = d.48
+        ed    = ed.49
+        kaead = kaead.50
+        nc    = nc.53
+        resp  = aead_enc(z.69, kaead.50, nc.53,
+                         <'SESSION_RESPONSE', d.48, c.47, sd.58, sc.57>)
+        sc    = sc.57
+        sd    = sd.58
+        z     = snd(snd(snd(snd(snd(snd(z.69))))))
+        z.1   = snd(snd(snd(snd(snd(snd(z.69))))))^ed.49
+        z.2   = z.69
+    
+     4. c     = c.47
+        d     = d.48
+        ed    = one
+        kaead = kaead.50
+        nc    = nc.53
+        resp  = aead_enc(z.69, kaead.50, nc.53,
+                         <'SESSION_RESPONSE', d.48, c.47, sd.58, sc.57>)
+        sc    = sc.57
+        sd    = sd.58
+        z     = snd(snd(snd(snd(snd(snd(z.69))))))
+        z.1   = snd(snd(snd(snd(snd(snd(z.69))))))
+        z.2   = z.69
+    
+     5. c     = c.172
+        d     = d.173
+        ed    = one
+        kaead = kaead.175
+        nc    = nc.178
+        resp  = aead_enc(<x.341, x.342>, kaead.175, nc.178,
+                         <'SESSION_RESPONSE', d.173, c.172, sd.183, sc.182>)
+        sc    = sc.182
+        sd    = sd.183
+        z     = snd(snd(snd(snd(snd(x.342)))))
+        z.1   = snd(snd(snd(snd(snd(x.342)))))
+        z.2   = <x.341, x.342>
+    
+     6. c     = c.173
+        d     = d.174
+        ed    = ed.175
+        kaead = kaead.176
+        nc    = nc.179
+        resp  = aead_enc(<x.343, x.344>, kaead.176, nc.179,
+                         <'SESSION_RESPONSE', d.174, c.173, sd.184, sc.183>)
+        sc    = sc.183
+        sd    = sd.184
+        z     = snd(snd(snd(snd(snd(x.344)))))
+        z.1   = snd(snd(snd(snd(snd(x.344)))))^ed.175
+        z.2   = <x.343, x.344>
+    
+     7. c     = c.173
+        d     = d.174
+        ed    = one
+        kaead = kaead.176
+        nc    = nc.179
+        resp  = aead_enc(<x.342, x.343, x.344>, kaead.176, nc.179,
+                         <'SESSION_RESPONSE', d.174, c.173, sd.184, sc.183>)
+        sc    = sc.183
+        sd    = sd.184
+        z     = snd(snd(snd(snd(x.344))))
+        z.1   = snd(snd(snd(snd(x.344))))
+        z.2   = <x.342, x.343, x.344>
+    
+     8. c     = c.174
+        d     = d.175
+        ed    = ed.176
+        kaead = kaead.177
+        nc    = nc.180
+        resp  = aead_enc(<x.344, x.345, x.346>, kaead.177, nc.180,
+                         <'SESSION_RESPONSE', d.175, c.174, sd.185, sc.184>)
+        sc    = sc.184
+        sd    = sd.185
+        z     = snd(snd(snd(snd(x.346))))
+        z.1   = snd(snd(snd(snd(x.346))))^ed.176
+        z.2   = <x.344, x.345, x.346>
+    
+     9. c     = c.174
+        d     = d.175
+        ed    = one
+        kaead = kaead.177
+        nc    = nc.180
+        resp  = aead_enc(<x.343, x.344, x.345, x.346>, kaead.177, nc.180,
+                         <'SESSION_RESPONSE', d.175, c.174, sd.185, sc.184>)
+        sc    = sc.184
+        sd    = sd.185
+        z     = snd(snd(snd(x.346)))
+        z.1   = snd(snd(snd(x.346)))
+        z.2   = <x.343, x.344, x.345, x.346>
+    
+    10. c     = c.175
+        d     = d.176
+        ed    = ed.177
+        kaead = kaead.178
+        nc    = nc.181
+        resp  = aead_enc(<x.345, x.346, x.347, x.348>, kaead.178, nc.181,
+                         <'SESSION_RESPONSE', d.176, c.175, sd.186, sc.185>)
+        sc    = sc.185
+        sd    = sd.186
+        z     = snd(snd(snd(x.348)))
+        z.1   = snd(snd(snd(x.348)))^ed.177
+        z.2   = <x.345, x.346, x.347, x.348>
+    
+    11. c     = c.175
+        d     = d.176
+        ed    = one
+        kaead = kaead.178
+        nc    = nc.181
+        resp  = aead_enc(<x.344, x.345, x.346, x.347, x.348>, kaead.178, nc.181,
+                         <'SESSION_RESPONSE', d.176, c.175, sd.186, sc.185>)
+        sc    = sc.185
+        sd    = sd.186
+        z     = snd(snd(x.348))
+        z.1   = snd(snd(x.348))
+        z.2   = <x.344, x.345, x.346, x.347, x.348>
+    
+    12. c     = c.176
+        d     = d.177
+        ed    = ed.178
+        kaead = kaead.179
+        nc    = nc.182
+        resp  = aead_enc(<x.346, x.347, x.348, x.349, x.350>, kaead.179, nc.182,
+                         <'SESSION_RESPONSE', d.177, c.176, sd.187, sc.186>)
+        sc    = sc.186
+        sd    = sd.187
+        z     = snd(snd(x.350))
+        z.1   = snd(snd(x.350))^ed.178
+        z.2   = <x.346, x.347, x.348, x.349, x.350>
+    
+    13. c     = c.176
+        d     = d.177
+        ed    = one
+        kaead = kaead.179
+        nc    = nc.182
+        resp  = aead_enc(<x.345, x.346, x.347, x.348, x.349, x.350>, kaead.179,
+                         nc.182, <'SESSION_RESPONSE', d.177, c.176, sd.187, sc.186>)
+        sc    = sc.186
+        sd    = sd.187
+        z     = snd(x.350)
+        z.1   = snd(x.350)
+        z.2   = <x.345, x.346, x.347, x.348, x.349, x.350>
+    
+    14. c     = c.176
+        d     = d.177
+        ed    = one
+        kaead = kaead.179
+        nc    = nc.182
+        resp  = aead_enc(<x.345, x.346, x.347, x.348, x.349, x.350, z.190>,
+                         kaead.179, nc.182, <'SESSION_RESPONSE', d.177, c.176, sd.187, sc.186>)
+        sc    = sc.186
+        sd    = sd.187
+        z     = z.190
+        z.1   = z.190
+        z.2   = <x.345, x.346, x.347, x.348, x.349, x.350, z.190>
+    
+    15. c     = c.177
+        d     = d.178
+        ed    = ed.179
+        kaead = kaead.180
+        nc    = nc.183
+        resp  = aead_enc(<x.347, x.348, x.349, x.350, x.351, x.352>, kaead.180,
+                         nc.183, <'SESSION_RESPONSE', d.178, c.177, sd.188, sc.187>)
+        sc    = sc.187
+        sd    = sd.188
+        z     = snd(x.352)
+        z.1   = snd(x.352)^ed.179
+        z.2   = <x.347, x.348, x.349, x.350, x.351, x.352>
+    
+    16. c     = c.177
+        d     = d.178
+        ed    = ed.179
+        kaead = kaead.180
+        nc    = nc.183
+        resp  = aead_enc(<x.347, x.348, x.349, x.350, x.351, x.352, z.191>,
+                         kaead.180, nc.183, <'SESSION_RESPONSE', d.178, c.177, sd.188, sc.187>)
+        sc    = sc.187
+        sd    = sd.188
+        z     = z.191
+        z.1   = z.191^ed.179
+        z.2   = <x.347, x.348, x.349, x.350, x.351, x.352, z.191>
+    
+    17. c     = c.177
+        d     = d.178
+        ed    = ed.179
+        kaead = kaead.180
+        nc    = nc.183
+        resp  = aead_enc(<x.347, x.348, x.349, x.350, x.351, x.352, 
+                          z.193^inv(ed.179)>,
+                         kaead.180, nc.183, <'SESSION_RESPONSE', d.178, c.177, sd.188, sc.187>)
+        sc    = sc.187
+        sd    = sd.188
+        z     = z.193^inv(ed.179)
+        z.1   = z.193
+        z.2   = <x.347, x.348, x.349, x.350, x.351, x.352, z.193^inv(ed.179)>
+    
+    18. c     = c.177
+        d     = d.178
+        ed    = inv(x.340)
+        kaead = kaead.180
+        nc    = nc.183
+        resp  = aead_enc(<x.347, x.348, x.349, x.350, x.351, x.352, z.193^x.340>,
+                         kaead.180, nc.183, <'SESSION_RESPONSE', d.178, c.177, sd.188, sc.187>)
+        sc    = sc.187
+        sd    = sd.188
+        z     = z.193^x.340
+        z.1   = z.193
+        z.2   = <x.347, x.348, x.349, x.350, x.351, x.352, z.193^x.340>
+    
+    19. c     = c.177
+        d     = d.178
+        kaead = kaead.180
+        nc    = nc.183
+        resp  = aead_enc(<x.347, x.348, x.349, x.350, x.351, x.352, DH_neutral>,
+                         kaead.180, nc.183, <'SESSION_RESPONSE', d.178, c.177, sd.188, sc.187>)
+        sc    = sc.187
+        sd    = sd.188
+        z     = DH_neutral
+        z.1   = DH_neutral
+        z.2   = <x.347, x.348, x.349, x.350, x.351, x.352, DH_neutral>
+    
+    20. c     = c.178
+        d     = d.179
+        ed    = (x.341*inv(x.342))
+        kaead = kaead.181
+        nc    = nc.184
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, 
+                          z.194^(x.342*inv(x.341))>,
+                         kaead.181, nc.184, <'SESSION_RESPONSE', d.179, c.178, sd.189, sc.188>)
+        sc    = sc.188
+        sd    = sd.189
+        z     = z.194^(x.342*inv(x.341))
+        z.1   = z.194
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, 
+                 z.194^(x.342*inv(x.341))>
+    
+    21. c     = c.179
+        d     = d.180
+        ed    = ed.181
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, x.355^x.356>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.355^x.356
+        z.1   = x.355^(ed.181*x.356)
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, x.355^x.356>
+    
+    22. c     = c.179
+        d     = d.180
+        ed    = ed.181
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, 
+                          x.355^inv((ed.181*x.356))>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.355^inv((ed.181*x.356))
+        z.1   = x.355^inv(x.356)
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, 
+                 x.355^inv((ed.181*x.356))>
+    
+    23. c     = c.179
+        d     = d.180
+        ed    = ed.181
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, 
+                          x.355^(x.356*inv(ed.181))>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.355^(x.356*inv(ed.181))
+        z.1   = x.355^x.356
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, 
+                 x.355^(x.356*inv(ed.181))>
+    
+    24. c     = c.179
+        d     = d.180
+        ed    = inv(x.342)
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, 
+                          x.355^inv(x.356)>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.355^inv(x.356)
+        z.1   = x.355^inv((x.342*x.356))
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, x.355^inv(x.356)>
+    
+    25. c     = c.179
+        d     = d.180
+        ed    = inv(x.342)
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.349, x.350, x.351, x.352, x.353, x.354, 
+                          x.355^(x.342*x.356)>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.355^(x.342*x.356)
+        z.1   = x.355^x.356
+        z.2   = <x.349, x.350, x.351, x.352, x.353, x.354, x.355^(x.342*x.356)>
+    
+    26. c     = c.179
+        d     = d.180
+        ed    = inv((x.342*x.343))
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.350, x.351, x.352, x.353, x.354, x.355, x.356^x.343>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.356^x.343
+        z.1   = x.356^inv(x.342)
+        z.2   = <x.350, x.351, x.352, x.353, x.354, x.355, x.356^x.343>
+    
+    27. c     = c.179
+        d     = d.180
+        ed    = (x.342*x.343)
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.350, x.351, x.352, x.353, x.354, x.355, 
+                          x.356^inv(x.342)>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.356^inv(x.342)
+        z.1   = x.356^x.343
+        z.2   = <x.350, x.351, x.352, x.353, x.354, x.355, x.356^inv(x.342)>
+    
+    28. c     = c.179
+        d     = d.180
+        ed    = (x.342*inv(x.343))
+        kaead = kaead.182
+        nc    = nc.185
+        resp  = aead_enc(<x.350, x.351, x.352, x.353, x.354, x.355, x.356^x.343>,
+                         kaead.182, nc.185, <'SESSION_RESPONSE', d.180, c.179, sd.190, sc.189>)
+        sc    = sc.189
+        sd    = sd.190
+        z     = x.356^x.343
+        z.1   = x.356^x.342
+        z.2   = <x.350, x.351, x.352, x.353, x.354, x.355, x.356^x.343>
+    
+    29. c     = c.180
+        d     = d.181
+        ed    = ed.182
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.350, x.351, x.352, x.353, x.354, x.355, 
+                          x.356^(x.357*inv((ed.182*x.358)))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.356^(x.357*inv((ed.182*x.358)))
+        z.1   = x.356^(x.357*inv(x.358))
+        z.2   = <x.350, x.351, x.352, x.353, x.354, x.355, 
+                 x.356^(x.357*inv((ed.182*x.358)))>
+    
+    30. c     = c.180
+        d     = d.181
+        ed    = inv(x.343)
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.350, x.351, x.352, x.353, x.354, x.355, 
+                          x.356^(x.357*inv(x.358))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.356^(x.357*inv(x.358))
+        z.1   = x.356^(x.357*inv((x.343*x.358)))
+        z.2   = <x.350, x.351, x.352, x.353, x.354, x.355, 
+                 x.356^(x.357*inv(x.358))>
+    
+    31. c     = c.180
+        d     = d.181
+        ed    = inv((x.343*x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.343*x.358)>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.343*x.358)
+        z.1   = x.357^(x.358*inv(x.344))
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, x.357^(x.343*x.358)>
+    
+    32. c     = c.180
+        d     = d.181
+        ed    = inv((x.343*x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.343*inv(x.358))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.343*inv(x.358))
+        z.1   = x.357^inv((x.344*x.358))
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^(x.343*inv(x.358))>
+    
+    33. c     = c.180
+        d     = d.181
+        ed    = (x.343*x.344)
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^inv((x.343*x.358))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^inv((x.343*x.358))
+        z.1   = x.357^(x.344*inv(x.358))
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^inv((x.343*x.358))>
+    
+    34. c     = c.180
+        d     = d.181
+        ed    = (x.343*x.344)
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.358*inv(x.343))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.358*inv(x.343))
+        z.1   = x.357^(x.344*x.358)
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^(x.358*inv(x.343))>
+    
+    35. c     = c.180
+        d     = d.181
+        ed    = (x.343*x.344*inv(x.345))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.345*inv(x.343))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.358^(x.345*inv(x.343))
+        z.1   = x.358^x.344
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.345*inv(x.343))>
+    
+    36. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv(x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^inv(x.358)>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^inv(x.358)
+        z.1   = x.357^(x.343*inv((x.344*x.358)))
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, x.357^inv(x.358)>
+    
+    37. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv(x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^inv((x.343*x.358))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^inv((x.343*x.358))
+        z.1   = x.357^inv((x.344*x.358))
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^inv((x.343*x.358))>
+    
+    38. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv(x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.344*x.358)>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.344*x.358)
+        z.1   = x.357^(x.343*x.358)
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, x.357^(x.344*x.358)>
+    
+    39. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv(x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.344*x.358*inv(x.343))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.344*x.358*inv(x.343))
+        z.1   = x.357^x.358
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^(x.344*x.358*inv(x.343))>
+    
+    40. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv(x.344))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.351, x.352, x.353, x.354, x.355, x.356, 
+                          x.357^(x.344*inv((x.343*x.358)))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.357^(x.344*inv((x.343*x.358)))
+        z.1   = x.357^inv(x.358)
+        z.2   = <x.351, x.352, x.353, x.354, x.355, x.356, 
+                 x.357^(x.344*inv((x.343*x.358)))>
+    
+    41. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv((x.344*x.345)))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, x.358^x.345>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.358^x.345
+        z.1   = x.358^(x.343*inv(x.344))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, x.358^x.345>
+    
+    42. c     = c.180
+        d     = d.181
+        ed    = (x.343*inv((x.344*x.345)))
+        kaead = kaead.183
+        nc    = nc.186
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.345*inv(x.343))>,
+                         kaead.183, nc.186, <'SESSION_RESPONSE', d.181, c.180, sd.191, sc.190>)
+        sc    = sc.190
+        sd    = sd.191
+        z     = x.358^(x.345*inv(x.343))
+        z.1   = x.358^inv(x.344)
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.345*inv(x.343))>
+    
+    43. c     = c.181
+        d     = d.182
+        ed    = inv((x.344*x.345))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.344*x.359*inv(x.360))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.358^(x.344*x.359*inv(x.360))
+        z.1   = x.358^(x.359*inv((x.345*x.360)))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.344*x.359*inv(x.360))>
+    
+    44. c     = c.181
+        d     = d.182
+        ed    = (x.344*x.345)
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.359*inv((x.344*x.360)))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.358^(x.359*inv((x.344*x.360)))
+        z.1   = x.358^(x.345*x.359*inv(x.360))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.359*inv((x.344*x.360)))>
+    
+    45. c     = c.181
+        d     = d.182
+        ed    = (x.344*x.345*inv(x.346))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^inv((x.345*x.360))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^inv((x.345*x.360))
+        z.1   = x.359^(x.344*inv((x.346*x.360)))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^inv((x.345*x.360))>
+    
+    46. c     = c.181
+        d     = d.182
+        ed    = (x.344*x.345*inv(x.346))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.346*x.360*inv(x.344))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.346*x.360*inv(x.344))
+        z.1   = x.359^(x.345*x.360)
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^(x.346*x.360*inv(x.344))>
+    
+    47. c     = c.181
+        d     = d.182
+        ed    = (x.344*x.345*inv(x.346))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.346*inv((x.344*x.360)))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.346*inv((x.344*x.360)))
+        z.1   = x.359^(x.345*inv(x.360))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^(x.346*inv((x.344*x.360)))>
+    
+    48. c     = c.181
+        d     = d.182
+        ed    = (x.344*x.345*inv((x.346*x.347)))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.354, x.355, x.356, x.357, x.358, x.359, 
+                          x.360^(x.347*inv(x.345))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.360^(x.347*inv(x.345))
+        z.1   = x.360^(x.344*inv(x.346))
+        z.2   = <x.354, x.355, x.356, x.357, x.358, x.359, 
+                 x.360^(x.347*inv(x.345))>
+    
+    49. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv(x.345))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.345*x.359*inv((x.344*x.360)))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.358^(x.345*x.359*inv((x.344*x.360)))
+        z.1   = x.358^(x.359*inv(x.360))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.345*x.359*inv((x.344*x.360)))>
+    
+    50. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv(x.345))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.359*inv(x.360))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.358^(x.359*inv(x.360))
+        z.1   = x.358^(x.344*x.359*inv((x.345*x.360)))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.359*inv(x.360))>
+    
+    51. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv(x.345))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.352, x.353, x.354, x.355, x.356, x.357, 
+                          x.358^(x.359*inv((x.344*x.360)))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.358^(x.359*inv((x.344*x.360)))
+        z.1   = x.358^(x.359*inv((x.345*x.360)))
+        z.2   = <x.352, x.353, x.354, x.355, x.356, x.357, 
+                 x.358^(x.359*inv((x.344*x.360)))>
+    
+    52. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv((x.345*x.346)))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.345*x.360)>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.345*x.360)
+        z.1   = x.359^(x.344*x.360*inv(x.346))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, x.359^(x.345*x.360)>
+    
+    53. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv((x.345*x.346)))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.345*x.360*inv(x.344))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.345*x.360*inv(x.344))
+        z.1   = x.359^(x.360*inv(x.346))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^(x.345*x.360*inv(x.344))>
+    
+    54. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv((x.345*x.346)))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.345*inv(x.360))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.345*inv(x.360))
+        z.1   = x.359^(x.344*inv((x.346*x.360)))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^(x.345*inv(x.360))>
+    
+    55. c     = c.181
+        d     = d.182
+        ed    = (x.344*inv((x.345*x.346)))
+        kaead = kaead.184
+        nc    = nc.187
+        resp  = aead_enc(<x.353, x.354, x.355, x.356, x.357, x.358, 
+                          x.359^(x.345*inv((x.344*x.360)))>,
+                         kaead.184, nc.187, <'SESSION_RESPONSE', d.182, c.181, sd.192, sc.191>)
+        sc    = sc.191
+        sd    = sd.192
+        z     = x.359^(x.345*inv((x.344*x.360)))
+        z.1   = x.359^inv((x.346*x.360))
+        z.2   = <x.353, x.354, x.355, x.356, x.357, x.358, 
+                 x.359^(x.345*inv((x.344*x.360)))>
+    
+    56. c     = c.182
+        d     = d.183
+        ed    = (x.345*x.346*inv(x.347))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.354, x.355, x.356, x.357, x.358, x.359, 
+                          x.360^(x.347*x.361*inv((x.345*x.362)))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.360^(x.347*x.361*inv((x.345*x.362)))
+        z.1   = x.360^(x.346*x.361*inv(x.362))
+        z.2   = <x.354, x.355, x.356, x.357, x.358, x.359, 
+                 x.360^(x.347*x.361*inv((x.345*x.362)))>
+    
+    57. c     = c.182
+        d     = d.183
+        ed    = (x.345*x.346*inv(x.347))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.354, x.355, x.356, x.357, x.358, x.359, 
+                          x.360^(x.361*inv((x.345*x.362)))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.360^(x.361*inv((x.345*x.362)))
+        z.1   = x.360^(x.346*x.361*inv((x.347*x.362)))
+        z.2   = <x.354, x.355, x.356, x.357, x.358, x.359, 
+                 x.360^(x.361*inv((x.345*x.362)))>
+    
+    58. c     = c.182
+        d     = d.183
+        ed    = (x.345*x.346*inv((x.347*x.348)))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.355, x.356, x.357, x.358, x.359, x.360, 
+                          x.361^(x.347*x.362*inv(x.345))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.361^(x.347*x.362*inv(x.345))
+        z.1   = x.361^(x.346*x.362*inv(x.348))
+        z.2   = <x.355, x.356, x.357, x.358, x.359, x.360, 
+                 x.361^(x.347*x.362*inv(x.345))>
+    
+    59. c     = c.182
+        d     = d.183
+        ed    = (x.345*x.346*inv((x.347*x.348)))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.355, x.356, x.357, x.358, x.359, x.360, 
+                          x.361^(x.347*inv((x.345*x.362)))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.361^(x.347*inv((x.345*x.362)))
+        z.1   = x.361^(x.346*inv((x.348*x.362)))
+        z.2   = <x.355, x.356, x.357, x.358, x.359, x.360, 
+                 x.361^(x.347*inv((x.345*x.362)))>
+    
+    60. c     = c.182
+        d     = d.183
+        ed    = (x.345*inv((x.346*x.347)))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.354, x.355, x.356, x.357, x.358, x.359, 
+                          x.360^(x.346*x.361*inv(x.362))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.360^(x.346*x.361*inv(x.362))
+        z.1   = x.360^(x.345*x.361*inv((x.347*x.362)))
+        z.2   = <x.354, x.355, x.356, x.357, x.358, x.359, 
+                 x.360^(x.346*x.361*inv(x.362))>
+    
+    61. c     = c.182
+        d     = d.183
+        ed    = (x.345*inv((x.346*x.347)))
+        kaead = kaead.185
+        nc    = nc.188
+        resp  = aead_enc(<x.354, x.355, x.356, x.357, x.358, x.359, 
+                          x.360^(x.346*x.361*inv((x.345*x.362)))>,
+                         kaead.185, nc.188, <'SESSION_RESPONSE', d.183, c.182, sd.193, sc.192>)
+        sc    = sc.192
+        sd    = sd.193
+        z     = x.360^(x.346*x.361*inv((x.345*x.362)))
+        z.1   = x.360^(x.361*inv((x.347*x.362)))
+        z.2   = <x.354, x.355, x.356, x.357, x.358, x.359, 
+                 x.360^(x.346*x.361*inv((x.345*x.362)))>
+    
+    62. c     = c.183
+        d     = d.184
+        ed    = (x.346*x.347*inv((x.348*x.349)))
+        kaead = kaead.186
+        nc    = nc.189
+        resp  = aead_enc(<x.356, x.357, x.358, x.359, x.360, x.361, 
+                          x.362^(x.348*x.363*inv((x.346*x.364)))>,
+                         kaead.186, nc.189, <'SESSION_RESPONSE', d.184, c.183, sd.194, sc.193>)
+        sc    = sc.193
+        sd    = sd.194
+        z     = x.362^(x.348*x.363*inv((x.346*x.364)))
+        z.1   = x.362^(x.347*x.363*inv((x.349*x.364)))
+        z.2   = <x.356, x.357, x.358, x.359, x.360, x.361, 
+                 x.362^(x.348*x.363*inv((x.346*x.364)))>
+  */
+
+lemma handshake_executable:
+  exists-trace
+  "∃ d c sd sc binding z seed #i #j.
+    (((ControllerSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+      (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)) ∧
+     (#i < #j)) ∧
+    (¬(∃ master #r. MasterReveal( d, c, master ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed #i #j.
+  (ControllerSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)
+ ∧
+  (#i < #j) ∧ (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+       ) ▶₀ #i )
+  case Allocate_Controller_Session_Counter
+  solve( DeviceSessionPending( ~device, 'controller',
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>), krekey,
+                               sd, ~sc,
+                               hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                               ed, z,
+                               aead_enc(<~device, 'controller', sd, 
+                                         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                              hkdf(~master, h(~device),
+                                                   <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                         z>,
+                                        hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                        hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                        <'SESSION_REQUEST', ~device, 'controller', sd, ~sc>)
+         ) ▶₀ #j )
+    case Device_Send_Session_Request
+    solve( !KU( ~device ) @ #vk.3 )
+      case Device_Send_Registration
+      solve( !KU( ~sc ) @ #vk.23 )
+        case Allocate_Controller_Session_Counter
+        solve( !KU( ~cd ) @ #vk.29 )
+          case Device_Send_Registration
+          solve( !KU( ~cc ) @ #vk.36 )
+            case Controller_Accept_Registration
+            solve( !KU( ~sd ) @ #vk.23 )
+              case Device_Send_Session_Request
+              solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd
+                               >,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                     ) @ #vk.26 )
+                case Device_Send_Session_Request
+                solve( !KU( aead_enc(<~device, 'controller', ~sd, 
+                                      hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                      'g'^~ed>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                     hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                     <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+                       ) @ #vk.27 )
+                  case Device_Send_Session_Request
+                  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                    <'controller', ~device, 'SESSION'>, ~sc>,
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                         ) @ #vk.30 )
+                    case Controller_Accept_Session_Request
+                    solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                               hkdf(~master, h(~device),
+                                                    <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                                <'controller', ~device, 'SESSION'>, ~sc>,
+                                               hkdf(~master, h(~device),
+                                                    <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                          'g'^~ec>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                               <'controller', ~device, 'SESSION'>, ~sc>,
+                                              hkdf(~master, h(~device),
+                                                   <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                         <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+                           ) @ #vk.31 )
+                      case Controller_Accept_Session_Request
+                      solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                             ) @ #vk.34 )
+                        case Device_Send_Registration
+                        solve( !KU( aead_enc(<~device, 'controller', ~cd, 
+                                              hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                   hkdf(~master, h(~device),
+                                                        <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                             >,
+                                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                             hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                  hkdf(~master, h(~device),
+                                                       <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                             <'REGISTRATION', ~device, 'controller', ~cd>)
+                               ) @ #vk.35 )
+                          case Device_Send_Registration
+                          solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                            <'controller', ~device>, ~cc>,
+                                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                 ) @ #vk.38 )
+                            case Controller_Accept_Registration
+                            solve( !KU( aead_enc(<'REGISTRATION_ACCEPTED', ~cd, ~cc, 
+                                                  hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                       hkdf(~master, h(~device),
+                                                            <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                                 >,
+                                                 hkdf(~master, h(~device),
+                                                      <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                                 hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                                       <'controller', ~device>, ~cc>,
+                                                      hkdf(~master, h(~device),
+                                                           <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                                 <'REGISTRATION_ACK', ~device, 'controller', ~cd, ~cc>)
+                                   ) @ #vk.39 )
+                              case Controller_Accept_Registration
+                              SOLVED // trace found
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma session_request_authentication:
+  all-traces
+  "∀ d c sd nd xd #i.
+    (SessionRequestAccepted( d, c, sd, nd, xd ) @ #i) ⇒
+    ((∃ #j. (SessionRequestSent( d, c, sd, nd, xd ) @ #j) ∧ (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd nd xd #i.
+  (SessionRequestAccepted( d, c, sd, nd, xd ) @ #i)
+ ∧
+  (∀ #j. (SessionRequestSent( d, c, sd, nd, xd ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+       ) ▶₀ #i )
+  case Allocate_Controller_Session_Counter
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.11 )
+    case Device_Send_Session_Request
+    solve( !KU( aead_enc(<~device, 'controller', ~sd, 
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          xd>,
+                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                              hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                         <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+           ) @ #vk.15 )
+      case Device_Send_Session_Request
+      by contradiction /* from formulas */
+    next
+      case c_aead_enc
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+             ) @ #vk.38 )
+        case c_hkdf
+        solve( !KU( ~master ) @ #vk.42 )
+          case Reveal_Master
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.23 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.29 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma session_response_authentication:
+  all-traces
+  "∀ d c sd sc nd nc xd xc #i.
+    (SessionResponseAccepted( d, c, sd, sc, nd, nc, xd, xc ) @ #i) ⇒
+    ((∃ #j.
+       (SessionResponseSent( d, c, sd, sc, nd, nc, xd, xc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc nd nc xd xc #i.
+  (SessionResponseAccepted( d, c, sd, sc, nd, nc, xd, xc ) @ #i)
+ ∧
+  (∀ #j.
+    (SessionResponseSent( d, c, sd, sc, nd, nc, xd, xc ) @ #j)
+   ⇒
+    ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                             xd, req
+       ) ▶₀ #i )
+  case Device_Send_Session_Request
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                    <'controller', ~device, 'SESSION'>, ~sc>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.15 )
+    case Controller_Accept_Session_Request
+    solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                <'controller', ~device, 'SESSION'>, ~sc>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          xc>,
+                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                               <'controller', ~device, 'SESSION'>, ~sc>,
+                              hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                         <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+           ) @ #vk.20 )
+      case Controller_Accept_Session_Request
+      solve( !KU( aead_enc(<~device, 'controller', ~sd, 
+                            hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                            z>,
+                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                           hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                           <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+             ) @ #vk.39 )
+        case Device_Send_Session_Request
+        by contradiction /* from formulas */
+      next
+        case c_aead_enc
+        solve( !KU( hkdf(~master, h(~device),
+                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+               ) @ #vk.48 )
+          case c_hkdf
+          solve( !KU( ~master ) @ #vk.51 )
+            case Reveal_Master
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    next
+      case c_aead_enc
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+             ) @ #vk.50 )
+        case c_hkdf
+        solve( !KU( ~master ) @ #vk.55 )
+          case Reveal_Master
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.36 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.42 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma device_session_agreement:
+  all-traces
+  "∀ d c sd sc binding z seed #i.
+    (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ⇒
+    ((∃ #j.
+       (ControllerSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j) ∧
+       (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i)
+ ∧
+  (∀ #j.
+    (ControllerSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)
+   ⇒
+    ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                             xd, req
+       ) ▶₀ #i )
+  case Device_Send_Session_Request
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                    <'controller', ~device, 'SESSION'>, ~sc>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.15 )
+    case Controller_Accept_Session_Request
+    solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                <'controller', ~device, 'SESSION'>, ~sc>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          z>,
+                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                               <'controller', ~device, 'SESSION'>, ~sc>,
+                              hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                         <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+           ) @ #vk.20 )
+      case Controller_Accept_Session_Request
+      solve( !KU( aead_enc(<~device, 'controller', ~sd, 
+                            hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                            z>,
+                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                           hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                           <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+             ) @ #vk.39 )
+        case Device_Send_Session_Request
+        by contradiction /* from formulas */
+      next
+        case c_aead_enc
+        solve( !KU( hkdf(~master, h(~device),
+                         <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+               ) @ #vk.48 )
+          case c_hkdf
+          solve( !KU( ~master ) @ #vk.51 )
+            case Reveal_Master
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    next
+      case c_aead_enc
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+             ) @ #vk.50 )
+        case c_hkdf
+        solve( !KU( ~master ) @ #vk.55 )
+          case Reveal_Master
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.36 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.42 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma session_request_replay_rejection:
+  all-traces
+  "∀ d c sd nd xd #i #j.
+    ((SessionRequestAccepted( d, c, sd, nd, xd ) @ #i) ∧
+     (SessionRequestAccepted( d, c, sd, nd, xd ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd nd xd #i #j.
+  (SessionRequestAccepted( d, c, sd, nd, xd ) @ #i) ∧
+  (SessionRequestAccepted( d, c, sd, nd, xd ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+         ) ▶₀ #i )
+    case Allocate_Controller_Session_Counter
+    solve( ControllerSessionReady( ~device, 'controller',
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                                   krekey, cd.1, cc.1, sc.1
+           ) ▶₀ #j )
+      case Allocate_Controller_Session_Counter
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+         ) ▶₀ #i )
+    case Allocate_Controller_Session_Counter
+    solve( ControllerSessionReady( ~device, 'controller',
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>), kaead,
+                                   krekey, cd.1, cc.1, sc.1
+           ) ▶₀ #j )
+      case Allocate_Controller_Session_Counter
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma session_response_replay_rejection:
+  all-traces
+  "∀ d c sd sc binding z seed #i #j.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                               xd, req
+         ) ▶₀ #i )
+    case Device_Send_Session_Request
+    solve( DeviceSessionPending( ~device, 'controller',
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>), krekey,
+                                 ~sd, ~sc,
+                                 hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                      hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                 ed.1, 'g'^~ed,
+                                 aead_enc(<~device, 'controller', ~sd, 
+                                           hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                                hkdf(~master, h(~device),
+                                                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                           'g'^~ed>,
+                                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                               hkdf(~master, h(~device),
+                                                    <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                          <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+           ) ▶₀ #j )
+      case Device_Send_Session_Request
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                               xd, req
+         ) ▶₀ #i )
+    case Device_Send_Session_Request
+    solve( DeviceSessionPending( ~device, 'controller',
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>), krekey,
+                                 ~sd, ~sc,
+                                 hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                      hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                 ed.1, 'g'^~ed,
+                                 aead_enc(<~device, 'controller', ~sd, 
+                                           hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                                hkdf(~master, h(~device),
+                                                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                           'g'^~ed>,
+                                          hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                               hkdf(~master, h(~device),
+                                                    <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                          <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+           ) ▶₀ #j )
+      case Device_Send_Session_Request
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma session_nonce_uniqueness:
+  all-traces
+  "∀ key nonce #i #j.
+    ((SessionNonceUsed( key, nonce ) @ #i) ∧
+     (SessionNonceUsed( key, nonce ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ key nonce #i #j.
+  (SessionNonceUsed( key, nonce ) @ #i) ∧
+  (SessionNonceUsed( key, nonce ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( SessionNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Session_Request
+    solve( ControllerSessionReady( d, c, kmac, key, krekey, cd, cc, sc
+           ) ▶₀ #i )
+      case Allocate_Controller_Session_Counter
+      solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                    <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                               hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                     <'controller', ~device, 'SESSION'>, ~sc>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Controller_Accept_Session_Request
+        solve( ControllerSessionReady( ~device, 'controller',
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                       krekey, cd.1, cc.1, ~sc
+               ) ▶₀ #j )
+          case Allocate_Controller_Session_Counter
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  next
+    case Device_Send_Session_Request
+    solve( DeviceRegistered( d, c, kmac, key, krekey, cd, cc ) ▶₀ #i )
+      case Device_Accept_Registration_Ack
+      solve( DeviceCounterContext( ~device, 'controller', ~cd, cc, sc ) ▶₁ #i )
+        case Allocate_Controller_Session_Counter
+        solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                      <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                 hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                      hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+               ) @ #j )
+          case Device_Send_Session_Request
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( SessionNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Session_Request
+    solve( ControllerSessionReady( d, c, kmac, key, krekey, cd, cc, sc
+           ) ▶₀ #i )
+      case Allocate_Controller_Session_Counter
+      solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                    <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                               hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                     <'controller', ~device, 'SESSION'>, ~sc>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #j )
+        case Controller_Accept_Session_Request
+        solve( ControllerSessionReady( ~device, 'controller',
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                       krekey, cd.1, cc.1, ~sc
+               ) ▶₀ #j )
+          case Allocate_Controller_Session_Counter
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  next
+    case Device_Send_Session_Request
+    solve( DeviceRegistered( d, c, kmac, key, krekey, cd, cc ) ▶₀ #i )
+      case Device_Accept_Registration_Ack
+      solve( DeviceCounterContext( ~device, 'controller', ~cd, cc, sc ) ▶₁ #i )
+        case Allocate_Controller_Session_Counter
+        solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                      <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                 hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                      hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+               ) @ #j )
+          case Device_Send_Session_Request
+          by contradiction /* cyclic */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma device_dh_secret_secrecy:
+  all-traces
+  "∀ d c sd sc binding z seed #i #j.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (K( z ) @ #j)) ⇒
+    (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (K( z ) @ #j)
+ ∧
+  ∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i)"
+*/
+simplify
+solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                             xd, req
+       ) ▶₀ #i )
+  case Device_Send_Session_Request
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                    <'controller', ~device, 'SESSION'>, ~sc>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.15 )
+    case Controller_Accept_Session_Request
+    solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                          hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                <'controller', ~device, 'SESSION'>, ~sc>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                          z>,
+                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                         hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                               <'controller', ~device, 'SESSION'>, ~sc>,
+                              hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                         <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+           ) @ #vk.20 )
+      case Controller_Accept_Session_Request
+      solve( !KU( 'g'^(~ec*~ed) ) @ #vk.23 )
+        case Controller_Accept_Session_Request
+        by solve( !KU( ~ed ) @ #vk.49 )
+      next
+        case Device_Send_Session_Request
+        by solve( !KU( ~ec ) @ #vk.49 )
+      next
+        case c_exp
+        by solve( !KU( ~ec ) @ #vk.43 )
+      qed
+    next
+      case c_aead_enc
+      solve( !KU( hkdf(~master, h(~device),
+                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+             ) @ #vk.51 )
+        case c_hkdf
+        solve( !KU( ~master ) @ #vk.56 )
+          case Reveal_Master
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.37 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.43 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma device_bootstrap_seed_secrecy:
+  all-traces
+  "∀ d c sd sc binding z seed #i #j.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (K( seed ) @ #j)) ⇒
+    (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (K( seed ) @ #j)
+ ∧
+  ∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i)"
+*/
+simplify
+solve( DeviceSessionPending( d, c, kmac, kaead, krekey, sd, sc, nd, ed,
+                             xd, req
+       ) ▶₀ #i )
+  case Device_Send_Session_Request
+  solve( !KU( hkdf(z.1,
+                   h(<~device, 'controller', ~sd, ~sc, 
+                      hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                      hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                            <'controller', ~device, 'SESSION'>, ~sc>,
+                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                      'g'^~ed, z, 
+                      aead_enc(<~device, 'controller', ~sd, 
+                                hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                'g'^~ed>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                               hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                               <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>), 
+                      aead_enc(<~device, 'controller', ~sd, ~sc, 
+                                hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                      <'controller', ~device, 'SESSION'>, ~sc>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                z>,
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                               hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                     <'controller', ~device, 'SESSION'>, ~sc>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                               <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+                     >),
+                   <'EA_IOT_V1', ~device, 'controller', 'BOOTSTRAP'>)
+         ) @ #vk.17 )
+    case c_hkdf
+    solve( !KU( h(<~device, 'controller', ~sd, ~sc, 
+                   hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                        hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                   hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                         <'controller', ~device, 'SESSION'>, ~sc>,
+                        hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                   'g'^~ed, z, 
+                   aead_enc(<~device, 'controller', ~sd, 
+                             hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                  hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                             'g'^~ed>,
+                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                            hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                            <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>), 
+                   aead_enc(<~device, 'controller', ~sd, ~sc, 
+                             hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                  hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                             hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                   <'controller', ~device, 'SESSION'>, ~sc>,
+                                  hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                             z>,
+                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                            hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                  <'controller', ~device, 'SESSION'>, ~sc>,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                            <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+                  >)
+           ) @ #vk.36 )
+      case c_h
+      solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                        <'controller', ~device, 'SESSION'>, ~sc>,
+                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+             ) @ #vk.26 )
+        case Controller_Accept_Session_Request
+        solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                              hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                              hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                    <'controller', ~device, 'SESSION'>, ~sc>,
+                                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                              z>,
+                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                             hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                   <'controller', ~device, 'SESSION'>, ~sc>,
+                                  hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                             <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+               ) @ #vk.31 )
+          case Controller_Accept_Session_Request
+          solve( !KU( 'g'^(~ec*~ed) ) @ #vk.50 )
+            case Controller_Accept_Session_Request
+            by solve( !KU( ~ed ) @ #vk.68 )
+          next
+            case Device_Send_Session_Request
+            by solve( !KU( ~ec ) @ #vk.68 )
+          next
+            case c_exp
+            by solve( !KU( ~ec ) @ #vk.62 )
+          qed
+        next
+          case c_aead_enc
+          solve( !KU( hkdf(~master, h(~device),
+                           <'EA_IOT_V1', ~device, 'MASTER_AEAD'>)
+                 ) @ #vk.72 )
+            case c_hkdf
+            solve( !KU( ~master ) @ #vk.75 )
+              case Reveal_Master
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      next
+        case c_hmac
+        solve( !KU( hkdf(~master, h(~device),
+                         <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+               ) @ #vk.57 )
+          case c_hkdf
+          solve( !KU( ~master ) @ #vk.64 )
+            case Reveal_Master
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma post_handshake_master_compromise_executable:
+  exists-trace
+  "∃ d c sd sc binding z seed master #i #j #r.
+    (((((ControllerSessionEstablished( d, c, sd, sc, binding, z, seed
+         ) @ #i) ∧
+        (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j)) ∧
+       (MasterReveal( d, c, master ) @ #r)) ∧
+      (#i < #j)) ∧
+     (#j < #r)) ∧
+    (¬(∃ m #q. (MasterReveal( d, c, m ) @ #q) ∧ (#q < #j)))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed master #i #j #r.
+  (ControllerSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #j) ∧
+  (MasterReveal( d, c, master ) @ #r)
+ ∧
+  (#i < #j) ∧
+  (#j < #r) ∧
+  (∀ m #q. (MasterReveal( d, c, m ) @ #q) ⇒ ¬(#q < #j))"
+*/
+simplify
+solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+       ) ▶₀ #i )
+  case Allocate_Controller_Session_Counter
+  solve( DeviceSessionPending( ~device, 'controller',
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>),
+                               hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>), krekey,
+                               sd, ~sc,
+                               hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                    hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                               ed, z,
+                               aead_enc(<~device, 'controller', sd, 
+                                         hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                              hkdf(~master, h(~device),
+                                                   <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                         z>,
+                                        hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                        hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                        <'SESSION_REQUEST', ~device, 'controller', sd, ~sc>)
+         ) ▶₀ #j )
+    case Device_Send_Session_Request
+    solve( !Master( ~device, 'controller', master.1 ) ▶₀ #r )
+      case Provision
+      solve( !KU( ~device ) @ #vk.3 )
+        case Device_Send_Registration
+        solve( !KU( ~sc ) @ #vk.23 )
+          case Allocate_Controller_Session_Counter
+          solve( !KU( ~cd ) @ #vk.29 )
+            case Device_Send_Registration
+            solve( !KU( ~cc ) @ #vk.36 )
+              case Controller_Accept_Registration
+              solve( !KU( ~sd ) @ #vk.23 )
+                case Device_Send_Session_Request
+                solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd
+                                 >,
+                                 hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                       ) @ #vk.26 )
+                  case Device_Send_Session_Request
+                  solve( !KU( aead_enc(<~device, 'controller', ~sd, 
+                                        hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                             hkdf(~master, h(~device),
+                                                  <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                        'g'^~ed>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                       hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                            hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                       <'SESSION_REQUEST', ~device, 'controller', ~sd, ~sc>)
+                         ) @ #vk.27 )
+                    case Device_Send_Session_Request
+                    solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                      <'controller', ~device, 'SESSION'>, ~sc>,
+                                     hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                           ) @ #vk.30 )
+                      case Controller_Accept_Session_Request
+                      solve( !KU( aead_enc(<~device, 'controller', ~sd, ~sc, 
+                                            hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, ~sd>,
+                                                 hkdf(~master, h(~device),
+                                                      <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                            hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                                  <'controller', ~device, 'SESSION'>, ~sc>,
+                                                 hkdf(~master, h(~device),
+                                                      <'EA_IOT_V1', ~device, 'MASTER_MAC'>)), 
+                                            'g'^~ec>,
+                                           hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                           hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                                 <'controller', ~device, 'SESSION'>, ~sc>,
+                                                hkdf(~master, h(~device),
+                                                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                           <'SESSION_RESPONSE', ~device, 'controller', ~sd, ~sc>)
+                             ) @ #vk.31 )
+                        case Controller_Accept_Session_Request
+                        solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                         hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                               ) @ #vk.34 )
+                          case Device_Send_Registration
+                          solve( !KU( aead_enc(<~device, 'controller', ~cd, 
+                                                hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                     hkdf(~master, h(~device),
+                                                          <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                               >,
+                                               hkdf(~master, h(~device),
+                                                    <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                               hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                    hkdf(~master, h(~device),
+                                                         <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                               <'REGISTRATION', ~device, 'controller', ~cd>)
+                                 ) @ #vk.35 )
+                            case Device_Send_Registration
+                            solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                              <'controller', ~device>, ~cc>,
+                                             hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                   ) @ #vk.38 )
+                              case Controller_Accept_Registration
+                              solve( !KU( aead_enc(<'REGISTRATION_ACCEPTED', ~cd, ~cc, 
+                                                    hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                                         hkdf(~master, h(~device),
+                                                              <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                                                   >,
+                                                   hkdf(~master, h(~device),
+                                                        <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                                   hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', 
+                                                         <'controller', ~device>, ~cc>,
+                                                        hkdf(~master, h(~device),
+                                                             <'EA_IOT_V1', ~device, 'MASTER_MAC'>)),
+                                                   <'REGISTRATION_ACK', ~device, 'controller', ~cd, ~cc>)
+                                     ) @ #vk.39 )
+                                case Controller_Accept_Registration
+                                SOLVED // trace found
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma controller_counter_allocation_order:
+  all-traces
+  "∀ d c sd sc #i.
+    (CounterBoundRequestSent( d, c, sd, sc ) @ #i) ⇒
+    (∃ #j. (ControllerSessionCounterAllocated( d, c, sc ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc #i.
+  (CounterBoundRequestSent( d, c, sd, sc ) @ #i)
+ ∧
+  ∀ #j. (ControllerSessionCounterAllocated( d, c, sc ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( DeviceRegistered( d, c, kmac, kaead, krekey, cd, cc ) ▶₀ #i )
+  case Device_Accept_Registration_Ack
+  solve( DeviceCounterContext( ~device, 'controller', ~cd, cc, sc ) ▶₁ #i )
+    case Allocate_Controller_Session_Counter
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma session_request_counter_binding:
+  all-traces
+  "∀ d c sd sc #i.
+    (CounterBoundRequestAccepted( d, c, sd, sc ) @ #i) ⇒
+    ((∃ #j. (CounterBoundRequestSent( d, c, sd, sc ) @ #j) ∧ (#j < #i)) ∨
+     (∃ master #r. (MasterReveal( d, c, master ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc #i.
+  (CounterBoundRequestAccepted( d, c, sd, sc ) @ #i)
+ ∧
+  (∀ #j. (CounterBoundRequestSent( d, c, sd, sc ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+       ) ▶₀ #i )
+  case Allocate_Controller_Session_Counter
+  solve( !KU( hmac(<'BOOTSTRAP_NONCE', 'DEVICE', <~device, 'SESSION'>, sd>,
+                   hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+         ) @ #vk.11 )
+    case Device_Send_Session_Request
+    by contradiction /* from formulas */
+  next
+    case c_hmac
+    solve( !KU( hkdf(~master, h(~device),
+                     <'EA_IOT_V1', ~device, 'MASTER_MAC'>)
+           ) @ #vk.23 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.29 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma controller_session_counter_single_acceptance:
+  all-traces
+  "∀ d c sd1 sd2 sc #i #j.
+    ((CounterBoundRequestAccepted( d, c, sd1, sc ) @ #i) ∧
+     (CounterBoundRequestAccepted( d, c, sd2, sc ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd1 sd2 sc #i #j.
+  (CounterBoundRequestAccepted( d, c, sd1, sc ) @ #i) ∧
+  (CounterBoundRequestAccepted( d, c, sd2, sc ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+         ) ▶₀ #i )
+    case Allocate_Controller_Session_Counter
+    solve( ControllerSessionReady( ~device, 'controller', kmac, kaead,
+                                   krekey, cd.1, cc.1, ~sc
+           ) ▶₀ #j )
+      case Allocate_Controller_Session_Counter
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( ControllerSessionReady( d, c, kmac, kaead, krekey, cd, cc, sc
+         ) ▶₀ #i )
+    case Allocate_Controller_Session_Counter
+    solve( ControllerSessionReady( ~device, 'controller', kmac, kaead,
+                                   krekey, cd.1, cc.1, ~sc
+           ) ▶₀ #j )
+      case Allocate_Controller_Session_Counter
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma cross_phase_nonce_uniqueness:
+  all-traces
+  "∀ key nonce #i #j.
+    ((RegistrationNonceUsed( key, nonce ) @ #i) ∧
+     (SessionNonceUsed( key, nonce ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ key nonce #i #j.
+  (RegistrationNonceUsed( key, nonce ) @ #i) ∧
+  (SessionNonceUsed( key, nonce ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( RegistrationNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Registration
+    solve( ControllerReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      by solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                ) @ #j )
+    qed
+  next
+    case Device_Send_Registration
+    solve( DeviceReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      by solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                  hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                ) @ #j )
+    qed
+  qed
+next
+  case case_2
+  solve( RegistrationNonceUsed( key, nonce ) @ #i )
+    case Controller_Accept_Registration
+    solve( ControllerReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      by solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                  hmac(<'BOOTSTRAP_NONCE', 'CTRL_ROLE', <'controller', ~device>, ~cc>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                ) @ #j )
+    qed
+  next
+    case Device_Send_Registration
+    solve( DeviceReady( d, c, kmac, key, krekey ) ▶₀ #i )
+      case Provision
+      by solve( SessionNonceUsed( hkdf(~master, h(~device),
+                                       <'EA_IOT_V1', ~device, 'MASTER_AEAD'>),
+                                  hmac(<'BOOTSTRAP_NONCE', 'DEVICE', ~device, ~cd>,
+                                       hkdf(~master, h(~device), <'EA_IOT_V1', ~device, 'MASTER_MAC'>))
+                ) @ #j )
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.8.0
+Maude version 3.2.1
+Git revision: f172d7f00b1485446a1e7a42dc14623c2189cc42, branch: master
+Compiled at: 2023-09-01 08:49:23.916032222 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal_verification/validation/authenticated_handshake_refined.spthy
+
+  processing time: 56.31s
+  
+  registration_executable (exists-trace): verified (12 steps)
+  registration_request_authentication (all-traces): verified (7 steps)
+  registration_ack_authentication (all-traces): verified (11 steps)
+  registration_request_replay_rejection (all-traces): verified (8 steps)
+  registration_ack_replay_rejection (all-traces): verified (8 steps)
+  registration_nonce_uniqueness (all-traces): verified (16 steps)
+  registration_master_secrecy (all-traces): verified (3 steps)
+  negative_registration_forgery_after_compromise (exists-trace): verified (11 steps)
+  negative_ack_forgery_after_compromise (exists-trace): verified (16 steps)
+  handshake_executable (exists-trace): verified (17 steps)
+  session_request_authentication (all-traces): verified (11 steps)
+  session_response_authentication (all-traces): verified (15 steps)
+  device_session_agreement (all-traces): verified (15 steps)
+  session_request_replay_rejection (all-traces): verified (8 steps)
+  session_response_replay_rejection (all-traces): verified (8 steps)
+  session_nonce_uniqueness (all-traces): verified (20 steps)
+  device_dh_secret_secrecy (all-traces): verified (14 steps)
+  device_bootstrap_seed_secrecy (all-traces): verified (16 steps)
+  post_handshake_master_compromise_executable (exists-trace): verified (18 steps)
+  controller_counter_allocation_order (all-traces): verified (4 steps)
+  session_request_counter_binding (all-traces): verified (7 steps)
+  controller_session_counter_single_acceptance (all-traces): verified (8 steps)
+  cross_phase_nonce_uniqueness (all-traces): verified (12 steps)
+
+==============================================================================

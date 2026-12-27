@@ -1,0 +1,132 @@
+theory AuthenticatedSynchronization
+begin
+
+builtins: hashing
+
+functions:
+    hkdf/3,
+    mac/2,
+    enc/4,
+    dec/4
+
+equations:
+    dec(enc(m,k,n,a),k,n,a) = m
+
+rule EstablishSession:
+    [ Fr(~d), Fr(~s), Fr(~seed),
+      Fr(~binding), Fr(~candidate) ]
+    --[ Established(~d,~s,~seed) ]->
+    [ !Session(~d,~s,~seed,~binding),
+      !Candidate(~d,~s,~candidate),
+      Out(<~d,~s,~binding>) ]
+
+rule AllocateCounter:
+    [ !Session(d,s,seed,binding),
+      Fr(~counter) ]
+    --[ CounterAllocated(d,s,~counter) ]->
+    [ CounterReady(d,s,~counter),
+      CounterUnused(d,s,~counter) ]
+
+rule SendSynchronization:
+    let
+        root = hkdf(seed,binding,'SYNC_ROOT')
+        km = hkdf(root,binding,'SYNC_MAC')
+        ka = hkdf(root,binding,'SYNC_AEAD')
+        token = hkdf(candidate,binding,
+                     <'RESYNC_CANDIDATE',d,s,epoch,counter>)
+        nonce = mac(km,
+                    <'SYNC_NONCE',d,s,binding,counter,'D2C'>)
+        aad = <d,s,binding,epoch,counter,'D2C'>
+        body = <token,epoch,counter,fingerprint>
+        ciphertext = enc(body,ka,nonce,aad)
+    in
+    [ !Session(d,s,seed,binding),
+      !Candidate(d,s,candidate),
+      CounterReady(d,s,counter),
+      Fr(~packet),
+      In(epoch) ]
+    --[ SyncSent(d,s,epoch,counter,h(~packet),candidate),
+        NonceUsed(ka,nonce) ]->
+    [ Out(<d,s,epoch,counter,h(~packet),nonce,
+           enc(<token,epoch,counter,h(~packet)>,
+               ka,nonce,aad)>) ]
+
+rule AcceptSynchronization:
+    let
+        root = hkdf(seed,binding,'SYNC_ROOT')
+        km = hkdf(root,binding,'SYNC_MAC')
+        ka = hkdf(root,binding,'SYNC_AEAD')
+        token = hkdf(candidate,binding,
+                     <'RESYNC_CANDIDATE',d,s,epoch,counter>)
+        nonce = mac(km,
+                    <'SYNC_NONCE',d,s,binding,counter,'D2C'>)
+        aad = <d,s,binding,epoch,counter,'D2C'>
+    in
+    [ !Session(d,s,seed,binding),
+      !Candidate(d,s,candidate),
+      CounterUnused(d,s,counter),
+      In(<d,s,epoch,counter,fingerprint,nonce,
+          enc(<token,epoch,counter,fingerprint>,
+              ka,nonce,aad)>) ]
+    --[ SyncAccepted(d,s,epoch,counter,
+                     fingerprint,candidate) ]->
+    [ ]
+
+rule RevealSeed:
+    [ !Session(d,s,seed,binding) ]
+    --[ SeedRevealed(d,s) ]->
+    [ Out(seed) ]
+
+rule RevealCandidate:
+    [ !Candidate(d,s,candidate) ]
+    --[ CandidateRevealed(d,s) ]->
+    [ Out(candidate) ]
+
+lemma synchronization_executable:
+    exists-trace
+    "Ex d s e c f k #i #j.
+        SyncSent(d,s,e,c,f,k) @ i
+        & SyncAccepted(d,s,e,c,f,k) @ j
+        & i < j
+        & not (Ex #r. SeedRevealed(d,s) @ r)
+        & not (Ex #r. CandidateRevealed(d,s) @ r)"
+
+lemma synchronization_authentication:
+    "All d s e c f k #i.
+        SyncAccepted(d,s,e,c,f,k) @ i
+        ==>
+        (Ex #j.
+            SyncSent(d,s,e,c,f,k) @ j
+            & j < i)
+        | (Ex #r.
+            SeedRevealed(d,s) @ r
+            & r < i)"
+
+lemma synchronization_replay_rejection:
+    "All d s e1 e2 c f1 f2 k1 k2 #i #j.
+        SyncAccepted(d,s,e1,c,f1,k1) @ i
+        & SyncAccepted(d,s,e2,c,f2,k2) @ j
+        ==> #i = #j"
+
+lemma synchronization_counter_allocation:
+    "All d s e c f k #i.
+        SyncAccepted(d,s,e,c,f,k) @ i
+        ==> (Ex #j.
+            CounterAllocated(d,s,c) @ j
+            & j < i)"
+
+lemma synchronization_nonce_uniqueness:
+    "All k n #i #j.
+        NonceUsed(k,n) @ i
+        & NonceUsed(k,n) @ j
+        ==> #i = #j"
+
+lemma candidate_key_confidentiality:
+    "All d s e c f k #i #j.
+        SyncSent(d,s,e,c,f,k) @ i
+        & K(k) @ j
+        ==> (Ex #r.
+            CandidateRevealed(d,s) @ r
+            & r < j)"
+
+end

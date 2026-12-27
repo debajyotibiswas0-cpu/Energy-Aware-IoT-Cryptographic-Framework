@@ -1,0 +1,74 @@
+{
+  "accepted_source_manifest_sha256": "86069de46c556f886d91d17de5dc083259934a35b476c62ca9f2774b1cf74b5f",
+  "archival_status": "PASS",
+  "archives": [
+    {
+      "checksum_verified": true,
+      "directory": "results/python_verification/a7_accepted_20261218T142802Z",
+      "scientific_acceptance": "required evidence"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/complete_energy_accounting_kxONG7hR",
+      "scientific_acceptance": "checksum-verified supplementary record"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/energy_accounting_1YxVcbCD",
+      "scientific_acceptance": "checksum-verified supplementary record"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/energy_sensitivity_3FdxMUQc",
+      "scientific_acceptance": "required evidence"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/high_gap_11_r3_VFAHRUn0",
+      "scientific_acceptance": "checksum-verified supplementary record"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/recovery_boundary_9sz1R2jA",
+      "scientific_acceptance": "required evidence"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/recovery_denominator_KTHuA0Cl",
+      "scientific_acceptance": "required evidence"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/recovery_resume_gYvzBM4c",
+      "scientific_acceptance": "checksum-verified supplementary record"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/sustained_recovery_r2_nfymWl4i",
+      "scientific_acceptance": "required evidence"
+    },
+    {
+      "checksum_verified": true,
+      "directory": "results/reviewer_validation/threshold_sensitivity_CuNOB0sq",
+      "scientific_acceptance": "required evidence"
+    }
+  ],
+  "baseline_modified": false,
+  "checksum_verified_archives": 10,
+  "configuration_modified": false,
+  "created_utc": "2026-12-19T06:58:23.638641+00:00",
+  "excluded_archives": [],
+  "experiments_repeated": false,
+  "hardware_modified": false,
+  "limitations": [
+    "Archive integrity does not establish scientific validity.",
+    "Historical simulation source equivalence is not established.",
+    "Historical aggregate statistics were not independently recomputed.",
+    "Normalized energy costs are not physical energy measurements.",
+    "Supplementary records may contain intermediate validation stages.",
+    "Hardware calibration and baseline comparisons are outside scope."
+  ],
+  "required_evidence_archives": 6,
+  "scope": "Proposed framework simulation verification only",
+  "simulation_source_modified": false
+}

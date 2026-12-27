@@ -1,0 +1,10 @@
+Security diagnostic,Trials,Successes/Trials,Rate (%),99% CI (%)
+Authentication forgery,300,0/300,0.0000,"[0.0000, 2.1638]"
+Bounded recovery violation,300,0/300,0.0000,"[0.0000, 2.1638]"
+Confidentiality diagnostic,300,151/300,50.3333,"[42.9714, 57.6809]"
+Key evolution diagnostic,300,0/300,0.0000,"[0.0000, 2.1638]"
+Key indistinguishability,300,144/300,48.0000,"[40.6941, 55.3924]"
+Replay acceptance,300,0/300,0.0000,"[0.0000, 2.1638]"
+Checkpoint-only disclosure,300,300/300,100.0000,"[97.8362, 100.0000]"
+Session-key-only disclosure,300,0/300,0.0000,"[0.0000, 2.1638]"
+Shared secret and checkpoint disclosure,300,300/300,100.0000,"[97.8362, 100.0000]"

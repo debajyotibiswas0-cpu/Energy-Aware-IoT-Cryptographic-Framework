@@ -1,0 +1,32 @@
+{
+  "completed_configurations": 1,
+  "completed_trajectory_records": 6030,
+  "completed_trajectory_summary_records": 1005,
+  "completed_trials": 30,
+  "created_utc": "2026-12-02T11:57:11.713467+00:00",
+  "current_case": null,
+  "error": null,
+  "finished_utc": "2026-12-02T12:23:41.535380+00:00",
+  "last_completed_seed": 1030,
+  "output_sha256": {
+    "proposed_runtime_energy/case_metadata.json": "663ba2b081c3ae053b6309c0d273a25f0d88a424554405c990ff2b5811f8b0c7",
+    "proposed_runtime_energy/energy_trajectory.csv": "fb1b44bf98eff03fcdb6c219e89e9deae33c39f719ab70804235dbdd58564cbb",
+    "proposed_runtime_energy/energy_trajectory_summary.csv": "12e53721ebad1281fde01ce9a2e8c53e7f120d87ea9771a9be3a35f514e39a92",
+    "proposed_runtime_energy/fleet_summary.csv": "cd9e0a732b8454be08d51cbf738875d6a4390d56dbf28415fc2ab729c0b8ee8b",
+    "proposed_runtime_energy/mode_summary.csv": "df231ea5dcc9e832d6c0888c846613109e6757d54160dcc5885585244ccb9e1a",
+    "proposed_runtime_energy/trial_results.csv": "38a5b159fbc19868cf5733c57c1b3ed615fbb67bab266c053a4c333c2af5d764",
+    "sweep_energy_trajectory_summary.csv": "71558535421e0396fcee206e2dca69647474509e348666a1e170eca9bcf33266",
+    "sweep_metadata.json": "67e55c239e44412c68985bbc899eb62469abad87d59e10d4e58ecbc93d500b6d",
+    "sweep_mode_summary.csv": "95ba566f1f2789fd5e54bf765a720647e246b0287e9d5d31118ce490fb82313d",
+    "sweep_summary.csv": "363ad5279a8f660a05e112d9b1cc753f2a40be5d428e95b0e187e7394e355935",
+    "sweep_trial_results.csv": "fdba3ad67a6bda820bc6534a54a31c4f21a030b2dba8d8b27e126a99b4c5b23c"
+  },
+  "record_energy_trajectory": true,
+  "requested_configurations": 1,
+  "requested_trajectory_records": 6030,
+  "requested_trajectory_summary_records": 1005,
+  "requested_trials": 30,
+  "state": "completed",
+  "trajectory_records_per_trial": 201,
+  "updated_utc": "2026-12-02T12:23:41.535380+00:00"
+}

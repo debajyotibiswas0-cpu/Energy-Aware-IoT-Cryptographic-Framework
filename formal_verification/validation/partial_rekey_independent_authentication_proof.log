@@ -1,0 +1,276 @@
+maude tool: 'maude'
+ checking version: 3.2.1. OK.
+ checking installation: [Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 2
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 2
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+[Saturating Sources] Step 5/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 2
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+[Saturating Sources] Step 5/5
+OK.
+theory PartialRekeyIndependentAuthentication begin
+
+// Function signature and definition of the equational theory E
+
+functions: dec/4, enc/4, fst/1, hkdf/3, mac/2, pair/2, snd/1
+equations:
+    dec(enc(m, k, n, a), k, n, a) = m,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+rule (modulo E) EstablishSession:
+   [ Fr( ~d ), Fr( ~s ), Fr( ~master ), Fr( ~binding ) ]
+  --[ Established( ~d, ~s ) ]->
+   [ !Session( ~d, ~s, ~master, ~binding ), Out( <~d, ~s, ~binding> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) DeviceRequest:
+   [ !Session( d, s, master, binding ), Fr( ~cd ) ]
+  --[
+  RequestSent( d, s, ~cd,
+               mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                   <'REQUEST_NONCE', d, s, ~cd, binding>)
+  ),
+  NonceUsed( hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'REQUEST_NONCE', d, s, ~cd, binding>)
+  )
+  ]->
+   [
+   PendingRequest( d, s, ~cd,
+                   mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                       <'REQUEST_NONCE', d, s, ~cd, binding>)
+   ),
+   Out( <d, s, ~cd, 
+         mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+             <'REQUEST_NONCE', d, s, ~cd, binding>), 
+         enc(<d, s, ~cd, 
+              mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'REQUEST_NONCE', d, s, ~cd, binding>)
+             >,
+             hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'REQUEST_NONCE', d, s, ~cd, binding>),
+             <d, s, ~cd, binding, 'D2C'>)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ControllerResponse:
+   [
+   !Session( d, s, master, binding ), Fr( ~cc ),
+   In( <d, s, cd, 
+        mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+            <'REQUEST_NONCE', d, s, cd, binding>), 
+        enc(<d, s, cd, 
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'REQUEST_NONCE', d, s, cd, binding>)
+            >,
+            hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+            mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                <'REQUEST_NONCE', d, s, cd, binding>),
+            <d, s, cd, binding, 'D2C'>)
+       >
+   )
+   ]
+  --[
+  RequestAccepted( d, s, cd,
+                   mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                       <'REQUEST_NONCE', d, s, cd, binding>)
+  ),
+  ResponseSent( d, s, cd, ~cc,
+                mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                    <'REQUEST_NONCE', d, s, cd, binding>),
+                mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                    <'RESPONSE_NONCE', d, s, ~cc, binding>),
+                hkdf(master, binding,
+                     <'NEW_SEED', 
+                      mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                          <'REQUEST_NONCE', d, s, cd, binding>), 
+                      mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                          <'RESPONSE_NONCE', d, s, ~cc, binding>), 
+                      cd, ~cc, binding, 'PARTIAL_REKEY'>)
+  ),
+  NonceUsed( hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'RESPONSE_NONCE', d, s, ~cc, binding>)
+  )
+  ]->
+   [
+   Out( <d, s, cd, ~cc, 
+         mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+             <'REQUEST_NONCE', d, s, cd, binding>), 
+         mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+             <'RESPONSE_NONCE', d, s, ~cc, binding>), 
+         enc(<
+              mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'REQUEST_NONCE', d, s, cd, binding>), 
+              ~cc, 
+              mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'RESPONSE_NONCE', d, s, ~cc, binding>)
+             >,
+             hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'RESPONSE_NONCE', d, s, ~cc, binding>),
+             <d, s, cd, ~cc, 
+              mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'REQUEST_NONCE', d, s, cd, binding>), 
+              mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'RESPONSE_NONCE', d, s, ~cc, binding>), 
+              binding, 'C2D'>)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) DeviceComplete:
+   [
+   !Session( d, s, master, binding ),
+   PendingRequest( d, s, cd,
+                   mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                       <'REQUEST_NONCE', d, s, cd, binding>)
+   ),
+   In( <d, s, cd, cc, 
+        mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+            <'REQUEST_NONCE', d, s, cd, binding>), 
+        mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+            <'RESPONSE_NONCE', d, s, cc, binding>), 
+        enc(<
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'REQUEST_NONCE', d, s, cd, binding>), 
+             cc, 
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'RESPONSE_NONCE', d, s, cc, binding>)
+            >,
+            hkdf(master, 'ZERO_SALT', 'REKEY_AEAD'),
+            mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                <'RESPONSE_NONCE', d, s, cc, binding>),
+            <d, s, cd, cc, 
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'REQUEST_NONCE', d, s, cd, binding>), 
+             mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                 <'RESPONSE_NONCE', d, s, cc, binding>), 
+             binding, 'C2D'>)
+       >
+   )
+   ]
+  --[
+  RekeyCompleted( d, s, cd, cc,
+                  mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                      <'REQUEST_NONCE', d, s, cd, binding>),
+                  mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                      <'RESPONSE_NONCE', d, s, cc, binding>),
+                  hkdf(master, binding,
+                       <'NEW_SEED', 
+                        mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                            <'REQUEST_NONCE', d, s, cd, binding>), 
+                        mac(hkdf(master, 'ZERO_SALT', 'REKEY_MAC'),
+                            <'RESPONSE_NONCE', d, s, cc, binding>), 
+                        cd, cc, binding, 'PARTIAL_REKEY'>)
+  )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevealMaster:
+   [ !Session( d, s, master, binding ) ]
+  --[ MasterRevealed( d, s ) ]->
+   [ Out( master ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma partial_rekey_request_authentication:
+  all-traces
+  "∀ d s cd nd #i.
+    (RequestAccepted( d, s, cd, nd ) @ #i) ⇒
+    ((∃ #j. (RequestSent( d, s, cd, nd ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. (MasterRevealed( d, s ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s cd nd #i.
+  (RequestAccepted( d, s, cd, nd ) @ #i)
+ ∧
+  (∀ #j. (RequestSent( d, s, cd, nd ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (MasterRevealed( d, s ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( !Session( d, s, master, binding ) ▶₀ #i )
+  case EstablishSession
+  solve( !KU( mac(hkdf(~master, 'ZERO_SALT', 'REKEY_MAC'),
+                  <'REQUEST_NONCE', ~d, ~s, cd, ~binding>)
+         ) @ #vk.7 )
+    case DeviceRequest
+    by contradiction /* from formulas */
+  next
+    case c_mac
+    solve( !KU( hkdf(~master, 'ZERO_SALT', 'REKEY_MAC') ) @ #vk.12 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.16 )
+        case RevealMaster
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.8.0
+Maude version 3.2.1
+Git revision: f172d7f00b1485446a1e7a42dc14623c2189cc42, branch: master
+Compiled at: 2023-09-01 08:49:23.916032222 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/REDACTED_USER/Desktop/EAS/Energy-Aware-IoT-Cryptographic-Framework/formal_verification/validation/partial_rekey_independent_authentication.spthy
+
+  processing time: 1.12s
+  
+  partial_rekey_request_authentication (all-traces): verified (7 steps)
+
+==============================================================================

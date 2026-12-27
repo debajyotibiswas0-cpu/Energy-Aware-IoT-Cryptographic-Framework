@@ -1,0 +1,4 @@
+mode,maximum_recovery_depth,authentication_cost,per_epoch_recovery_cost,partial_rekey_cost,reference_energy,maximum_cost_per_interval,maximum_residual_energy_drain_per_second
+HIGH,10,1e-05,2e-05,0.0001,1.0,0.0011500000000000002,0.00011500000000000002
+MEDIUM,6,1e-05,2e-05,0.0001,1.0,0.0007500000000000001,7.500000000000001e-05
+LOW,3,1e-05,2e-05,0.0001,1.0,0.00045000000000000004,4.5e-05

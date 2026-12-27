@@ -1,0 +1,357 @@
+menu "Four-device experiment configuration"
+
+choice IV_G_EXECUTION_MODE
+    prompt "Firmware execution mode"
+    default IV_G_MODE_OPERATIONAL
+
+config IV_G_MODE_OPERATIONAL
+    bool "Normal operational protocol"
+
+config IV_G_MODE_IV_A_BATCH
+    bool "Live authenticated IV-A session experiment"
+    help
+        Measure complete authenticated registration and session
+        establishment using the existing operational protocol.
+
+        Execute 100 fresh authenticated sessions per batch
+        for 30 independent experimental batches.
+
+        Preserve persistent security counters, nonce freshness,
+        authenticated session binding and checkpoint commitment.
+
+        Exclude subsequent application traffic, runtime key
+        updates and synchronization recovery from the measured
+        session establishment operation.
+
+        Use the existing INA219 physical energy measurement
+        infrastructure and duration-matched baseline accounting.
+
+        Record actual measurement durations when the nominal
+        one-second measurement window cannot be satisfied.
+
+
+config IV_G_MODE_IV_B_BATCH
+    bool "IV-B HMAC-DRBG energy calibration"
+    help
+        Measure operationally equivalent 32-byte HMAC-DRBG
+        generation using the existing INA219 infrastructure.
+
+        Execute 100 generations per batch for 30 batches.
+
+        Associate baseline-subtracted physical energy with
+        accumulated processor cycles for beta_drbg calibration.
+
+        Use isolated experimental state without activating
+        operational sessions or network communication.
+
+config IV_G_MODE_IV_C_BATCH
+    bool "IV-C auxiliary and AES energy calibration"
+    help
+        Measure 32-byte TinyMT-XORShift auxiliary generation
+        and AES-256 key setup with 32-byte CTR processing.
+
+        Execute 100 operations per batch for 30 batches
+        for each calibration component.
+
+        Use the existing INA219 measurement infrastructure
+        and baseline-subtracted energy-cycle association
+        to estimate beta_aux and beta_aes.
+
+        Use isolated experimental state without activating
+        operational sessions or network communication.
+
+config IV_G_MODE_IV_D_BATCH
+    bool "IV-D KDF calibration and complete key-update measurement"
+    help
+        Measure the combined temporary, session and operational
+        KDF sequence for beta_kdf calibration.
+
+        Measure complete forward key-update energy and latency
+        under HIGH, MEDIUM and LOW whitening configurations.
+
+        Execute 100 operations per batch for 30 batches
+        for each of the four experimental configurations.
+
+        Reuse the existing INA219 measurement infrastructure
+        and production cryptographic functions.
+
+        Use isolated experimental state without activating
+        operational sessions or network communication.
+
+
+config IV_G_MODE_IV_E_BATCH
+    bool "IV-E authenticated packet-processing measurement"
+    help
+        Measure authenticated data encryption, decryption,
+        ACK generation and ACK verification using the
+        existing operational cryptographic implementations.
+
+        Evaluate data payload sizes of 64, 128, 256 and
+        512 bytes and the existing one-byte ACK status.
+
+        Execute 100 operations per batch for 30 batches
+        per experimental configuration.
+
+        Use the existing INA219 physical energy measurement
+        and duration-matched baseline infrastructure.
+
+        Record execution latency, processor cycles and
+        authenticated packet-processing energy.
+
+        Disable network communication during these
+        isolated packet-processing measurements.
+
+
+config IV_G_MODE_IV_F_BATCH
+    bool "IV-F recovery and partial-rekey computation measurement"
+    help
+        Measure bounded recovery candidate reconstruction
+        for three missing epochs under HIGH, MEDIUM and LOW
+        whitening configurations.
+
+        Measure authenticated partial-rekey computation
+        using isolated experimental response fixtures.
+
+        Execute 100 operations per batch for 30 batches
+        per experimental configuration.
+
+        Reuse the existing INA219 physical energy measurement
+        and duration-matched baseline infrastructure.
+
+        Record physical energy, execution latency, processor
+        cycles and reconstructed epoch counts.
+
+        Disable network communication during these isolated
+        computational measurements.
+
+        Do not modify live operational sessions or persistent
+        cryptographic security counters through the benchmarks.
+
+endchoice
+
+config IV_G_IV_F_COMPUTATION_ONLY
+    bool "IV-F computation-only hardware experiment"
+    depends on IV_G_MODE_IV_F_BATCH
+    default n
+    help
+        Execute the existing bounded reconstruction and partial-rekey
+        computational fixtures on physical ESP32 hardware.
+
+        Record execution latency, processor cycles and completed
+        computational work without physical energy measurement.
+
+        Do not generate physical energy results or activate
+        network communication and live operational sessions.
+
+config WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+config WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+config SERVER_IP
+    string "Desktop server IPv4 address"
+    default "192.0.2.1"
+config SERVER_PORT
+    int "Desktop TCP port"
+    default 8765
+
+config IV_G_CONTROLLED_ENERGY_INPUT
+    bool "Enable controlled residual-energy input"
+    depends on IV_G_MODE_OPERATIONAL && IV_G_EXPERIMENTAL_UDP
+    default n
+    help
+        Use a fixed residual-energy input for operational
+        performance experiments without physical energy
+        measurement.
+
+config IV_G_RECOVERY_ISOLATED_TEST
+    bool "Enable isolated IV-F recovery experiment"
+    depends on IV_G_CONTROLLED_ENERGY_INPUT
+    default n
+    help
+        Enable dedicated experimental storage isolation
+        for authenticated IV-F recovery validation.
+
+        Use separate experimental identities, credentials
+        and persistent storage.
+
+        Do not modify production security counters,
+        authentication procedures or cryptographic algorithms.
+
+config IV_G_CONTROLLED_DYNAMIC_ENERGY
+    bool "Enable dynamic controlled residual-energy schedule"
+    depends on IV_G_CONTROLLED_ENERGY_INPUT
+    default n
+    help
+        Use a continuous controlled-energy experiment with
+        residual energy of 90 percent for the first 300 seconds,
+        50 percent for the next 300 seconds, and 20 percent
+        thereafter.
+
+        Energy transitions occur during the same firmware
+        execution without restarting the application clock.
+
+        This schedule is an experimental input and does not
+        represent physical INA219 energy measurements.
+
+config IV_G_EXPERIMENTAL_INITIAL_ENERGY_PERCENT
+    int "Experimental initial normalized residual energy (percent)"
+    range 0 100
+    default 100
+    depends on IV_G_MODE_OPERATIONAL
+    help
+        Specify the initial normalized residual energy
+        condition for controlled runtime experiments.
+
+        Recommended experimental conditions:
+        HIGH:   90 percent
+        MEDIUM: 50 percent
+        LOW:    20 percent
+
+        The default 100 percent preserves normal operation.
+
+        This parameter represents an experimental initial
+        energy-budget condition, not measured battery charge.
+
+        Physical cumulative energy measured by INA219
+        must remain independent of this initial condition.
+
+config IV_G_EXPERIMENTAL_UDP
+    bool "Enable experimental UDP data communication"
+    default n
+    help
+        Enable UDP for experimental application transactions.
+        Preserve existing authenticated TCP control exchanges.
+        Disabled until transport integration is completed.
+
+config IV_G_EXPERIMENTAL_UDP_PORT
+    int "Experimental UDP server port"
+    range 1024 65535
+    default 8766
+    depends on IV_G_EXPERIMENTAL_UDP
+
+config IV_G_EXPERIMENTAL_DURATION_S
+    int "Experimental application observation duration (seconds)"
+    range 60 3600
+    default 300
+    depends on IV_G_EXPERIMENTAL_UDP
+    help
+        Configure the finite application communication
+        observation duration for PDR, throughput and
+        retransmission measurements.
+
+        Complete outstanding authenticated transactions
+        before final experimental termination.
+
+
+choice IV_G_EXPERIMENTAL_PAYLOAD_PROFILE
+    prompt "Experimental application payload size"
+    default IV_G_EXPERIMENTAL_PAYLOAD_128
+    depends on IV_G_EXPERIMENTAL_UDP
+
+config IV_G_EXPERIMENTAL_PAYLOAD_64
+    bool "64 bytes"
+
+config IV_G_EXPERIMENTAL_PAYLOAD_128
+    bool "128 bytes"
+
+config IV_G_EXPERIMENTAL_PAYLOAD_256
+    bool "256 bytes"
+
+config IV_G_EXPERIMENTAL_PAYLOAD_512
+    bool "512 bytes"
+
+endchoice
+
+config IV_G_EXPERIMENTAL_PAYLOAD_BYTES
+    int
+    default 64 if IV_G_EXPERIMENTAL_PAYLOAD_64
+    default 128 if IV_G_EXPERIMENTAL_PAYLOAD_128
+    default 256 if IV_G_EXPERIMENTAL_PAYLOAD_256
+    default 512 if IV_G_EXPERIMENTAL_PAYLOAD_512
+    depends on IV_G_EXPERIMENTAL_UDP
+
+choice IV_G_EXPERIMENTAL_LOSS_PROFILE
+    prompt "Experimental packet-loss probability"
+    default IV_G_EXPERIMENTAL_LOSS_0
+    depends on IV_G_EXPERIMENTAL_UDP
+
+config IV_G_EXPERIMENTAL_LOSS_0
+    bool "0 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_10
+    bool "10 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_20
+    bool "20 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_30
+    bool "30 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_40
+    bool "40 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_50
+    bool "50 percent"
+
+config IV_G_EXPERIMENTAL_LOSS_60
+    bool "60 percent"
+
+endchoice
+
+config IV_G_EXPERIMENTAL_LOSS_PERCENT
+    int
+    default 0 if IV_G_EXPERIMENTAL_LOSS_0
+    default 10 if IV_G_EXPERIMENTAL_LOSS_10
+    default 20 if IV_G_EXPERIMENTAL_LOSS_20
+    default 30 if IV_G_EXPERIMENTAL_LOSS_30
+    default 40 if IV_G_EXPERIMENTAL_LOSS_40
+    default 50 if IV_G_EXPERIMENTAL_LOSS_50
+    default 60 if IV_G_EXPERIMENTAL_LOSS_60
+    depends on IV_G_EXPERIMENTAL_UDP
+
+config IV_G_EXPERIMENTAL_RANDOM_SEED
+    int "Experimental packet-loss random seed"
+    range 1 2147483647
+    default 1001
+    depends on IV_G_EXPERIMENTAL_UDP
+    help
+        Used only for reproducible experimental loss injection.
+        Never used for cryptographic randomness.
+
+config DEVICE_ID
+    string "Device identity"
+    default "DEVICE_01"
+config DEVICE_KEY_HEX
+    string "Device HMAC key (64 hex characters)"
+    default ""
+choice APP_OFFERED_LOAD_PROFILE
+    prompt "Application offered traffic rate"
+    default APP_OFFERED_LOAD_1_PPS
+
+config APP_OFFERED_LOAD_1_PPS
+    bool "1 packet per second"
+
+config APP_OFFERED_LOAD_2_PPS
+    bool "2 packets per second"
+
+config APP_OFFERED_LOAD_5_PPS
+    bool "5 packets per second"
+
+endchoice
+
+config APP_OFFERED_LOAD_PPS
+    int
+    default 1 if APP_OFFERED_LOAD_1_PPS
+    default 2 if APP_OFFERED_LOAD_2_PPS
+    default 5 if APP_OFFERED_LOAD_5_PPS
+
+endmenu
+
+config CENTER_ID
+    string "Coordinator identity"
+    default "CENTER_01"
+    help
+        Must exactly match the coordinator identity configured on
+        the desktop server. Used in session and key derivation.

@@ -1,0 +1,55 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local credentials and provisioning
+.env
+.env.*
+!.env.example
+devices.json
+devices.test.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Persistent runtime state
+iv_a_init_counter_state.json
+*.sqlite
+*.sqlite3
+*.db
+
+# Local firmware build artifacts
+build/
+managed_components/
+sdkconfig.old
+/hardware/esp32_firmware/sdkconfig
+/hardware/ina219_diagnostic/sdkconfig
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Private backups and local runtime state
+backups/
+state/
+private_credentials.json
+EAS_Private_*/
+
+# Generated firmware and binary artifacts
+*.bin
+*.elf
+*.hex
+*.map
+
+# Generated randomness streams
+*.bits
+
+# Local firmware configuration backups
+sdkconfig.old.*

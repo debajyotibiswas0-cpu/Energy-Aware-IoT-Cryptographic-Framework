@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it using the following metadata."
+title: "Energy-Aware IoT Cryptographic Framework"
+type: software
+authors:
+  - family-names: Biswas
+    given-names: Debajyoti
+version: "1.0.0"
+repository-code: https://github.com/debajyotibiswas0-cpu/Energy-Aware-IoT-Cryptographic-Framework
+license: Apache-2.0

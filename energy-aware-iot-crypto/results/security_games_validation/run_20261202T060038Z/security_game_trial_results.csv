@@ -1,0 +1,10 @@
+game,trial,seed,observations,interpretation,adversary_successes,adversary_success_rate,violations,checks_passed,trial_violation
+confidentiality,1,1001,1,equal-length ChaCha20-Poly1305 challenge; first-ciphertext-byte threshold distinguisher; chance baseline 0.5; empirical diagnostic only,0,0.0,,,
+key_indistinguishability,1,1001,1,actual IoTDevice epoch transition and HKDF operational key; first-byte threshold diagnostic; chance baseline 0.5; completed trials=1,0,0.0,,,
+authentication_forgery,1,1001,1,"four forgery checks per trial; a trial is counted as a violation if any forged input is accepted or receiver state changes: ciphertext, tag, and sequence-metadata tampering with receiver state-preservation checks, plus direct AEAD associated-data tampering",0,0.0,,,
+replay_resistance,1,1001,1,"one exact replay of the latest accepted packet per trial; checks duplicate ACK eligibility without application redelivery, epoch, sequence, generator checkpoint, and last accepted packet",0,0.0,,,
+state_compromise_shared_secret_and_checkpoint,1,1001,1,shared-secret plus generator-checkpoint disclosure; future-state reproduction,1,1.0,,,
+state_compromise_session_key_only,1,1001,1,actual HKDF initial-key derivation and HKDF epoch evolution; generator-checkpoint reproduction versus one uniform 256-bit session-key-only blind guess; empirical diagnostic,0,0.0,,,
+state_compromise_checkpoint_only,1,1001,1,"full generator-checkpoint content disclosure, including seed, conditioning and DRBG state; original shared secret withheld; trusted restore API deliberately bypassed",1,1.0,,,
+key_evolution,1,1001,1,actual IoTDevice epoch advancement verified against derive_initial_session_key() and evolve_session_key(); one uniform 256-bit session-key-only blind guess; completed trials=1,0,0.0,,,
+bounded_synchronization_recovery,1,1001,3,"within-depth recovery, over-depth rejection, and tamper no-commit",,,0,3,0

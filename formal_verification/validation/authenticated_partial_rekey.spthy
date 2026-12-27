@@ -1,0 +1,153 @@
+theory AuthenticatedPartialRekey
+begin
+
+functions:
+    hkdf/3,
+    mac/2,
+    enc/4,
+    dec/4
+
+equations:
+    dec(enc(m,k,n,a),k,n,a) = m
+
+rule EstablishSession:
+    [ Fr(~d), Fr(~s),
+      Fr(~master), Fr(~binding) ]
+    --[ Established(~d,~s) ]->
+    [ !Session(~d,~s,~master,~binding),
+      Out(<~d,~s,~binding>) ]
+
+rule DeviceRequest:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,~cd,binding>)
+        aad = <d,s,~cd,binding,'D2C'>
+        req = enc(<d,s,~cd,nd>,ka,nd,aad)
+    in
+    [ !Session(d,s,master,binding),
+      Fr(~cd) ]
+    --[ RequestSent(d,s,~cd,nd),
+        NonceUsed(ka,nd) ]->
+    [ PendingRequest(d,s,~cd,nd),
+      RequestUnused(d,s,~cd),
+      Out(<d,s,~cd,nd,req>) ]
+
+rule ControllerResponse:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,cd,binding>)
+        nc = mac(km,
+                 <'RESPONSE_NONCE',d,s,~cc,binding>)
+        reqaad = <d,s,cd,binding,'D2C'>
+        resaad = <d,s,cd,~cc,nd,nc,binding,'C2D'>
+        seed = hkdf(master,binding,
+                    <'NEW_SEED',nd,nc,cd,~cc,
+                     binding,'PARTIAL_REKEY'>)
+        response = enc(<nd,~cc,nc>,ka,nc,resaad)
+    in
+    [ !Session(d,s,master,binding),
+      RequestUnused(d,s,cd),
+      Fr(~cc),
+      In(<d,s,cd,nd,
+          enc(<d,s,cd,nd>,ka,nd,reqaad)>) ]
+    --[ RequestAccepted(d,s,cd,nd),
+        ResponseSent(d,s,cd,~cc,nd,nc,seed),
+        NonceUsed(ka,nc) ]->
+    [ Out(<d,s,cd,~cc,nd,nc,response>) ]
+
+rule DeviceComplete:
+    let
+        km = hkdf(master,'ZERO_SALT','REKEY_MAC')
+        ka = hkdf(master,'ZERO_SALT','REKEY_AEAD')
+        nd = mac(km,
+                 <'REQUEST_NONCE',d,s,cd,binding>)
+        nc = mac(km,
+                 <'RESPONSE_NONCE',d,s,cc,binding>)
+        aad = <d,s,cd,cc,nd,nc,binding,'C2D'>
+        seed = hkdf(master,binding,
+                    <'NEW_SEED',nd,nc,cd,cc,
+                     binding,'PARTIAL_REKEY'>)
+    in
+    [ !Session(d,s,master,binding),
+      PendingRequest(d,s,cd,nd),
+      In(<d,s,cd,cc,nd,nc,
+          enc(<nd,cc,nc>,ka,nc,aad)>) ]
+    --[ RekeyCompleted(d,s,cd,cc,nd,nc,seed) ]->
+    [ ]
+
+rule RevealMaster:
+    [ !Session(d,s,master,binding) ]
+    --[ MasterRevealed(d,s) ]->
+    [ Out(master) ]
+
+lemma partial_rekey_executable:
+    exists-trace
+    "Ex d s cd cc nd nc seed #i #j #k.
+        RequestSent(d,s,cd,nd) @ i
+        & ResponseSent(d,s,cd,cc,nd,nc,seed) @ j
+        & RekeyCompleted(d,s,cd,cc,nd,nc,seed) @ k
+        & i < j & j < k
+        & not (Ex #r. MasterRevealed(d,s) @ r)"
+
+lemma partial_rekey_request_authentication:
+    "All d s cd nd #i.
+        RequestAccepted(d,s,cd,nd) @ i
+        ==>
+        (Ex #j.
+            RequestSent(d,s,cd,nd) @ j
+            & j < i)
+        | (Ex #r.
+            MasterRevealed(d,s) @ r
+            & r < i)"
+
+lemma partial_rekey_response_agreement:
+    "All d s cd cc nd nc seed #i.
+        RekeyCompleted(d,s,cd,cc,nd,nc,seed) @ i
+        ==>
+        (Ex #j.
+            ResponseSent(d,s,cd,cc,nd,nc,seed) @ j
+            & j < i)
+        | (Ex #r.
+            MasterRevealed(d,s) @ r
+            & r < i)"
+
+lemma partial_rekey_request_replay:
+    "All d s cd nd1 nd2 #i #j.
+        RequestAccepted(d,s,cd,nd1) @ i
+        & RequestAccepted(d,s,cd,nd2) @ j
+        ==> #i = #j"
+
+lemma partial_rekey_completion_replay:
+    "All d s cd cc1 cc2 nd1 nd2 nc1 nc2
+         seed1 seed2 #i #j.
+        RekeyCompleted(d,s,cd,cc1,nd1,nc1,seed1) @ i
+        & RekeyCompleted(d,s,cd,cc2,nd2,nc2,seed2) @ j
+        ==> #i = #j"
+
+lemma partial_rekey_nonce_uniqueness:
+    "All k n #i #j.
+        NonceUsed(k,n) @ i
+        & NonceUsed(k,n) @ j
+        ==> #i = #j"
+
+lemma partial_rekey_seed_confidentiality:
+    "All d s cd cc nd nc seed #i #j.
+        RekeyCompleted(d,s,cd,cc,nd,nc,seed) @ i
+        & K(seed) @ j
+        ==> (Ex #r.
+            MasterRevealed(d,s) @ r
+            & r < j)"
+
+lemma negative_master_compromise:
+    exists-trace
+    "Ex d s cd cc nd nc seed #i #r #j.
+        RekeyCompleted(d,s,cd,cc,nd,nc,seed) @ i
+        & MasterRevealed(d,s) @ r
+        & K(seed) @ j
+        & i < r & r < j"
+
+end

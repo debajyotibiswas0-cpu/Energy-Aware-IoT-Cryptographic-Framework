@@ -1,0 +1,17 @@
+{
+  "campaign_id": "32b5962b1fbf4c10295b9da0b2e2710be2640decc746e91c519963629f2f7125",
+  "configuration_scope": "server_expected_condition",
+  "configured_residual_energy": 0.9,
+  "controlled_energy_percent": 90,
+  "created_at_unix": 1796540810.1731145,
+  "energy_input_source": "controlled",
+  "experimental_udp_configuration": {
+    "loss_percent": 0,
+    "payload_bytes": 128,
+    "seed": 1001,
+    "udp_port": 8766
+  },
+  "firmware_source_verified": false,
+  "physical_energy_measurement_enabled": false,
+  "physical_energy_measurement_valid": false
+}

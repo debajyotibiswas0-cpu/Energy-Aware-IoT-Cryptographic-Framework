@@ -1,0 +1,3 @@
+# Preserve exact research artifact bytes.
+# Disable automatic text normalization.
+* -text -filter -ident -working-tree-encoding

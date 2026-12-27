@@ -1,0 +1,469 @@
+maude tool: 'maude'
+ checking version: 3.2.1. OK.
+ checking installation: [Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 2
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+[Saturating Sources] Step 5/5
+[Saturating Sources] Saturation aborted, more than 5 iterations. (Limit can be change with -s=)
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 2
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+[Saturating Sources] Step 4/5
+[Saturating Sources] Step 5/5
+[Saturating Sources] Saturation aborted, more than 5 iterations. (Limit can be change with -s=)
+OK.
+theory AuthenticatedSynchronization begin
+
+// Function signature and definition of the equational theory E
+
+functions: dec/4, enc/4, fst/1, h/1, hkdf/3, mac/2, pair/2, snd/1
+equations:
+    dec(enc(m, k, n, a), k, n, a) = m,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) EstablishSession:
+   [ Fr( ~d ), Fr( ~s ), Fr( ~seed ), Fr( ~binding ), Fr( ~candidate ) ]
+  --[ Established( ~d, ~s, ~seed ) ]->
+   [
+   !Session( ~d, ~s, ~seed, ~binding ), !Candidate( ~d, ~s, ~candidate ),
+   Out( <~d, ~s, ~binding> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AllocateCounter:
+   [ !Session( d, s, seed, binding ), Fr( ~counter ) ]
+  --[ CounterAllocated( d, s, ~counter ) ]->
+   [ CounterReady( d, s, ~counter ), CounterUnused( d, s, ~counter ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SendSynchronization:
+   [
+   !Session( d, s, seed, binding ), !Candidate( d, s, candidate ),
+   CounterReady( d, s, counter ), Fr( ~packet ), In( epoch )
+   ]
+  --[
+  SyncSent( d, s, epoch, counter, h(~packet), candidate ),
+  NonceUsed( hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_AEAD'),
+             mac(hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_MAC'),
+                 <'SYNC_NONCE', d, s, binding, counter, 'D2C'>)
+  )
+  ]->
+   [
+   Out( <d, s, epoch, counter, h(~packet), 
+         mac(hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_MAC'),
+             <'SYNC_NONCE', d, s, binding, counter, 'D2C'>), 
+         enc(<
+              hkdf(candidate, binding, <'RESYNC_CANDIDATE', d, s, epoch, counter>), 
+              epoch, counter, h(~packet)>,
+             hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_AEAD'),
+             mac(hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_MAC'),
+                 <'SYNC_NONCE', d, s, binding, counter, 'D2C'>),
+             <d, s, binding, epoch, counter, 'D2C'>)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AcceptSynchronization:
+   [
+   !Session( d, s, seed, binding ), !Candidate( d, s, candidate ),
+   CounterUnused( d, s, counter ),
+   In( <d, s, epoch, counter, fingerprint, 
+        mac(hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_MAC'),
+            <'SYNC_NONCE', d, s, binding, counter, 'D2C'>), 
+        enc(<
+             hkdf(candidate, binding, <'RESYNC_CANDIDATE', d, s, epoch, counter>), 
+             epoch, counter, fingerprint>,
+            hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_AEAD'),
+            mac(hkdf(hkdf(seed, binding, 'SYNC_ROOT'), binding, 'SYNC_MAC'),
+                <'SYNC_NONCE', d, s, binding, counter, 'D2C'>),
+            <d, s, binding, epoch, counter, 'D2C'>)
+       >
+   )
+   ]
+  --[ SyncAccepted( d, s, epoch, counter, fingerprint, candidate ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevealSeed:
+   [ !Session( d, s, seed, binding ) ]
+  --[ SeedRevealed( d, s ) ]->
+   [ Out( seed ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RevealCandidate:
+   [ !Candidate( d, s, candidate ) ]
+  --[ CandidateRevealed( d, s ) ]->
+   [ Out( candidate ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma synchronization_executable:
+  exists-trace
+  "∃ d s e c f k #i #j.
+    ((((SyncSent( d, s, e, c, f, k ) @ #i) ∧
+       (SyncAccepted( d, s, e, c, f, k ) @ #j)) ∧
+      (#i < #j)) ∧
+     (¬(∃ #r. SeedRevealed( d, s ) @ #r))) ∧
+    (¬(∃ #r. CandidateRevealed( d, s ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d s e c f k #i #j.
+  (SyncSent( d, s, e, c, f, k ) @ #i) ∧
+  (SyncAccepted( d, s, e, c, f, k ) @ #j)
+ ∧
+  (#i < #j) ∧
+  (∀ #r. (SeedRevealed( d, s ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (CandidateRevealed( d, s ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !Session( d, s, seed, binding ) ▶₀ #i )
+  case EstablishSession
+  solve( !Candidate( ~d, ~s, k ) ▶₁ #i )
+    case EstablishSession
+    solve( CounterReady( ~d, ~s, c ) ▶₂ #i )
+      case AllocateCounter
+      solve( !Session( ~d, ~s, seed.1, binding.1 ) ▶₀ #j )
+        case EstablishSession
+        solve( !Candidate( ~d, ~s, ~candidate ) ▶₁ #j )
+          case EstablishSession
+          solve( CounterUnused( ~d, ~s, ~counter ) ▶₂ #j )
+            case AllocateCounter
+            solve( !KU( ~d ) @ #vk.4 )
+              case EstablishSession
+              solve( !KU( ~s ) @ #vk.5 )
+                case EstablishSession
+                solve( !KU( ~counter ) @ #vk.7 )
+                  case SendSynchronization
+                  solve( !KU( mac(hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding,
+                                       'SYNC_MAC'),
+                                  <'SYNC_NONCE', ~d, ~s, ~binding, ~counter, 'D2C'>)
+                         ) @ #vk.11 )
+                    case SendSynchronization
+                    solve( !KU( enc(<
+                                     hkdf(~candidate, ~binding, <'RESYNC_CANDIDATE', ~d, ~s, e, ~counter>), 
+                                     e, ~counter, h(~packet)>,
+                                    hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding, 'SYNC_AEAD'),
+                                    mac(hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding, 'SYNC_MAC'),
+                                        <'SYNC_NONCE', ~d, ~s, ~binding, ~counter, 'D2C'>),
+                                    <~d, ~s, ~binding, e, ~counter, 'D2C'>)
+                           ) @ #vk.12 )
+                      case SendSynchronization
+                      solve( !KU( h(~packet) ) @ #vk.12 )
+                        case SendSynchronization_case_1
+                        SOLVED // trace found
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma synchronization_authentication:
+  all-traces
+  "∀ d s e c f k #i.
+    (SyncAccepted( d, s, e, c, f, k ) @ #i) ⇒
+    ((∃ #j. (SyncSent( d, s, e, c, f, k ) @ #j) ∧ (#j < #i)) ∨
+     (∃ #r. (SeedRevealed( d, s ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s e c f k #i.
+  (SyncAccepted( d, s, e, c, f, k ) @ #i)
+ ∧
+  (∀ #j. (SyncSent( d, s, e, c, f, k ) @ #j) ⇒ ¬(#j < #i)) ∧
+  (∀ #r. (SeedRevealed( d, s ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( !Session( d, s, seed, binding ) ▶₀ #i )
+  case EstablishSession
+  solve( !Candidate( ~d, ~s, k ) ▶₁ #i )
+    case EstablishSession
+    solve( CounterUnused( ~d, ~s, c ) ▶₂ #i )
+      case AllocateCounter
+      solve( !KU( ~counter ) @ #vk.7 )
+        case SendSynchronization
+        solve( !KU( enc(<
+                         hkdf(~candidate, ~binding, <'RESYNC_CANDIDATE', ~d, ~s, e, ~counter>), 
+                         e, ~counter, f>,
+                        hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding, 'SYNC_AEAD'),
+                        mac(hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding, 'SYNC_MAC'),
+                            <'SYNC_NONCE', ~d, ~s, ~binding, ~counter, 'D2C'>),
+                        <~d, ~s, ~binding, e, ~counter, 'D2C'>)
+               ) @ #vk.12 )
+          case SendSynchronization
+          by contradiction /* from formulas */
+        next
+          case c_enc
+          solve( !KU( hkdf(hkdf(~seed, ~binding, 'SYNC_ROOT'), ~binding,
+                           'SYNC_AEAD')
+                 ) @ #vk.21 )
+            case c_hkdf
+            solve( !KU( hkdf(~candidate, ~binding,
+                             <'RESYNC_CANDIDATE', ~d, ~s, e, ~counter>)
+                   ) @ #vk.23 )
+              case SendSynchronization
+              solve( !KU( hkdf(~seed, ~binding, 'SYNC_ROOT') ) @ #vk.25 )
+                case c_hkdf
+                solve( !KU( ~seed ) @ #vk.27 )
+                  case RevealSeed
+                  by contradiction /* from formulas */
+                qed
+              qed
+            next
+              case c_hkdf
+              solve( !KU( ~candidate ) @ #vk.31 )
+                case RevealCandidate
+                solve( !KU( hkdf(~seed, ~binding, 'SYNC_ROOT') ) @ #vk.31 )
+                  case c_hkdf
+                  solve( !KU( ~seed ) @ #vk.34 )
+                    case RevealSeed
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma synchronization_replay_rejection:
+  all-traces
+  "∀ d s e1 e2 c f1 f2 k1 k2 #i #j.
+    ((SyncAccepted( d, s, e1, c, f1, k1 ) @ #i) ∧
+     (SyncAccepted( d, s, e2, c, f2, k2 ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s e1 e2 c f1 f2 k1 k2 #i #j.
+  (SyncAccepted( d, s, e1, c, f1, k1 ) @ #i) ∧
+  (SyncAccepted( d, s, e2, c, f2, k2 ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( !Session( d, s, seed, binding ) ▶₀ #i )
+    case EstablishSession
+    solve( !Candidate( ~d, ~s, k1 ) ▶₁ #i )
+      case EstablishSession
+      solve( CounterUnused( ~d, ~s, c ) ▶₂ #i )
+        case AllocateCounter
+        solve( !Session( ~d, ~s, seed.1, binding.1 ) ▶₀ #j )
+          case EstablishSession
+          solve( !Candidate( ~d, ~s, k2 ) ▶₁ #j )
+            case EstablishSession
+            solve( CounterUnused( ~d, ~s, ~counter ) ▶₂ #j )
+              case AllocateCounter
+              by contradiction /* cyclic */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( !Session( d, s, seed, binding ) ▶₀ #i )
+    case EstablishSession
+    solve( !Candidate( ~d, ~s, k1 ) ▶₁ #i )
+      case EstablishSession
+      solve( CounterUnused( ~d, ~s, c ) ▶₂ #i )
+        case AllocateCounter
+        solve( !Session( ~d, ~s, seed.1, binding.1 ) ▶₀ #j )
+          case EstablishSession
+          solve( !Candidate( ~d, ~s, k2 ) ▶₁ #j )
+            case EstablishSession
+            solve( CounterUnused( ~d, ~s, ~counter ) ▶₂ #j )
+              case AllocateCounter
+              by contradiction /* cyclic */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma synchronization_counter_allocation:
+  all-traces
+  "∀ d s e c f k #i.
+    (SyncAccepted( d, s, e, c, f, k ) @ #i) ⇒
+    (∃ #j. (CounterAllocated( d, s, c ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s e c f k #i.
+  (SyncAccepted( d, s, e, c, f, k ) @ #i)
+ ∧
+  ∀ #j. (CounterAllocated( d, s, c ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Session( d, s, seed, binding ) ▶₀ #i )
+  case EstablishSession
+  solve( !Candidate( ~d, ~s, k ) ▶₁ #i )
+    case EstablishSession
+    solve( CounterUnused( ~d, ~s, c ) ▶₂ #i )
+      case AllocateCounter
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+lemma synchronization_nonce_uniqueness:
+  all-traces
+  "∀ k n #i #j.
+    ((NonceUsed( k, n ) @ #i) ∧ (NonceUsed( k, n ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ k n #i #j.
+  (NonceUsed( k, n ) @ #i) ∧ (NonceUsed( k, n ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( !Session( d, s, seed, binding ) ▶₀ #i )
+    case EstablishSession
+    solve( !Candidate( ~d, ~s, candidate ) ▶₁ #i )
+      case EstablishSession
+      solve( CounterReady( ~d, ~s, counter ) ▶₂ #i )
+        case AllocateCounter
+        solve( !Session( ~d, ~s, ~seed, ~binding ) ▶₀ #j )
+          case EstablishSession
+          solve( !Candidate( ~d, ~s, candidate.1 ) ▶₁ #j )
+            case EstablishSession
+            solve( CounterReady( ~d, ~s, ~counter ) ▶₂ #j )
+              case AllocateCounter
+              by contradiction /* cyclic */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( !Session( d, s, seed, binding ) ▶₀ #i )
+    case EstablishSession
+    solve( !Candidate( ~d, ~s, candidate ) ▶₁ #i )
+      case EstablishSession
+      solve( CounterReady( ~d, ~s, counter ) ▶₂ #i )
+        case AllocateCounter
+        solve( !Session( ~d, ~s, ~seed, ~binding ) ▶₀ #j )
+          case EstablishSession
+          solve( !Candidate( ~d, ~s, candidate.1 ) ▶₁ #j )
+            case EstablishSession
+            solve( CounterReady( ~d, ~s, ~counter ) ▶₂ #j )
+              case AllocateCounter
+              by contradiction /* cyclic */
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma candidate_key_confidentiality:
+  all-traces
+  "∀ d s e c f k #i #j.
+    ((SyncSent( d, s, e, c, f, k ) @ #i) ∧ (K( k ) @ #j)) ⇒
+    (∃ #r. (CandidateRevealed( d, s ) @ #r) ∧ (#r < #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d s e c f k #i #j.
+  (SyncSent( d, s, e, c, f, k ) @ #i) ∧ (K( k ) @ #j)
+ ∧
+  ∀ #r. (CandidateRevealed( d, s ) @ #r) ⇒ ¬(#r < #j)"
+*/
+simplify
+solve( !Session( d, s, seed, binding ) ▶₀ #i )
+  case EstablishSession
+  solve( !Candidate( ~d, ~s, k ) ▶₁ #i )
+    case EstablishSession
+    solve( CounterReady( ~d, ~s, c ) ▶₂ #i )
+      case AllocateCounter
+      solve( !KU( ~candidate ) @ #vk.1 )
+        case RevealCandidate
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.8.0
+Maude version 3.2.1
+Git revision: f172d7f00b1485446a1e7a42dc14623c2189cc42, branch: master
+Compiled at: 2023-09-01 08:49:23.916032222 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /home/REDACTED_USER/Desktop/EAS/Energy-Aware-IoT-Cryptographic-Framework/formal_verification/validation/authenticated_synchronization.spthy
+
+  processing time: 2.02s
+  
+  synchronization_executable (exists-trace): verified (14 steps)
+  synchronization_authentication (all-traces): verified (16 steps)
+  synchronization_replay_rejection (all-traces): verified (16 steps)
+  synchronization_counter_allocation (all-traces): verified (5 steps)
+  synchronization_nonce_uniqueness (all-traces): verified (16 steps)
+  candidate_key_confidentiality (all-traces): verified (6 steps)
+
+==============================================================================

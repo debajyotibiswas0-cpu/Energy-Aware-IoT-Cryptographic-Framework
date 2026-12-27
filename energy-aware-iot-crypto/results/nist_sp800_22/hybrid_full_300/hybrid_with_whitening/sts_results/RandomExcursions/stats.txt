@@ -1,0 +1,4452 @@
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2143
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.114099 p_value = 0.402115
+SUCCESS		x = -3 chi^2 =  3.078540 p_value = 0.687879
+SUCCESS		x = -2 chi^2 =  4.369063 p_value = 0.497591
+SUCCESS		x = -1 chi^2 =  4.875875 p_value = 0.431216
+SUCCESS		x =  1 chi^2 =  1.729818 p_value = 0.885122
+SUCCESS		x =  2 chi^2 =  2.780635 p_value = 0.733761
+SUCCESS		x =  3 chi^2 =  3.131476 p_value = 0.679724
+SUCCESS		x =  4 chi^2 =  2.347493 p_value = 0.799267
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0489
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0583
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.101736 p_value = 0.105074
+SUCCESS		x = -3 chi^2 =  5.950845 p_value = 0.311031
+SUCCESS		x = -2 chi^2 = 11.594329 p_value = 0.040790
+SUCCESS		x = -1 chi^2 =  8.965695 p_value = 0.110440
+SUCCESS		x =  1 chi^2 =  5.209262 p_value = 0.390879
+SUCCESS		x =  2 chi^2 =  1.307477 p_value = 0.934160
+SUCCESS		x =  3 chi^2 = 10.984670 p_value = 0.051685
+SUCCESS		x =  4 chi^2 =  5.567411 p_value = 0.350611
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0122
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1231
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.515942 p_value = 0.259199
+SUCCESS		x = -3 chi^2 =  3.018579 p_value = 0.697121
+SUCCESS		x = -2 chi^2 =  3.066733 p_value = 0.689698
+SUCCESS		x = -1 chi^2 =  6.519090 p_value = 0.258931
+SUCCESS		x =  1 chi^2 =  3.047116 p_value = 0.692722
+SUCCESS		x =  2 chi^2 =  4.952021 p_value = 0.421764
+SUCCESS		x =  3 chi^2 =  4.684510 p_value = 0.455582
+SUCCESS		x =  4 chi^2 =  1.938101 p_value = 0.857642
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0238
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1068
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.759465 p_value = 0.979546
+SUCCESS		x = -3 chi^2 =  6.881978 p_value = 0.229567
+SUCCESS		x = -2 chi^2 =  5.813289 p_value = 0.324813
+SUCCESS		x = -1 chi^2 =  2.902622 p_value = 0.714996
+SUCCESS		x =  1 chi^2 =  5.704120 p_value = 0.336082
+SUCCESS		x =  2 chi^2 =  0.777500 p_value = 0.978446
+SUCCESS		x =  3 chi^2 =  6.755290 p_value = 0.239485
+SUCCESS		x =  4 chi^2 =  6.216951 p_value = 0.285677
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1141
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.919111 p_value = 0.314170
+SUCCESS		x = -3 chi^2 =  2.767508 p_value = 0.735776
+SUCCESS		x = -2 chi^2 =  1.192662 p_value = 0.945579
+SUCCESS		x = -1 chi^2 =  1.746713 p_value = 0.882963
+SUCCESS		x =  1 chi^2 = 10.116564 p_value = 0.071999
+SUCCESS		x =  2 chi^2 =  4.024616 p_value = 0.545877
+SUCCESS		x =  3 chi^2 =  9.155605 p_value = 0.103016
+SUCCESS		x =  4 chi^2 =  2.093854 p_value = 0.836012
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0738
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.303689 p_value = 0.199016
+SUCCESS		x = -3 chi^2 =  5.625431 p_value = 0.344388
+SUCCESS		x = -2 chi^2 =  5.631905 p_value = 0.343699
+SUCCESS		x = -1 chi^2 =  6.569106 p_value = 0.254708
+SUCCESS		x =  1 chi^2 =  3.951220 p_value = 0.556460
+SUCCESS		x =  2 chi^2 =  0.587373 p_value = 0.988574
+SUCCESS		x =  3 chi^2 =  5.069216 p_value = 0.407492
+SUCCESS		x =  4 chi^2 =  5.413420 p_value = 0.367533
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0777
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.812126 p_value = 0.576770
+SUCCESS		x = -3 chi^2 =  4.036491 p_value = 0.544174
+SUCCESS		x = -2 chi^2 =  4.238063 p_value = 0.515674
+SUCCESS		x = -1 chi^2 =  2.619048 p_value = 0.758469
+SUCCESS		x =  1 chi^2 =  5.669241 p_value = 0.339745
+SUCCESS		x =  2 chi^2 =  3.530117 p_value = 0.618835
+SUCCESS		x =  3 chi^2 =  3.395849 p_value = 0.639202
+SUCCESS		x =  4 chi^2 =  4.690169 p_value = 0.454849
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0222
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1279
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.308966 p_value = 0.379348
+SUCCESS		x = -3 chi^2 = 13.869484 p_value = 0.016460
+FAILURE		x = -2 chi^2 = 19.314926 p_value = 0.001679
+SUCCESS		x = -1 chi^2 =  4.978108 p_value = 0.418558
+SUCCESS		x =  1 chi^2 =  3.650508 p_value = 0.600746
+SUCCESS		x =  2 chi^2 =  1.086642 p_value = 0.955279
+SUCCESS		x =  3 chi^2 =  3.006030 p_value = 0.699056
+SUCCESS		x =  4 chi^2 =  2.548482 p_value = 0.769177
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0119
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0293
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0402
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1459
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.905177 p_value = 0.714602
+SUCCESS		x = -3 chi^2 =  4.658414 p_value = 0.458972
+SUCCESS		x = -2 chi^2 =  5.348421 p_value = 0.374853
+SUCCESS		x = -1 chi^2 =  1.877313 p_value = 0.865847
+SUCCESS		x =  1 chi^2 =  4.433859 p_value = 0.488781
+SUCCESS		x =  2 chi^2 =  6.107540 p_value = 0.295895
+SUCCESS		x =  3 chi^2 =  0.911815 p_value = 0.969360
+SUCCESS		x =  4 chi^2 =  2.597992 p_value = 0.761670
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 3328
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.277965 p_value = 0.809498
+SUCCESS		x = -3 chi^2 =  3.878548 p_value = 0.567031
+SUCCESS		x = -2 chi^2 =  4.366023 p_value = 0.498007
+SUCCESS		x = -1 chi^2 =  4.613582 p_value = 0.464832
+SUCCESS		x =  1 chi^2 =  5.498197 p_value = 0.358144
+SUCCESS		x =  2 chi^2 =  4.212711 p_value = 0.519215
+SUCCESS		x =  3 chi^2 =  1.247617 p_value = 0.940228
+SUCCESS		x =  4 chi^2 =  4.002034 p_value = 0.549123
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0107
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0359
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0049
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0884
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.951708 p_value = 0.966366
+SUCCESS		x = -3 chi^2 =  0.515884 p_value = 0.991530
+SUCCESS		x = -2 chi^2 =  1.288140 p_value = 0.936147
+SUCCESS		x = -1 chi^2 =  2.798643 p_value = 0.730995
+SUCCESS		x =  1 chi^2 = 12.812217 p_value = 0.025204
+SUCCESS		x =  2 chi^2 = 13.421317 p_value = 0.019735
+SUCCESS		x =  3 chi^2 = 13.175211 p_value = 0.021791
+SUCCESS		x =  4 chi^2 = 11.021339 p_value = 0.050959
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2000
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.298091 p_value = 0.654134
+SUCCESS		x = -3 chi^2 =  2.823016 p_value = 0.727249
+SUCCESS		x = -2 chi^2 =  1.348840 p_value = 0.929827
+SUCCESS		x = -1 chi^2 =  6.680000 p_value = 0.245547
+SUCCESS		x =  1 chi^2 =  4.476000 p_value = 0.483101
+SUCCESS		x =  2 chi^2 =  5.489284 p_value = 0.359122
+SUCCESS		x =  3 chi^2 =  1.974040 p_value = 0.852725
+SUCCESS		x =  4 chi^2 =  2.817931 p_value = 0.728031
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0826
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 12.352156 p_value = 0.030268
+SUCCESS		x = -3 chi^2 =  0.534268 p_value = 0.990815
+SUCCESS		x = -2 chi^2 =  5.723971 p_value = 0.334011
+SUCCESS		x = -1 chi^2 =  5.818402 p_value = 0.324292
+SUCCESS		x =  1 chi^2 =  1.605327 p_value = 0.900604
+SUCCESS		x =  2 chi^2 =  3.512391 p_value = 0.621514
+SUCCESS		x =  3 chi^2 =  2.600569 p_value = 0.761279
+SUCCESS		x =  4 chi^2 =  2.413278 p_value = 0.789495
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0053
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2105
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.607203 p_value = 0.465669
+SUCCESS		x = -3 chi^2 =  2.886594 p_value = 0.717464
+SUCCESS		x = -2 chi^2 =  2.709850 p_value = 0.744611
+SUCCESS		x = -1 chi^2 =  6.500238 p_value = 0.260538
+SUCCESS		x =  1 chi^2 =  5.887411 p_value = 0.317329
+SUCCESS		x =  2 chi^2 =  2.129292 p_value = 0.830981
+SUCCESS		x =  3 chi^2 =  5.391482 p_value = 0.369992
+SUCCESS		x =  4 chi^2 =  2.399249 p_value = 0.791586
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1240
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.798439 p_value = 0.977133
+SUCCESS		x = -3 chi^2 =  4.152560 p_value = 0.527667
+SUCCESS		x = -2 chi^2 =  2.046953 p_value = 0.842611
+SUCCESS		x = -1 chi^2 =  9.743548 p_value = 0.082836
+SUCCESS		x =  1 chi^2 =  4.643548 p_value = 0.460910
+SUCCESS		x =  2 chi^2 =  0.718757 p_value = 0.981923
+SUCCESS		x =  3 chi^2 =  0.860395 p_value = 0.973022
+SUCCESS		x =  4 chi^2 =  3.990636 p_value = 0.550765
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0052
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0858
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.859630 p_value = 0.721616
+SUCCESS		x = -3 chi^2 =  0.910277 p_value = 0.969473
+SUCCESS		x = -2 chi^2 =  2.728999 p_value = 0.741680
+SUCCESS		x = -1 chi^2 =  1.941725 p_value = 0.857148
+SUCCESS		x =  1 chi^2 =  1.233100 p_value = 0.941663
+SUCCESS		x =  2 chi^2 =  2.995137 p_value = 0.700736
+SUCCESS		x =  3 chi^2 =  9.048056 p_value = 0.107163
+SUCCESS		x =  4 chi^2 =  3.237763 p_value = 0.663383
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0543
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.515263 p_value = 0.621079
+SUCCESS		x = -3 chi^2 =  6.344725 p_value = 0.274106
+SUCCESS		x = -2 chi^2 =  3.134188 p_value = 0.679307
+SUCCESS		x = -1 chi^2 =  5.987109 p_value = 0.307475
+SUCCESS		x =  1 chi^2 =  3.987109 p_value = 0.551273
+SUCCESS		x =  2 chi^2 =  4.926608 p_value = 0.424903
+SUCCESS		x =  3 chi^2 =  3.707200 p_value = 0.592293
+SUCCESS		x =  4 chi^2 =  7.484487 p_value = 0.187029
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0922
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.966738 p_value = 0.853728
+SUCCESS		x = -3 chi^2 =  2.492141 p_value = 0.777678
+SUCCESS		x = -2 chi^2 =  3.567017 p_value = 0.613272
+SUCCESS		x = -1 chi^2 =  4.492408 p_value = 0.480900
+SUCCESS		x =  1 chi^2 =  3.620390 p_value = 0.605254
+SUCCESS		x =  2 chi^2 =  4.877373 p_value = 0.431028
+SUCCESS		x =  3 chi^2 =  5.214397 p_value = 0.390279
+SUCCESS		x =  4 chi^2 =  3.712580 p_value = 0.591493
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0748
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.506643 p_value = 0.991878
+SUCCESS		x = -3 chi^2 =  3.984505 p_value = 0.551649
+SUCCESS		x = -2 chi^2 =  1.659140 p_value = 0.894007
+SUCCESS		x = -1 chi^2 =  3.165775 p_value = 0.674446
+SUCCESS		x =  1 chi^2 =  0.331551 p_value = 0.997007
+SUCCESS		x =  2 chi^2 =  2.331023 p_value = 0.801700
+SUCCESS		x =  3 chi^2 =  2.777767 p_value = 0.734201
+SUCCESS		x =  4 chi^2 =  2.401695 p_value = 0.791222
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0011
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0246
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0525
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.529314 p_value = 0.354742
+SUCCESS		x = -3 chi^2 = 11.210834 p_value = 0.047356
+SUCCESS		x = -2 chi^2 =  1.941611 p_value = 0.857164
+SUCCESS		x = -1 chi^2 =  3.579048 p_value = 0.611462
+SUCCESS		x =  1 chi^2 =  3.468571 p_value = 0.628148
+SUCCESS		x =  2 chi^2 =  3.092934 p_value = 0.685661
+SUCCESS		x =  3 chi^2 =  9.374601 p_value = 0.095024
+SUCCESS		x =  4 chi^2 =  4.089260 p_value = 0.536638
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0020
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0840
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.379413 p_value = 0.496178
+SUCCESS		x = -3 chi^2 =  3.960229 p_value = 0.555156
+FAILURE		x = -2 chi^2 = 15.611287 p_value = 0.008046
+FAILURE		x = -1 chi^2 = 17.076190 p_value = 0.004358
+SUCCESS		x =  1 chi^2 =  9.652381 p_value = 0.085706
+SUCCESS		x =  2 chi^2 = 12.701646 p_value = 0.026341
+SUCCESS		x =  3 chi^2 =  8.035189 p_value = 0.154307
+SUCCESS		x =  4 chi^2 =  3.946483 p_value = 0.557147
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0073
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1960
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.132079 p_value = 0.149105
+SUCCESS		x = -3 chi^2 =  4.218878 p_value = 0.518352
+SUCCESS		x = -2 chi^2 =  7.678307 p_value = 0.174879
+SUCCESS		x = -1 chi^2 =  6.983673 p_value = 0.221857
+SUCCESS		x =  1 chi^2 =  6.185714 p_value = 0.288565
+SUCCESS		x =  2 chi^2 =  2.414588 p_value = 0.789300
+SUCCESS		x =  3 chi^2 =  1.397693 p_value = 0.924565
+SUCCESS		x =  4 chi^2 =  2.916715 p_value = 0.712824
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0967
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.739197 p_value = 0.448531
+SUCCESS		x = -3 chi^2 =  7.946505 p_value = 0.159209
+FAILURE		x = -2 chi^2 = 16.687924 p_value = 0.005131
+SUCCESS		x = -1 chi^2 =  0.758014 p_value = 0.979634
+SUCCESS		x =  1 chi^2 =  4.503619 p_value = 0.479399
+SUCCESS		x =  2 chi^2 =  2.473260 p_value = 0.780517
+SUCCESS		x =  3 chi^2 = 10.462966 p_value = 0.063131
+SUCCESS		x =  4 chi^2 =  8.306518 p_value = 0.140132
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0570
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.227357 p_value = 0.388768
+SUCCESS		x = -3 chi^2 =  2.667032 p_value = 0.751156
+SUCCESS		x = -2 chi^2 =  1.112237 p_value = 0.953015
+SUCCESS		x = -1 chi^2 =  5.154386 p_value = 0.397331
+SUCCESS		x =  1 chi^2 =  5.470175 p_value = 0.361227
+SUCCESS		x =  2 chi^2 =  8.038986 p_value = 0.154100
+SUCCESS		x =  3 chi^2 =  4.724952 p_value = 0.450361
+SUCCESS		x =  4 chi^2 =  1.585956 p_value = 0.902942
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1021
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.458643 p_value = 0.132705
+SUCCESS		x = -3 chi^2 = 10.883399 p_value = 0.053741
+SUCCESS		x = -2 chi^2 =  7.741660 p_value = 0.171060
+SUCCESS		x = -1 chi^2 = 11.912831 p_value = 0.036002
+SUCCESS		x =  1 chi^2 = 12.000979 p_value = 0.034774
+SUCCESS		x =  2 chi^2 =  5.899457 p_value = 0.316125
+SUCCESS		x =  3 chi^2 =  6.239914 p_value = 0.283569
+SUCCESS		x =  4 chi^2 =  2.973263 p_value = 0.704108
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0335
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0868
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.493068 p_value = 0.913868
+SUCCESS		x = -3 chi^2 =  1.344413 p_value = 0.930296
+SUCCESS		x = -2 chi^2 =  5.534448 p_value = 0.354183
+SUCCESS		x = -1 chi^2 =  5.138249 p_value = 0.399242
+SUCCESS		x =  1 chi^2 =  8.930876 p_value = 0.111853
+SUCCESS		x =  2 chi^2 =  3.679126 p_value = 0.596473
+SUCCESS		x =  3 chi^2 =  7.056103 p_value = 0.216501
+SUCCESS		x =  4 chi^2 =  6.680941 p_value = 0.245471
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1061
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.599376 p_value = 0.347172
+SUCCESS		x = -3 chi^2 = 12.767655 p_value = 0.025656
+SUCCESS		x = -2 chi^2 = 14.145926 p_value = 0.014709
+SUCCESS		x = -1 chi^2 =  8.362865 p_value = 0.137339
+SUCCESS		x =  1 chi^2 =  4.572102 p_value = 0.470295
+SUCCESS		x =  2 chi^2 =  8.211622 p_value = 0.144952
+SUCCESS		x =  3 chi^2 =  6.460735 p_value = 0.263931
+SUCCESS		x =  4 chi^2 =  4.958461 p_value = 0.420971
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0774
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.449044 p_value = 0.486730
+SUCCESS		x = -3 chi^2 =  4.077569 p_value = 0.538303
+SUCCESS		x = -2 chi^2 =  4.587042 p_value = 0.468323
+SUCCESS		x = -1 chi^2 =  6.948320 p_value = 0.224512
+SUCCESS		x =  1 chi^2 =  4.839793 p_value = 0.435743
+SUCCESS		x =  2 chi^2 =  4.331515 p_value = 0.502737
+SUCCESS		x =  3 chi^2 =  4.189160 p_value = 0.522516
+SUCCESS		x =  4 chi^2 =  1.370809 p_value = 0.927480
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1467
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.690374 p_value = 0.174146
+SUCCESS		x = -3 chi^2 =  2.186546 p_value = 0.822777
+SUCCESS		x = -2 chi^2 =  4.664453 p_value = 0.458186
+SUCCESS		x = -1 chi^2 =  4.460123 p_value = 0.485237
+SUCCESS		x =  1 chi^2 =  1.055896 p_value = 0.957933
+SUCCESS		x =  2 chi^2 =  2.039865 p_value = 0.843602
+SUCCESS		x =  3 chi^2 =  6.551385 p_value = 0.256198
+SUCCESS		x =  4 chi^2 =  1.448851 p_value = 0.918896
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0213
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0744
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.183785 p_value = 0.288744
+SUCCESS		x = -3 chi^2 =  7.239019 p_value = 0.203462
+SUCCESS		x = -2 chi^2 = 11.174300 p_value = 0.048032
+SUCCESS		x = -1 chi^2 = 11.489247 p_value = 0.042498
+SUCCESS		x =  1 chi^2 =  2.451613 p_value = 0.783764
+SUCCESS		x =  2 chi^2 =  7.914775 p_value = 0.160996
+SUCCESS		x =  3 chi^2 =  2.790258 p_value = 0.732283
+SUCCESS		x =  4 chi^2 =  5.890946 p_value = 0.316975
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1416
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.011631 p_value = 0.155596
+SUCCESS		x = -3 chi^2 =  3.456786 p_value = 0.629936
+SUCCESS		x = -2 chi^2 =  6.230174 p_value = 0.284462
+SUCCESS		x = -1 chi^2 =  4.580508 p_value = 0.469184
+SUCCESS		x =  1 chi^2 =  1.809322 p_value = 0.874849
+SUCCESS		x =  2 chi^2 =  4.277290 p_value = 0.510222
+SUCCESS		x =  3 chi^2 =  2.700671 p_value = 0.746016
+SUCCESS		x =  4 chi^2 =  3.745254 p_value = 0.586644
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1518
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 11.834093 p_value = 0.037133
+SUCCESS		x = -3 chi^2 =  2.907200 p_value = 0.714290
+SUCCESS		x = -2 chi^2 =  2.088355 p_value = 0.836789
+SUCCESS		x = -1 chi^2 =  2.690382 p_value = 0.747589
+SUCCESS		x =  1 chi^2 =  1.878788 p_value = 0.865650
+SUCCESS		x =  2 chi^2 =  3.035020 p_value = 0.694587
+SUCCESS		x =  3 chi^2 =  1.588800 p_value = 0.902600
+SUCCESS		x =  4 chi^2 =  3.101980 p_value = 0.684267
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0731
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.581193 p_value = 0.253696
+SUCCESS		x = -3 chi^2 =  9.096162 p_value = 0.105290
+SUCCESS		x = -2 chi^2 =  2.793856 p_value = 0.731730
+SUCCESS		x = -1 chi^2 =  3.853625 p_value = 0.570677
+SUCCESS		x =  1 chi^2 =  2.701778 p_value = 0.745846
+SUCCESS		x =  2 chi^2 =  7.386854 p_value = 0.193422
+SUCCESS		x =  3 chi^2 =  8.827625 p_value = 0.116140
+SUCCESS		x =  4 chi^2 =  3.433753 p_value = 0.633434
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0414
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0437
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0557
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.575268 p_value = 0.469876
+SUCCESS		x = -3 chi^2 =  2.033163 p_value = 0.844537
+SUCCESS		x = -2 chi^2 =  2.102334 p_value = 0.834812
+SUCCESS		x = -1 chi^2 =  1.667864 p_value = 0.892923
+SUCCESS		x =  1 chi^2 =  3.373429 p_value = 0.642620
+SUCCESS		x =  2 chi^2 =  4.637609 p_value = 0.461686
+SUCCESS		x =  3 chi^2 =  7.787114 p_value = 0.168365
+SUCCESS		x =  4 chi^2 =  3.966258 p_value = 0.554284
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0707
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.626218 p_value = 0.178074
+SUCCESS		x = -3 chi^2 =  4.746240 p_value = 0.447627
+SUCCESS		x = -2 chi^2 =  0.980512 p_value = 0.964122
+SUCCESS		x = -1 chi^2 =  3.862801 p_value = 0.569334
+SUCCESS		x =  1 chi^2 =  6.734088 p_value = 0.241179
+SUCCESS		x =  2 chi^2 =  6.423298 p_value = 0.267180
+SUCCESS		x =  3 chi^2 =  3.695346 p_value = 0.594057
+SUCCESS		x =  4 chi^2 =  2.299890 p_value = 0.806283
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0742
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.431315 p_value = 0.920857
+SUCCESS		x = -3 chi^2 =  6.525701 p_value = 0.258370
+SUCCESS		x = -2 chi^2 =  1.965925 p_value = 0.853840
+SUCCESS		x = -1 chi^2 =  1.312668 p_value = 0.933623
+SUCCESS		x =  1 chi^2 =  7.274933 p_value = 0.200983
+SUCCESS		x =  2 chi^2 =  7.488736 p_value = 0.186755
+SUCCESS		x =  3 chi^2 =  7.962234 p_value = 0.158329
+SUCCESS		x =  4 chi^2 =  6.711249 p_value = 0.243016
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1532
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.388571 p_value = 0.925559
+SUCCESS		x = -3 chi^2 =  4.341633 p_value = 0.501348
+SUCCESS		x = -2 chi^2 =  9.242175 p_value = 0.099786
+SUCCESS		x = -1 chi^2 =  6.605744 p_value = 0.251651
+SUCCESS		x =  1 chi^2 =  1.605744 p_value = 0.900554
+SUCCESS		x =  2 chi^2 =  7.573059 p_value = 0.181388
+SUCCESS		x =  3 chi^2 =  9.146966 p_value = 0.103344
+SUCCESS		x =  4 chi^2 =  2.758890 p_value = 0.737098
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1505
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.004206 p_value = 0.962226
+SUCCESS		x = -3 chi^2 =  2.557407 p_value = 0.767826
+SUCCESS		x = -2 chi^2 =  4.691645 p_value = 0.454658
+SUCCESS		x = -1 chi^2 =  6.132226 p_value = 0.293565
+SUCCESS		x =  1 chi^2 =  5.671096 p_value = 0.339549
+SUCCESS		x =  2 chi^2 =  6.050999 p_value = 0.301288
+SUCCESS		x =  3 chi^2 =  7.082892 p_value = 0.214548
+SUCCESS		x =  4 chi^2 = 11.982239 p_value = 0.035032
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1952
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 11.815171 p_value = 0.037410
+SUCCESS		x = -3 chi^2 = 11.043626 p_value = 0.050522
+SUCCESS		x = -2 chi^2 =  5.311779 p_value = 0.379026
+SUCCESS		x = -1 chi^2 =  4.257172 p_value = 0.513014
+SUCCESS		x =  1 chi^2 =  0.689549 p_value = 0.983537
+SUCCESS		x =  2 chi^2 =  1.119485 p_value = 0.952365
+SUCCESS		x =  3 chi^2 =  3.893185 p_value = 0.564895
+SUCCESS		x =  4 chi^2 =  3.630482 p_value = 0.603742
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0883
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 13.658476 p_value = 0.017931
+SUCCESS		x = -3 chi^2 =  4.269280 p_value = 0.511333
+SUCCESS		x = -2 chi^2 =  1.091104 p_value = 0.954888
+SUCCESS		x = -1 chi^2 =  6.667044 p_value = 0.246603
+SUCCESS		x =  1 chi^2 =  4.644394 p_value = 0.460799
+SUCCESS		x =  2 chi^2 =  8.730772 p_value = 0.120297
+SUCCESS		x =  3 chi^2 =  8.752980 p_value = 0.119332
+SUCCESS		x =  4 chi^2 =  2.407011 p_value = 0.790430
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0558
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.481783 p_value = 0.262119
+SUCCESS		x = -3 chi^2 =  1.943931 p_value = 0.856848
+SUCCESS		x = -2 chi^2 =  3.995487 p_value = 0.550066
+SUCCESS		x = -1 chi^2 =  5.505376 p_value = 0.357357
+SUCCESS		x =  1 chi^2 =  4.731183 p_value = 0.449560
+SUCCESS		x =  2 chi^2 =  8.743927 p_value = 0.119724
+SUCCESS		x =  3 chi^2 =  6.429918 p_value = 0.266603
+SUCCESS		x =  4 chi^2 =  1.176496 p_value = 0.947112
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2635
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.415091 p_value = 0.367346
+SUCCESS		x = -3 chi^2 =  3.392064 p_value = 0.639779
+SUCCESS		x = -2 chi^2 =  1.698630 p_value = 0.889072
+SUCCESS		x = -1 chi^2 =  2.946110 p_value = 0.708294
+SUCCESS		x =  1 chi^2 =  5.501708 p_value = 0.357759
+SUCCESS		x =  2 chi^2 =  4.013526 p_value = 0.547470
+SUCCESS		x =  3 chi^2 =  8.198837 p_value = 0.145612
+SUCCESS		x =  4 chi^2 =  3.513831 p_value = 0.621296
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1316
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.361938 p_value = 0.928431
+SUCCESS		x = -3 chi^2 =  5.915594 p_value = 0.314519
+SUCCESS		x = -2 chi^2 = 13.094938 p_value = 0.022505
+SUCCESS		x = -1 chi^2 =  6.641337 p_value = 0.248710
+SUCCESS		x =  1 chi^2 =  2.258359 p_value = 0.812363
+SUCCESS		x =  2 chi^2 =  4.619310 p_value = 0.464081
+SUCCESS		x =  3 chi^2 =  2.137410 p_value = 0.829824
+SUCCESS		x =  4 chi^2 =  2.338511 p_value = 0.800594
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0142
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0753
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.378283 p_value = 0.926674
+SUCCESS		x = -3 chi^2 =  6.152306 p_value = 0.291680
+SUCCESS		x = -2 chi^2 =  3.940108 p_value = 0.558071
+SUCCESS		x = -1 chi^2 =  1.626826 p_value = 0.897986
+SUCCESS		x =  1 chi^2 =  4.742364 p_value = 0.448124
+SUCCESS		x =  2 chi^2 =  4.153575 p_value = 0.527524
+SUCCESS		x =  3 chi^2 =  5.723710 p_value = 0.334038
+SUCCESS		x =  4 chi^2 =  4.138762 p_value = 0.529616
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0014
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0947
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.061625 p_value = 0.408406
+SUCCESS		x = -3 chi^2 =  4.843497 p_value = 0.435277
+SUCCESS		x = -2 chi^2 =  2.937346 p_value = 0.709645
+SUCCESS		x = -1 chi^2 =  4.419219 p_value = 0.490764
+SUCCESS		x =  1 chi^2 = 13.359029 p_value = 0.020237
+SUCCESS		x =  2 chi^2 =  9.545556 p_value = 0.089185
+SUCCESS		x =  3 chi^2 =  5.442722 p_value = 0.364268
+SUCCESS		x =  4 chi^2 =  5.529969 p_value = 0.354671
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1265
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.467432 p_value = 0.628321
+SUCCESS		x = -3 chi^2 =  0.614520 p_value = 0.987329
+SUCCESS		x = -2 chi^2 =  6.596701 p_value = 0.252403
+SUCCESS		x = -1 chi^2 =  7.153360 p_value = 0.209482
+SUCCESS		x =  1 chi^2 =  6.873518 p_value = 0.230218
+SUCCESS		x =  2 chi^2 = 10.103538 p_value = 0.072354
+SUCCESS		x =  3 chi^2 =  4.886642 p_value = 0.429871
+SUCCESS		x =  4 chi^2 =  6.078308 p_value = 0.298674
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2044
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.487669 p_value = 0.778351
+SUCCESS		x = -3 chi^2 =  4.413479 p_value = 0.491542
+SUCCESS		x = -2 chi^2 =  1.734097 p_value = 0.884576
+SUCCESS		x = -1 chi^2 =  6.524462 p_value = 0.258475
+SUCCESS		x =  1 chi^2 =  7.988258 p_value = 0.156884
+SUCCESS		x =  2 chi^2 =  3.490131 p_value = 0.624882
+SUCCESS		x =  3 chi^2 =  1.308420 p_value = 0.934063
+SUCCESS		x =  4 chi^2 =  2.759251 p_value = 0.737042
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0825
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.952558 p_value = 0.421697
+SUCCESS		x = -3 chi^2 = 13.886156 p_value = 0.016349
+SUCCESS		x = -2 chi^2 =  9.292795 p_value = 0.097940
+SUCCESS		x = -1 chi^2 =  2.299394 p_value = 0.806356
+SUCCESS		x =  1 chi^2 =  2.549091 p_value = 0.769084
+SUCCESS		x =  2 chi^2 =  3.986996 p_value = 0.551290
+SUCCESS		x =  3 chi^2 =  1.603450 p_value = 0.900832
+SUCCESS		x =  4 chi^2 =  3.045086 p_value = 0.693035
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0319
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0047
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1510
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.544008 p_value = 0.990423
+SUCCESS		x = -3 chi^2 =  8.586229 p_value = 0.126750
+SUCCESS		x = -2 chi^2 =  2.472210 p_value = 0.780674
+SUCCESS		x = -1 chi^2 = 11.454305 p_value = 0.043080
+SUCCESS		x =  1 chi^2 =  9.218543 p_value = 0.100658
+SUCCESS		x =  2 chi^2 = 10.933628 p_value = 0.052712
+SUCCESS		x =  3 chi^2 =  5.690463 p_value = 0.337512
+SUCCESS		x =  4 chi^2 =  3.448328 p_value = 0.631220
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0022
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0840
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.951925 p_value = 0.158905
+SUCCESS		x = -3 chi^2 =  2.191771 p_value = 0.822024
+SUCCESS		x = -2 chi^2 =  3.164433 p_value = 0.674652
+SUCCESS		x = -1 chi^2 =  5.835714 p_value = 0.322534
+SUCCESS		x =  1 chi^2 =  2.130952 p_value = 0.830745
+SUCCESS		x =  2 chi^2 =  6.575661 p_value = 0.254159
+SUCCESS		x =  3 chi^2 =  3.715200 p_value = 0.591104
+SUCCESS		x =  4 chi^2 =  5.529823 p_value = 0.354687
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0100
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1214
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.590902 p_value = 0.762747
+SUCCESS		x = -3 chi^2 =  6.690064 p_value = 0.244730
+SUCCESS		x = -2 chi^2 = 10.000163 p_value = 0.075231
+SUCCESS		x = -1 chi^2 =  3.690280 p_value = 0.594811
+SUCCESS		x =  1 chi^2 =  6.171334 p_value = 0.289903
+SUCCESS		x =  2 chi^2 =  7.784530 p_value = 0.168517
+SUCCESS		x =  3 chi^2 =  3.620080 p_value = 0.605301
+SUCCESS		x =  4 chi^2 =  1.600386 p_value = 0.901203
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0952
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.029407 p_value = 0.845061
+SUCCESS		x = -3 chi^2 =  5.527455 p_value = 0.354945
+SUCCESS		x = -2 chi^2 =  1.227254 p_value = 0.942236
+SUCCESS		x = -1 chi^2 =  3.600840 p_value = 0.608187
+SUCCESS		x =  1 chi^2 =  2.752101 p_value = 0.738139
+SUCCESS		x =  2 chi^2 =  5.743905 p_value = 0.331941
+SUCCESS		x =  3 chi^2 =  0.672528 p_value = 0.984442
+SUCCESS		x =  4 chi^2 =  4.117189 p_value = 0.532670
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1083
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.171308 p_value = 0.824969
+SUCCESS		x = -3 chi^2 =  3.656035 p_value = 0.599920
+SUCCESS		x = -2 chi^2 =  3.861325 p_value = 0.569550
+SUCCESS		x = -1 chi^2 =  2.796861 p_value = 0.731269
+SUCCESS		x =  1 chi^2 =  2.314866 p_value = 0.804081
+SUCCESS		x =  2 chi^2 =  6.610889 p_value = 0.251224
+SUCCESS		x =  3 chi^2 =  2.747865 p_value = 0.738789
+SUCCESS		x =  4 chi^2 =  2.881483 p_value = 0.718252
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0592
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.384311 p_value = 0.926022
+SUCCESS		x = -3 chi^2 =  6.656584 p_value = 0.247459
+SUCCESS		x = -2 chi^2 =  3.689273 p_value = 0.594961
+SUCCESS		x = -1 chi^2 =  7.425676 p_value = 0.190858
+SUCCESS		x =  1 chi^2 =  5.195946 p_value = 0.392438
+SUCCESS		x =  2 chi^2 =  1.680013 p_value = 0.891408
+SUCCESS		x =  3 chi^2 =  1.101119 p_value = 0.954005
+SUCCESS		x =  4 chi^2 =  3.567973 p_value = 0.613128
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0763
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.542095 p_value = 0.183343
+SUCCESS		x = -3 chi^2 =  9.121571 p_value = 0.104312
+FAILURE		x = -2 chi^2 = 15.309661 p_value = 0.009118
+SUCCESS		x = -1 chi^2 = 10.779817 p_value = 0.055925
+SUCCESS		x =  1 chi^2 =  9.933159 p_value = 0.077151
+SUCCESS		x =  2 chi^2 =  3.261508 p_value = 0.659740
+SUCCESS		x =  3 chi^2 =  5.147510 p_value = 0.398145
+SUCCESS		x =  4 chi^2 =  2.774728 p_value = 0.734668
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0806
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.042568 p_value = 0.693423
+SUCCESS		x = -3 chi^2 =  3.904131 p_value = 0.563300
+SUCCESS		x = -2 chi^2 =  5.166314 p_value = 0.395922
+SUCCESS		x = -1 chi^2 =  2.962779 p_value = 0.705724
+SUCCESS		x =  1 chi^2 =  2.411911 p_value = 0.789699
+SUCCESS		x =  2 chi^2 =  6.230922 p_value = 0.284393
+SUCCESS		x =  3 chi^2 =  4.232925 p_value = 0.516391
+SUCCESS		x =  4 chi^2 =  5.940463 p_value = 0.312055
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1620
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.840079 p_value = 0.322092
+SUCCESS		x = -3 chi^2 =  4.067372 p_value = 0.539757
+SUCCESS		x = -2 chi^2 =  8.871818 p_value = 0.114287
+SUCCESS		x = -1 chi^2 =  5.903704 p_value = 0.315702
+SUCCESS		x =  1 chi^2 =  9.762963 p_value = 0.082237
+SUCCESS		x =  2 chi^2 =  9.267612 p_value = 0.098854
+SUCCESS		x =  3 chi^2 =  7.304942 p_value = 0.198931
+SUCCESS		x =  4 chi^2 =  2.377736 p_value = 0.794785
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0570
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.672917 p_value = 0.597399
+SUCCESS		x = -3 chi^2 =  1.777246 p_value = 0.879028
+SUCCESS		x = -2 chi^2 =  2.929521 p_value = 0.710851
+SUCCESS		x = -1 chi^2 =  6.315789 p_value = 0.276692
+SUCCESS		x =  1 chi^2 =  3.838596 p_value = 0.572880
+SUCCESS		x =  2 chi^2 =  3.943860 p_value = 0.557527
+SUCCESS		x =  3 chi^2 = 12.628783 p_value = 0.027117
+SUCCESS		x =  4 chi^2 =  5.240357 p_value = 0.387256
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0786
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.432223 p_value = 0.633667
+SUCCESS		x = -3 chi^2 =  1.778882 p_value = 0.878816
+SUCCESS		x = -2 chi^2 =  4.447837 p_value = 0.486893
+SUCCESS		x = -1 chi^2 =  3.737913 p_value = 0.587732
+SUCCESS		x =  1 chi^2 =  6.679389 p_value = 0.245597
+SUCCESS		x =  2 chi^2 =  2.389659 p_value = 0.793013
+SUCCESS		x =  3 chi^2 =  2.227713 p_value = 0.816823
+SUCCESS		x =  4 chi^2 =  5.781134 p_value = 0.328101
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0896
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.771271 p_value = 0.879801
+SUCCESS		x = -3 chi^2 = 10.620100 p_value = 0.059455
+SUCCESS		x = -2 chi^2 = 13.447090 p_value = 0.019531
+SUCCESS		x = -1 chi^2 =  5.044643 p_value = 0.410456
+SUCCESS		x =  1 chi^2 =  0.638393 p_value = 0.986178
+SUCCESS		x =  2 chi^2 =  4.053131 p_value = 0.541792
+SUCCESS		x =  3 chi^2 =  4.396311 p_value = 0.493875
+SUCCESS		x =  4 chi^2 =  4.775536 p_value = 0.443884
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0363
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0227
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1614
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.660175 p_value = 0.893878
+SUCCESS		x = -3 chi^2 =  4.148931 p_value = 0.528179
+SUCCESS		x = -2 chi^2 = 11.723071 p_value = 0.038786
+SUCCESS		x = -1 chi^2 =  2.485750 p_value = 0.778640
+SUCCESS		x =  1 chi^2 =  1.858736 p_value = 0.868326
+SUCCESS		x =  2 chi^2 =  3.556871 p_value = 0.614800
+SUCCESS		x =  3 chi^2 =  5.114760 p_value = 0.402036
+SUCCESS		x =  4 chi^2 =  3.440067 p_value = 0.632475
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0444
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0674
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.065110 p_value = 0.689948
+SUCCESS		x = -3 chi^2 =  3.604591 p_value = 0.607624
+SUCCESS		x = -2 chi^2 =  4.988314 p_value = 0.417308
+SUCCESS		x = -1 chi^2 =  2.548961 p_value = 0.769104
+SUCCESS		x =  1 chi^2 =  2.970326 p_value = 0.704561
+SUCCESS		x =  2 chi^2 =  2.813130 p_value = 0.728769
+SUCCESS		x =  3 chi^2 =  6.971599 p_value = 0.222761
+SUCCESS		x =  4 chi^2 =  3.897953 p_value = 0.564200
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0422
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0818
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.938898 p_value = 0.423383
+SUCCESS		x = -3 chi^2 = 11.960677 p_value = 0.035331
+SUCCESS		x = -2 chi^2 =  9.356757 p_value = 0.095653
+SUCCESS		x = -1 chi^2 =  9.953545 p_value = 0.076562
+SUCCESS		x =  1 chi^2 =  9.581907 p_value = 0.087986
+SUCCESS		x =  2 chi^2 =  0.936883 p_value = 0.967494
+SUCCESS		x =  3 chi^2 =  1.301262 p_value = 0.934802
+SUCCESS		x =  4 chi^2 =  6.576651 p_value = 0.254076
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0012
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1209
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.238299 p_value = 0.283717
+SUCCESS		x = -3 chi^2 =  6.563402 p_value = 0.255187
+SUCCESS		x = -2 chi^2 =  7.635522 p_value = 0.177500
+SUCCESS		x = -1 chi^2 =  5.954508 p_value = 0.310671
+SUCCESS		x =  1 chi^2 = 10.045492 p_value = 0.073956
+SUCCESS		x =  2 chi^2 =  4.588253 p_value = 0.468163
+SUCCESS		x =  3 chi^2 =  3.307168 p_value = 0.652744
+SUCCESS		x =  4 chi^2 =  9.516313 p_value = 0.090159
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1955
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.973736 p_value = 0.704035
+SUCCESS		x = -3 chi^2 =  1.811679 p_value = 0.874541
+SUCCESS		x = -2 chi^2 =  6.932317 p_value = 0.225723
+SUCCESS		x = -1 chi^2 =  9.780563 p_value = 0.081697
+SUCCESS		x =  1 chi^2 =  3.250639 p_value = 0.661407
+SUCCESS		x =  2 chi^2 =  3.442613 p_value = 0.632088
+SUCCESS		x =  3 chi^2 =  2.731069 p_value = 0.741363
+SUCCESS		x =  4 chi^2 =  3.107442 p_value = 0.683426
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2054
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.005050 p_value = 0.699207
+SUCCESS		x = -3 chi^2 =  2.847748 p_value = 0.723445
+SUCCESS		x = -2 chi^2 =  5.901355 p_value = 0.315936
+SUCCESS		x = -1 chi^2 =  5.508277 p_value = 0.357039
+SUCCESS		x =  1 chi^2 =  3.235638 p_value = 0.663709
+SUCCESS		x =  2 chi^2 = 10.674408 p_value = 0.058232
+SUCCESS		x =  3 chi^2 =  5.530228 p_value = 0.354643
+SUCCESS		x =  4 chi^2 =  3.443217 p_value = 0.631996
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2220
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.161372 p_value = 0.208913
+SUCCESS		x = -3 chi^2 =  3.794374 p_value = 0.579384
+SUCCESS		x = -2 chi^2 =  3.703793 p_value = 0.592800
+SUCCESS		x = -1 chi^2 =  2.785586 p_value = 0.733001
+SUCCESS		x =  1 chi^2 =  7.129730 p_value = 0.211170
+SUCCESS		x =  2 chi^2 =  6.102992 p_value = 0.296326
+SUCCESS		x =  3 chi^2 =  2.596761 p_value = 0.761857
+SUCCESS		x =  4 chi^2 =  7.516030 p_value = 0.185003
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1316
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.875941 p_value = 0.163207
+SUCCESS		x = -3 chi^2 =  7.120948 p_value = 0.211800
+SUCCESS		x = -2 chi^2 =  9.869901 p_value = 0.079007
+FAILURE		x = -1 chi^2 = 21.448328 p_value = 0.000666
+SUCCESS		x =  1 chi^2 =  4.709726 p_value = 0.452322
+SUCCESS		x =  2 chi^2 =  4.410822 p_value = 0.491903
+SUCCESS		x =  3 chi^2 =  3.906342 p_value = 0.562978
+SUCCESS		x =  4 chi^2 =  8.296617 p_value = 0.140628
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0673
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.096501 p_value = 0.835638
+SUCCESS		x = -3 chi^2 =  3.340955 p_value = 0.647578
+SUCCESS		x = -2 chi^2 = 12.616715 p_value = 0.027248
+SUCCESS		x = -1 chi^2 =  3.279346 p_value = 0.657005
+SUCCESS		x =  1 chi^2 =  3.020802 p_value = 0.696779
+SUCCESS		x =  2 chi^2 =  4.965843 p_value = 0.420063
+SUCCESS		x =  3 chi^2 =  0.998469 p_value = 0.962689
+SUCCESS		x =  4 chi^2 =  2.410070 p_value = 0.789974
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0170
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0488
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0035
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1169
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.394135 p_value = 0.924954
+SUCCESS		x = -3 chi^2 =  8.797524 p_value = 0.117418
+SUCCESS		x = -2 chi^2 =  3.025642 p_value = 0.696032
+SUCCESS		x = -1 chi^2 =  4.481608 p_value = 0.482348
+SUCCESS		x =  1 chi^2 =  3.200171 p_value = 0.669157
+SUCCESS		x =  2 chi^2 =  3.543210 p_value = 0.616860
+SUCCESS		x =  3 chi^2 =  7.852380 p_value = 0.164561
+SUCCESS		x =  4 chi^2 =  7.727647 p_value = 0.171898
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0305
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0718
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.960063 p_value = 0.076375
+SUCCESS		x = -3 chi^2 =  6.345257 p_value = 0.274058
+SUCCESS		x = -2 chi^2 = 12.446301 p_value = 0.029159
+SUCCESS		x = -1 chi^2 =  9.111421 p_value = 0.104702
+SUCCESS		x =  1 chi^2 =  5.311978 p_value = 0.379004
+SUCCESS		x =  2 chi^2 =  3.645380 p_value = 0.601513
+SUCCESS		x =  3 chi^2 =  2.922309 p_value = 0.711962
+SUCCESS		x =  4 chi^2 =  9.181126 p_value = 0.102054
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0473
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0257
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0110
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1350
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.728121 p_value = 0.083316
+SUCCESS		x = -3 chi^2 =  5.918571 p_value = 0.314223
+SUCCESS		x = -2 chi^2 =  4.335949 p_value = 0.502128
+SUCCESS		x = -1 chi^2 =  3.346667 p_value = 0.646705
+SUCCESS		x =  1 chi^2 =  1.921481 p_value = 0.859899
+SUCCESS		x =  2 chi^2 =  1.523292 p_value = 0.910366
+SUCCESS		x =  3 chi^2 =  2.021305 p_value = 0.846189
+SUCCESS		x =  4 chi^2 =  1.954964 p_value = 0.855341
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1606
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.208963 p_value = 0.519739
+SUCCESS		x = -3 chi^2 =  4.147650 p_value = 0.528360
+SUCCESS		x = -2 chi^2 =  1.199514 p_value = 0.944924
+SUCCESS		x = -1 chi^2 =  4.481943 p_value = 0.482303
+SUCCESS		x =  1 chi^2 =  1.298879 p_value = 0.935047
+SUCCESS		x =  2 chi^2 =  1.485479 p_value = 0.914739
+SUCCESS		x =  3 chi^2 =  5.929215 p_value = 0.313168
+SUCCESS		x =  4 chi^2 =  8.303596 p_value = 0.140279
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0565
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.397158 p_value = 0.924624
+SUCCESS		x = -3 chi^2 =  7.193048 p_value = 0.206674
+SUCCESS		x = -2 chi^2 =  6.299727 p_value = 0.278137
+SUCCESS		x = -1 chi^2 =  2.819469 p_value = 0.727794
+SUCCESS		x =  1 chi^2 =  9.123894 p_value = 0.104223
+SUCCESS		x =  2 chi^2 =  7.439200 p_value = 0.189971
+SUCCESS		x =  3 chi^2 =  6.375536 p_value = 0.271373
+SUCCESS		x =  4 chi^2 =  4.989077 p_value = 0.417215
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0325
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1188
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.161529 p_value = 0.826373
+SUCCESS		x = -3 chi^2 =  4.148695 p_value = 0.528212
+SUCCESS		x = -2 chi^2 =  2.873675 p_value = 0.719454
+SUCCESS		x = -1 chi^2 =  2.456229 p_value = 0.783072
+SUCCESS		x =  1 chi^2 =  1.968013 p_value = 0.853553
+SUCCESS		x =  2 chi^2 =  4.424783 p_value = 0.490010
+SUCCESS		x =  3 chi^2 =  5.239628 p_value = 0.387341
+SUCCESS		x =  4 chi^2 =  9.424213 p_value = 0.093294
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1739
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.798084 p_value = 0.731081
+SUCCESS		x = -3 chi^2 =  2.493382 p_value = 0.777491
+SUCCESS		x = -2 chi^2 =  2.259557 p_value = 0.812188
+SUCCESS		x = -1 chi^2 =  5.435883 p_value = 0.365028
+SUCCESS		x =  1 chi^2 =  0.866590 p_value = 0.972593
+SUCCESS		x =  2 chi^2 =  6.281395 p_value = 0.279793
+SUCCESS		x =  3 chi^2 =  5.351709 p_value = 0.374481
+SUCCESS		x =  4 chi^2 =  1.627499 p_value = 0.897904
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0791
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.805211 p_value = 0.577788
+SUCCESS		x = -3 chi^2 =  2.877886 p_value = 0.718805
+SUCCESS		x = -2 chi^2 =  4.026268 p_value = 0.545640
+SUCCESS		x = -1 chi^2 =  4.873578 p_value = 0.431503
+SUCCESS		x =  1 chi^2 =  0.299621 p_value = 0.997650
+SUCCESS		x =  2 chi^2 =  3.830235 p_value = 0.574108
+SUCCESS		x =  3 chi^2 =  5.119735 p_value = 0.401443
+SUCCESS		x =  4 chi^2 =  2.041766 p_value = 0.843336
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0769
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.544321 p_value = 0.353110
+SUCCESS		x = -3 chi^2 =  1.988683 p_value = 0.850709
+SUCCESS		x = -2 chi^2 =  4.747403 p_value = 0.447478
+SUCCESS		x = -1 chi^2 =  6.656697 p_value = 0.247449
+SUCCESS		x =  1 chi^2 =  6.903771 p_value = 0.227896
+SUCCESS		x =  2 chi^2 =  1.987622 p_value = 0.850855
+SUCCESS		x =  3 chi^2 =  1.046710 p_value = 0.958711
+SUCCESS		x =  4 chi^2 =  2.828539 p_value = 0.726400
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2517
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.548089 p_value = 0.473475
+SUCCESS		x = -3 chi^2 =  4.995171 p_value = 0.416470
+SUCCESS		x = -2 chi^2 =  9.482203 p_value = 0.091309
+SUCCESS		x = -1 chi^2 =  4.634485 p_value = 0.462094
+SUCCESS		x =  1 chi^2 =  3.397298 p_value = 0.638981
+SUCCESS		x =  2 chi^2 =  4.878741 p_value = 0.430858
+SUCCESS		x =  3 chi^2 =  3.915112 p_value = 0.561701
+SUCCESS		x =  4 chi^2 =  5.829164 p_value = 0.323199
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0550
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.166320 p_value = 0.208562
+FAILURE		x = -3 chi^2 = 15.721263 p_value = 0.007687
+SUCCESS		x = -2 chi^2 = 11.737194 p_value = 0.038572
+SUCCESS		x = -1 chi^2 =  6.858182 p_value = 0.231403
+SUCCESS		x =  1 chi^2 =  2.901818 p_value = 0.715119
+SUCCESS		x =  2 chi^2 =  2.883053 p_value = 0.718010
+SUCCESS		x =  3 chi^2 =  1.587008 p_value = 0.902816
+SUCCESS		x =  4 chi^2 =  3.405826 p_value = 0.637683
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0946
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.376534 p_value = 0.271285
+SUCCESS		x = -3 chi^2 =  2.876736 p_value = 0.718983
+SUCCESS		x = -2 chi^2 =  1.775638 p_value = 0.879236
+SUCCESS		x = -1 chi^2 =  3.120507 p_value = 0.681413
+SUCCESS		x =  1 chi^2 =  5.784355 p_value = 0.327771
+SUCCESS		x =  2 chi^2 =  4.325947 p_value = 0.503503
+SUCCESS		x =  3 chi^2 =  9.456034 p_value = 0.092200
+SUCCESS		x =  4 chi^2 =  1.251031 p_value = 0.939889
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0811
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.695150 p_value = 0.084348
+SUCCESS		x = -3 chi^2 =  2.931810 p_value = 0.710498
+SUCCESS		x = -2 chi^2 =  5.772343 p_value = 0.329005
+SUCCESS		x = -1 chi^2 =  1.537608 p_value = 0.908689
+SUCCESS		x =  1 chi^2 =  3.177559 p_value = 0.672633
+SUCCESS		x =  2 chi^2 =  2.329497 p_value = 0.801925
+SUCCESS		x =  3 chi^2 =  6.198390 p_value = 0.287391
+SUCCESS		x =  4 chi^2 =  3.610550 p_value = 0.606730
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0153
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0115
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0331
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0221
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0749
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.846275 p_value = 0.869981
+SUCCESS		x = -3 chi^2 =  1.981264 p_value = 0.851731
+SUCCESS		x = -2 chi^2 =  3.155335 p_value = 0.676052
+SUCCESS		x = -1 chi^2 =  4.375167 p_value = 0.496757
+SUCCESS		x =  1 chi^2 =  5.531375 p_value = 0.354518
+SUCCESS		x =  2 chi^2 =  8.092288 p_value = 0.151222
+SUCCESS		x =  3 chi^2 =  2.021701 p_value = 0.846134
+SUCCESS		x =  4 chi^2 =  7.973228 p_value = 0.157717
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1570
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.765570 p_value = 0.169638
+SUCCESS		x = -3 chi^2 =  2.430997 p_value = 0.786849
+SUCCESS		x = -2 chi^2 =  0.440418 p_value = 0.994143
+SUCCESS		x = -1 chi^2 =  2.299363 p_value = 0.806360
+SUCCESS		x =  1 chi^2 =  3.749045 p_value = 0.586083
+SUCCESS		x =  2 chi^2 =  3.739687 p_value = 0.587469
+SUCCESS		x =  3 chi^2 =  3.003390 p_value = 0.699463
+SUCCESS		x =  4 chi^2 =  3.108623 p_value = 0.683244
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0355
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1247
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 12.079187 p_value = 0.033719
+SUCCESS		x = -3 chi^2 =  9.057264 p_value = 0.106802
+SUCCESS		x = -2 chi^2 =  7.584098 p_value = 0.180695
+SUCCESS		x = -1 chi^2 =  3.346431 p_value = 0.646741
+SUCCESS		x =  1 chi^2 =  2.125902 p_value = 0.831464
+SUCCESS		x =  2 chi^2 =  6.689863 p_value = 0.244746
+SUCCESS		x =  3 chi^2 =  0.890574 p_value = 0.970900
+SUCCESS		x =  4 chi^2 =  2.484661 p_value = 0.778803
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1065
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.494574 p_value = 0.261022
+SUCCESS		x = -3 chi^2 =  6.455054 p_value = 0.264422
+SUCCESS		x = -2 chi^2 =  2.671199 p_value = 0.750520
+SUCCESS		x = -1 chi^2 =  3.146479 p_value = 0.677415
+SUCCESS		x =  1 chi^2 = 11.336150 p_value = 0.045108
+SUCCESS		x =  2 chi^2 =  9.551904 p_value = 0.088974
+SUCCESS		x =  3 chi^2 =  3.967130 p_value = 0.554158
+FAILURE		x =  4 chi^2 = 15.755867 p_value = 0.007577
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0647
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.097369 p_value = 0.684977
+SUCCESS		x = -3 chi^2 =  3.631379 p_value = 0.603608
+SUCCESS		x = -2 chi^2 =  5.048162 p_value = 0.410031
+SUCCESS		x = -1 chi^2 =  8.678516 p_value = 0.122595
+FAILURE		x =  1 chi^2 = 17.219474 p_value = 0.004102
+SUCCESS		x =  2 chi^2 =  7.804358 p_value = 0.167353
+SUCCESS		x =  3 chi^2 =  5.881919 p_value = 0.317879
+SUCCESS		x =  4 chi^2 = 12.106964 p_value = 0.033351
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1091
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.442324 p_value = 0.785155
+SUCCESS		x = -3 chi^2 =  2.959597 p_value = 0.706215
+SUCCESS		x = -2 chi^2 =  4.634179 p_value = 0.462134
+SUCCESS		x = -1 chi^2 =  5.619615 p_value = 0.345008
+SUCCESS		x =  1 chi^2 =  7.205316 p_value = 0.205813
+SUCCESS		x =  2 chi^2 =  6.438209 p_value = 0.265882
+SUCCESS		x =  3 chi^2 =  5.434030 p_value = 0.365234
+SUCCESS		x =  4 chi^2 =  9.242122 p_value = 0.099788
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1231
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.653298 p_value = 0.247728
+SUCCESS		x = -3 chi^2 =  2.942286 p_value = 0.708883
+SUCCESS		x = -2 chi^2 =  3.528427 p_value = 0.619091
+SUCCESS		x = -1 chi^2 =  3.372055 p_value = 0.642829
+SUCCESS		x =  1 chi^2 =  4.267262 p_value = 0.511613
+SUCCESS		x =  2 chi^2 =  3.540783 p_value = 0.617226
+SUCCESS		x =  3 chi^2 =  2.469998 p_value = 0.781006
+SUCCESS		x =  4 chi^2 = 10.034960 p_value = 0.074251
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0389
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0737
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.304109 p_value = 0.653213
+SUCCESS		x = -3 chi^2 =  3.697066 p_value = 0.593801
+SUCCESS		x = -2 chi^2 =  1.417475 p_value = 0.922392
+SUCCESS		x = -1 chi^2 =  5.081411 p_value = 0.406026
+SUCCESS		x =  1 chi^2 =  6.142469 p_value = 0.292602
+SUCCESS		x =  2 chi^2 =  4.138148 p_value = 0.529703
+SUCCESS		x =  3 chi^2 = 11.344345 p_value = 0.044964
+SUCCESS		x =  4 chi^2 =  5.818995 p_value = 0.324232
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0598
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.482547 p_value = 0.779121
+SUCCESS		x = -3 chi^2 =  4.089670 p_value = 0.536579
+SUCCESS		x = -2 chi^2 =  5.533094 p_value = 0.354331
+SUCCESS		x = -1 chi^2 =  3.254181 p_value = 0.660864
+SUCCESS		x =  1 chi^2 =  7.000000 p_value = 0.220640
+SUCCESS		x =  2 chi^2 =  6.757917 p_value = 0.239276
+SUCCESS		x =  3 chi^2 =  3.188185 p_value = 0.670999
+SUCCESS		x =  4 chi^2 =  3.273343 p_value = 0.657925
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1627
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.483848 p_value = 0.914926
+SUCCESS		x = -3 chi^2 =  6.992375 p_value = 0.221208
+SUCCESS		x = -2 chi^2 =  3.277433 p_value = 0.657298
+SUCCESS		x = -1 chi^2 =  2.194837 p_value = 0.821581
+SUCCESS		x =  1 chi^2 =  3.240934 p_value = 0.662896
+SUCCESS		x =  2 chi^2 =  4.343304 p_value = 0.501118
+SUCCESS		x =  3 chi^2 = 13.400997 p_value = 0.019897
+SUCCESS		x =  4 chi^2 =  5.938351 p_value = 0.312264
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0403
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1147
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.001345 p_value = 0.415716
+SUCCESS		x = -3 chi^2 =  4.166851 p_value = 0.525652
+SUCCESS		x = -2 chi^2 =  1.785732 p_value = 0.877927
+SUCCESS		x = -1 chi^2 =  7.716652 p_value = 0.172558
+SUCCESS		x =  1 chi^2 =  1.430689 p_value = 0.920927
+SUCCESS		x =  2 chi^2 =  7.886155 p_value = 0.162622
+SUCCESS		x =  3 chi^2 =  7.018804 p_value = 0.219246
+SUCCESS		x =  4 chi^2 =  4.905776 p_value = 0.427487
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1419
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.275972 p_value = 0.809789
+SUCCESS		x = -3 chi^2 =  1.066666 p_value = 0.957012
+SUCCESS		x = -2 chi^2 =  5.090344 p_value = 0.404954
+SUCCESS		x = -1 chi^2 =  9.522903 p_value = 0.089939
+SUCCESS		x =  1 chi^2 =  9.538407 p_value = 0.089422
+SUCCESS		x =  2 chi^2 =  5.137116 p_value = 0.399377
+SUCCESS		x =  3 chi^2 =  8.521312 p_value = 0.129749
+SUCCESS		x =  4 chi^2 =  8.808103 p_value = 0.116967
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1028
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.604004 p_value = 0.087265
+SUCCESS		x = -3 chi^2 =  3.631399 p_value = 0.603605
+SUCCESS		x = -2 chi^2 =  6.730989 p_value = 0.241428
+SUCCESS		x = -1 chi^2 =  3.566148 p_value = 0.613403
+SUCCESS		x =  1 chi^2 =  4.044747 p_value = 0.542992
+SUCCESS		x =  2 chi^2 =  4.185618 p_value = 0.523013
+SUCCESS		x =  3 chi^2 =  5.868956 p_value = 0.319180
+SUCCESS		x =  4 chi^2 =  5.423402 p_value = 0.366418
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0831
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.223511 p_value = 0.389216
+SUCCESS		x = -3 chi^2 =  3.033952 p_value = 0.694751
+SUCCESS		x = -2 chi^2 =  0.718560 p_value = 0.981935
+SUCCESS		x = -1 chi^2 =  1.209386 p_value = 0.943974
+SUCCESS		x =  1 chi^2 =  1.149218 p_value = 0.949655
+SUCCESS		x =  2 chi^2 =  8.920488 p_value = 0.112278
+SUCCESS		x =  3 chi^2 =  6.511058 p_value = 0.259615
+SUCCESS		x =  4 chi^2 =  3.259432 p_value = 0.660058
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0911
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.530661 p_value = 0.909505
+SUCCESS		x = -3 chi^2 =  2.732215 p_value = 0.741187
+SUCCESS		x = -2 chi^2 =  5.007860 p_value = 0.414922
+SUCCESS		x = -1 chi^2 =  9.050494 p_value = 0.107067
+SUCCESS		x =  1 chi^2 =  6.817783 p_value = 0.234549
+SUCCESS		x =  2 chi^2 =  5.441084 p_value = 0.364450
+SUCCESS		x =  3 chi^2 = 10.479826 p_value = 0.062727
+SUCCESS		x =  4 chi^2 = 10.848428 p_value = 0.054469
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1976
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.971640 p_value = 0.308988
+SUCCESS		x = -3 chi^2 =  4.184645 p_value = 0.523150
+SUCCESS		x = -2 chi^2 =  6.616984 p_value = 0.250719
+SUCCESS		x = -1 chi^2 =  3.363360 p_value = 0.644156
+SUCCESS		x =  1 chi^2 =  5.430162 p_value = 0.365665
+SUCCESS		x =  2 chi^2 =  4.012995 p_value = 0.547546
+SUCCESS		x =  3 chi^2 =  1.401640 p_value = 0.924134
+SUCCESS		x =  4 chi^2 =  2.836477 p_value = 0.725179
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0724
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.845453 p_value = 0.723798
+SUCCESS		x = -3 chi^2 =  4.783722 p_value = 0.442841
+SUCCESS		x = -2 chi^2 =  5.319078 p_value = 0.378193
+SUCCESS		x = -1 chi^2 =  6.577348 p_value = 0.254018
+SUCCESS		x =  1 chi^2 =  2.831492 p_value = 0.725945
+SUCCESS		x =  2 chi^2 =  1.182389 p_value = 0.946556
+SUCCESS		x =  3 chi^2 =  5.422042 p_value = 0.366570
+SUCCESS		x =  4 chi^2 =  2.812723 p_value = 0.728831
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0741
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.309429 p_value = 0.804881
+SUCCESS		x = -3 chi^2 =  4.490785 p_value = 0.481117
+SUCCESS		x = -2 chi^2 =  3.908082 p_value = 0.562724
+SUCCESS		x = -1 chi^2 =  1.294197 p_value = 0.935528
+SUCCESS		x =  1 chi^2 =  9.809717 p_value = 0.080810
+SUCCESS		x =  2 chi^2 =  5.934040 p_value = 0.312690
+SUCCESS		x =  3 chi^2 =  0.303825 p_value = 0.997571
+SUCCESS		x =  4 chi^2 =  2.540304 p_value = 0.770413
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1019
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.008259 p_value = 0.698713
+SUCCESS		x = -3 chi^2 =  2.910306 p_value = 0.713812
+SUCCESS		x = -2 chi^2 = 10.413344 p_value = 0.064335
+SUCCESS		x = -1 chi^2 =  5.113837 p_value = 0.402146
+SUCCESS		x =  1 chi^2 =  4.154073 p_value = 0.527453
+SUCCESS		x =  2 chi^2 =  1.294552 p_value = 0.935491
+SUCCESS		x =  3 chi^2 =  4.240165 p_value = 0.515381
+SUCCESS		x =  4 chi^2 =  8.876710 p_value = 0.114084
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1274
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.310559 p_value = 0.804715
+SUCCESS		x = -3 chi^2 =  5.538743 p_value = 0.353716
+SUCCESS		x = -2 chi^2 =  4.517860 p_value = 0.477497
+SUCCESS		x = -1 chi^2 =  3.646782 p_value = 0.601303
+SUCCESS		x =  1 chi^2 =  1.342229 p_value = 0.930527
+SUCCESS		x =  2 chi^2 =  0.638448 p_value = 0.986175
+SUCCESS		x =  3 chi^2 =  2.930617 p_value = 0.710682
+SUCCESS		x =  4 chi^2 =  6.943382 p_value = 0.224885
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0581
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.360460 p_value = 0.498768
+SUCCESS		x = -3 chi^2 =  1.823700 p_value = 0.872962
+SUCCESS		x = -2 chi^2 =  6.216761 p_value = 0.285695
+SUCCESS		x = -1 chi^2 =  2.697074 p_value = 0.746566
+SUCCESS		x =  1 chi^2 =  3.829604 p_value = 0.574200
+SUCCESS		x =  2 chi^2 =  3.543125 p_value = 0.616873
+SUCCESS		x =  3 chi^2 =  3.147872 p_value = 0.677200
+SUCCESS		x =  4 chi^2 =  1.812348 p_value = 0.874453
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0529
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.327408 p_value = 0.377242
+SUCCESS		x = -3 chi^2 =  4.222019 p_value = 0.517914
+SUCCESS		x = -2 chi^2 =  6.594203 p_value = 0.252611
+SUCCESS		x = -1 chi^2 =  6.629490 p_value = 0.249686
+SUCCESS		x =  1 chi^2 =  9.892250 p_value = 0.078347
+SUCCESS		x =  2 chi^2 = 11.593806 p_value = 0.040798
+SUCCESS		x =  3 chi^2 =  6.608390 p_value = 0.251431
+SUCCESS		x =  4 chi^2 =  9.442864 p_value = 0.092651
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0175
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0638
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.494837 p_value = 0.624169
+SUCCESS		x = -3 chi^2 =  3.189056 p_value = 0.670865
+SUCCESS		x = -2 chi^2 =  2.241728 p_value = 0.814786
+SUCCESS		x = -1 chi^2 =  0.200627 p_value = 0.999107
+SUCCESS		x =  1 chi^2 =  0.827586 p_value = 0.975241
+SUCCESS		x =  2 chi^2 =  2.039940 p_value = 0.843591
+SUCCESS		x =  3 chi^2 =  1.667034 p_value = 0.893026
+SUCCESS		x =  4 chi^2 =  5.419913 p_value = 0.366808
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0727
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.532682 p_value = 0.475523
+SUCCESS		x = -3 chi^2 =  5.999879 p_value = 0.306231
+SUCCESS		x = -2 chi^2 =  4.376908 p_value = 0.496520
+SUCCESS		x = -1 chi^2 =  5.984869 p_value = 0.307694
+SUCCESS		x =  1 chi^2 =  1.211829 p_value = 0.943737
+SUCCESS		x =  2 chi^2 =  0.885679 p_value = 0.971250
+SUCCESS		x =  3 chi^2 =  3.476413 p_value = 0.626960
+SUCCESS		x =  4 chi^2 =  3.671982 p_value = 0.597539
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0033
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0187
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0338
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0965
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.752278 p_value = 0.882249
+SUCCESS		x = -3 chi^2 =  0.804021 p_value = 0.976776
+SUCCESS		x = -2 chi^2 =  1.096181 p_value = 0.954441
+SUCCESS		x = -1 chi^2 =  5.853886 p_value = 0.320697
+SUCCESS		x =  1 chi^2 =  1.959585 p_value = 0.854708
+SUCCESS		x =  2 chi^2 =  7.976396 p_value = 0.157541
+SUCCESS		x =  3 chi^2 =  2.409449 p_value = 0.790066
+SUCCESS		x =  4 chi^2 =  5.974439 p_value = 0.308714
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0018
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0709
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.775078 p_value = 0.978596
+SUCCESS		x = -3 chi^2 =  0.758817 p_value = 0.979585
+SUCCESS		x = -2 chi^2 =  2.796479 p_value = 0.731327
+SUCCESS		x = -1 chi^2 =  1.944993 p_value = 0.856703
+SUCCESS		x =  1 chi^2 = 14.370945 p_value = 0.013417
+SUCCESS		x =  2 chi^2 =  6.158962 p_value = 0.291057
+SUCCESS		x =  3 chi^2 =  4.465717 p_value = 0.484483
+SUCCESS		x =  4 chi^2 =  2.832594 p_value = 0.725776
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1522
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.667645 p_value = 0.457771
+SUCCESS		x = -3 chi^2 =  3.496143 p_value = 0.623971
+SUCCESS		x = -2 chi^2 =  2.807936 p_value = 0.729567
+SUCCESS		x = -1 chi^2 =  1.296978 p_value = 0.935242
+SUCCESS		x =  1 chi^2 =  3.522996 p_value = 0.619911
+SUCCESS		x =  2 chi^2 =  4.671663 p_value = 0.457249
+SUCCESS		x =  3 chi^2 =  6.111134 p_value = 0.295555
+SUCCESS		x =  4 chi^2 = 14.580868 p_value = 0.012312
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0141
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1563
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.538419 p_value = 0.617583
+SUCCESS		x = -3 chi^2 =  4.616283 p_value = 0.464478
+SUCCESS		x = -2 chi^2 =  5.158195 p_value = 0.396881
+SUCCESS		x = -1 chi^2 =  3.349328 p_value = 0.646298
+SUCCESS		x =  1 chi^2 =  1.513116 p_value = 0.911551
+SUCCESS		x =  2 chi^2 =  0.999084 p_value = 0.962640
+SUCCESS		x =  3 chi^2 =  1.593511 p_value = 0.902033
+SUCCESS		x =  4 chi^2 =  1.345281 p_value = 0.930204
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0254
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0459
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0921
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.063825 p_value = 0.408141
+SUCCESS		x = -3 chi^2 =  3.822525 p_value = 0.575241
+SUCCESS		x = -2 chi^2 =  2.942735 p_value = 0.708814
+SUCCESS		x = -1 chi^2 =  8.372421 p_value = 0.136870
+SUCCESS		x =  1 chi^2 =  2.963084 p_value = 0.705677
+SUCCESS		x =  2 chi^2 =  2.512500 p_value = 0.774611
+SUCCESS		x =  3 chi^2 =  1.224740 p_value = 0.942482
+SUCCESS		x =  4 chi^2 =  4.221581 p_value = 0.517975
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1220
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.048989 p_value = 0.107126
+SUCCESS		x = -3 chi^2 =  1.618146 p_value = 0.899046
+SUCCESS		x = -2 chi^2 = 14.653673 p_value = 0.011949
+SUCCESS		x = -1 chi^2 =  5.778689 p_value = 0.328353
+SUCCESS		x =  1 chi^2 =  2.795082 p_value = 0.731542
+SUCCESS		x =  2 chi^2 =  5.960049 p_value = 0.310126
+SUCCESS		x =  3 chi^2 =  0.271864 p_value = 0.998139
+SUCCESS		x =  4 chi^2 =  1.863043 p_value = 0.867752
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1513
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+FAILURE		x = -4 chi^2 = 26.869408 p_value = 0.000060
+SUCCESS		x = -3 chi^2 =  6.070555 p_value = 0.299414
+SUCCESS		x = -2 chi^2 =  5.836487 p_value = 0.322456
+SUCCESS		x = -1 chi^2 =  1.631857 p_value = 0.897370
+SUCCESS		x =  1 chi^2 =  4.943159 p_value = 0.422856
+SUCCESS		x =  2 chi^2 =  0.538763 p_value = 0.990635
+SUCCESS		x =  3 chi^2 =  2.220499 p_value = 0.817870
+SUCCESS		x =  4 chi^2 =  5.373044 p_value = 0.372068
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2632
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.717204 p_value = 0.451358
+SUCCESS		x = -3 chi^2 =  1.300316 p_value = 0.934899
+SUCCESS		x = -2 chi^2 =  3.379114 p_value = 0.641753
+SUCCESS		x = -1 chi^2 =  1.224924 p_value = 0.942464
+SUCCESS		x =  1 chi^2 =  1.437690 p_value = 0.920146
+SUCCESS		x =  2 chi^2 =  1.542722 p_value = 0.908088
+SUCCESS		x =  3 chi^2 =  1.151224 p_value = 0.949470
+SUCCESS		x =  4 chi^2 =  6.708324 p_value = 0.243252
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0491
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0503
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.180980 p_value = 0.672107
+SUCCESS		x = -3 chi^2 =  3.958823 p_value = 0.555360
+SUCCESS		x = -2 chi^2 =  1.723069 p_value = 0.885981
+SUCCESS		x = -1 chi^2 =  5.838966 p_value = 0.322205
+SUCCESS		x =  1 chi^2 =  7.433400 p_value = 0.190351
+SUCCESS		x =  2 chi^2 = 12.587757 p_value = 0.027564
+SUCCESS		x =  3 chi^2 =  1.453681 p_value = 0.918352
+SUCCESS		x =  4 chi^2 =  7.255300 p_value = 0.202335
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1020
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.691890 p_value = 0.889920
+SUCCESS		x = -3 chi^2 =  8.524480 p_value = 0.129602
+SUCCESS		x = -2 chi^2 =  2.151537 p_value = 0.827805
+SUCCESS		x = -1 chi^2 =  4.770588 p_value = 0.444515
+SUCCESS		x =  1 chi^2 =  6.100000 p_value = 0.296610
+SUCCESS		x =  2 chi^2 =  5.267877 p_value = 0.384070
+SUCCESS		x =  3 chi^2 =  4.187802 p_value = 0.522706
+SUCCESS		x =  4 chi^2 =  1.299766 p_value = 0.934956
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1972
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.601394 p_value = 0.761153
+SUCCESS		x = -3 chi^2 =  5.305822 p_value = 0.379708
+SUCCESS		x = -2 chi^2 =  1.043523 p_value = 0.958980
+SUCCESS		x = -1 chi^2 =  4.560852 p_value = 0.471783
+SUCCESS		x =  1 chi^2 =  2.072008 p_value = 0.839094
+SUCCESS		x =  2 chi^2 =  3.552651 p_value = 0.615436
+SUCCESS		x =  3 chi^2 =  2.550369 p_value = 0.768891
+SUCCESS		x =  4 chi^2 =  3.965726 p_value = 0.554361
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0001
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0527
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.837289 p_value = 0.322375
+SUCCESS		x = -3 chi^2 =  2.907868 p_value = 0.714187
+SUCCESS		x = -2 chi^2 =  5.237356 p_value = 0.387605
+SUCCESS		x = -1 chi^2 =  4.127135 p_value = 0.531261
+SUCCESS		x =  1 chi^2 =  4.616698 p_value = 0.464423
+SUCCESS		x =  2 chi^2 = 11.653829 p_value = 0.039852
+SUCCESS		x =  3 chi^2 =  6.721910 p_value = 0.242157
+SUCCESS		x =  4 chi^2 =  5.314496 p_value = 0.378716
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0378
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1080
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.230018 p_value = 0.284476
+SUCCESS		x = -3 chi^2 =  5.193813 p_value = 0.392688
+SUCCESS		x = -2 chi^2 =  0.969867 p_value = 0.964959
+SUCCESS		x = -1 chi^2 =  2.342593 p_value = 0.799991
+SUCCESS		x =  1 chi^2 =  4.390741 p_value = 0.494634
+SUCCESS		x =  2 chi^2 =  3.612803 p_value = 0.606392
+SUCCESS		x =  3 chi^2 =  1.984444 p_value = 0.851293
+SUCCESS		x =  4 chi^2 = 12.669952 p_value = 0.026676
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0320
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0206
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0274
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0319
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0678
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.519979 p_value = 0.355760
+SUCCESS		x = -3 chi^2 =  6.355412 p_value = 0.273155
+SUCCESS		x = -2 chi^2 =  3.822863 p_value = 0.575191
+SUCCESS		x = -1 chi^2 =  7.867257 p_value = 0.163705
+SUCCESS		x =  1 chi^2 =  3.176991 p_value = 0.672720
+SUCCESS		x =  2 chi^2 =  4.923267 p_value = 0.425316
+SUCCESS		x =  3 chi^2 =  2.865855 p_value = 0.720658
+SUCCESS		x =  4 chi^2 =  0.496801 p_value = 0.992240
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0962
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.981235 p_value = 0.418175
+SUCCESS		x = -3 chi^2 =  8.612441 p_value = 0.125557
+SUCCESS		x = -2 chi^2 =  5.851133 p_value = 0.320975
+SUCCESS		x = -1 chi^2 =  5.301455 p_value = 0.380208
+SUCCESS		x =  1 chi^2 =  7.908524 p_value = 0.161350
+SUCCESS		x =  2 chi^2 = 10.688535 p_value = 0.057917
+SUCCESS		x =  3 chi^2 = 13.554405 p_value = 0.018702
+SUCCESS		x =  4 chi^2 = 14.134009 p_value = 0.014780
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1541
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.879850 p_value = 0.865508
+SUCCESS		x = -3 chi^2 =  1.488977 p_value = 0.914338
+SUCCESS		x = -2 chi^2 =  5.398475 p_value = 0.369207
+SUCCESS		x = -1 chi^2 =  1.029851 p_value = 0.960122
+SUCCESS		x =  1 chi^2 =  2.669046 p_value = 0.750848
+SUCCESS		x =  2 chi^2 =  2.413592 p_value = 0.789448
+SUCCESS		x =  3 chi^2 =  4.621150 p_value = 0.463839
+SUCCESS		x =  4 chi^2 =  2.636513 p_value = 0.755810
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0718
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.485023 p_value = 0.131454
+SUCCESS		x = -3 chi^2 =  1.767434 p_value = 0.880297
+SUCCESS		x = -2 chi^2 =  1.761752 p_value = 0.881030
+SUCCESS		x = -1 chi^2 =  6.657382 p_value = 0.247393
+SUCCESS		x =  1 chi^2 =  2.128134 p_value = 0.831146
+SUCCESS		x =  2 chi^2 =  3.066543 p_value = 0.689727
+SUCCESS		x =  3 chi^2 =  1.874638 p_value = 0.866205
+SUCCESS		x =  4 chi^2 =  6.534763 p_value = 0.257602
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2502
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.618011 p_value = 0.464251
+SUCCESS		x = -3 chi^2 =  5.094408 p_value = 0.404468
+SUCCESS		x = -2 chi^2 =  4.394371 p_value = 0.494139
+SUCCESS		x = -1 chi^2 =  4.359712 p_value = 0.498870
+SUCCESS		x =  1 chi^2 =  3.846523 p_value = 0.571718
+SUCCESS		x =  2 chi^2 =  4.883935 p_value = 0.430209
+SUCCESS		x =  3 chi^2 =  1.441918 p_value = 0.919674
+SUCCESS		x =  4 chi^2 =  2.442760 p_value = 0.785090
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0302
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0968
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.075516 p_value = 0.406734
+SUCCESS		x = -3 chi^2 =  3.902770 p_value = 0.563498
+SUCCESS		x = -2 chi^2 = 12.776604 p_value = 0.025565
+SUCCESS		x = -1 chi^2 =  7.646694 p_value = 0.176812
+SUCCESS		x =  1 chi^2 =  9.183884 p_value = 0.101951
+SUCCESS		x =  2 chi^2 =  1.344710 p_value = 0.930265
+SUCCESS		x =  3 chi^2 =  5.284536 p_value = 0.382151
+SUCCESS		x =  4 chi^2 =  1.982173 p_value = 0.851606
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0630
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.688219 p_value = 0.455102
+SUCCESS		x = -3 chi^2 =  2.460648 p_value = 0.782410
+SUCCESS		x = -2 chi^2 =  0.512483 p_value = 0.991659
+SUCCESS		x = -1 chi^2 =  2.409524 p_value = 0.790055
+SUCCESS		x =  1 chi^2 =  5.806349 p_value = 0.325520
+SUCCESS		x =  2 chi^2 =  3.814462 p_value = 0.576426
+SUCCESS		x =  3 chi^2 =  0.652876 p_value = 0.985455
+SUCCESS		x =  4 chi^2 = 10.606980 p_value = 0.059754
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0433
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0625
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.717380 p_value = 0.886703
+SUCCESS		x = -3 chi^2 =  2.054044 p_value = 0.841618
+SUCCESS		x = -2 chi^2 =  1.005570 p_value = 0.962115
+SUCCESS		x = -1 chi^2 =  2.075200 p_value = 0.838645
+SUCCESS		x =  1 chi^2 =  4.926400 p_value = 0.424928
+SUCCESS		x =  2 chi^2 = 10.818983 p_value = 0.055090
+SUCCESS		x =  3 chi^2 =  2.219748 p_value = 0.817978
+SUCCESS		x =  4 chi^2 =  8.415474 p_value = 0.134776
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0947
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.802729 p_value = 0.167448
+SUCCESS		x = -3 chi^2 =  5.418636 p_value = 0.366950
+SUCCESS		x = -2 chi^2 =  8.434680 p_value = 0.133851
+SUCCESS		x = -1 chi^2 =  1.654699 p_value = 0.894557
+SUCCESS		x =  1 chi^2 =  5.166843 p_value = 0.395860
+SUCCESS		x =  2 chi^2 =  8.183282 p_value = 0.146420
+SUCCESS		x =  3 chi^2 =  8.854108 p_value = 0.115027
+SUCCESS		x =  4 chi^2 = 12.904144 p_value = 0.024294
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0418
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2258
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.862978 p_value = 0.569308
+SUCCESS		x = -3 chi^2 =  8.512017 p_value = 0.130184
+SUCCESS		x = -2 chi^2 =  7.194458 p_value = 0.206575
+SUCCESS		x = -1 chi^2 =  4.429584 p_value = 0.489360
+SUCCESS		x =  1 chi^2 =  6.379982 p_value = 0.270980
+SUCCESS		x =  2 chi^2 =  3.740271 p_value = 0.587383
+SUCCESS		x =  3 chi^2 =  3.471834 p_value = 0.627654
+SUCCESS		x =  4 chi^2 =  3.110419 p_value = 0.682967
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0861
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.453812 p_value = 0.189017
+SUCCESS		x = -3 chi^2 = 11.915077 p_value = 0.035970
+SUCCESS		x = -2 chi^2 =  2.625127 p_value = 0.757544
+SUCCESS		x = -1 chi^2 =  5.225319 p_value = 0.389005
+SUCCESS		x =  1 chi^2 =  3.652729 p_value = 0.600414
+SUCCESS		x =  2 chi^2 =  7.613814 p_value = 0.178843
+SUCCESS		x =  3 chi^2 =  4.500309 p_value = 0.479842
+SUCCESS		x =  4 chi^2 =  3.516467 p_value = 0.620897
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0804
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  0.888506 p_value = 0.971048
+SUCCESS		x = -3 chi^2 =  9.861194 p_value = 0.079265
+SUCCESS		x = -2 chi^2 =  4.358639 p_value = 0.499017
+SUCCESS		x = -1 chi^2 =  1.435323 p_value = 0.920411
+SUCCESS		x =  1 chi^2 =  9.828358 p_value = 0.080247
+SUCCESS		x =  2 chi^2 =  3.128493 p_value = 0.680184
+SUCCESS		x =  3 chi^2 =  2.490257 p_value = 0.777962
+SUCCESS		x =  4 chi^2 =  1.787224 p_value = 0.877733
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1933
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.810081 p_value = 0.116883
+SUCCESS		x = -3 chi^2 =  6.597737 p_value = 0.252316
+SUCCESS		x = -2 chi^2 =  6.912578 p_value = 0.227224
+SUCCESS		x = -1 chi^2 =  6.366787 p_value = 0.272147
+SUCCESS		x =  1 chi^2 = 11.342473 p_value = 0.044997
+SUCCESS		x =  2 chi^2 = 12.770139 p_value = 0.025631
+SUCCESS		x =  3 chi^2 =  3.504471 p_value = 0.622711
+SUCCESS		x =  4 chi^2 =  4.442279 p_value = 0.487643
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1096
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.271119 p_value = 0.658266
+SUCCESS		x = -3 chi^2 =  3.252818 p_value = 0.661073
+SUCCESS		x = -2 chi^2 =  7.248626 p_value = 0.202797
+SUCCESS		x = -1 chi^2 =  5.976277 p_value = 0.308534
+SUCCESS		x =  1 chi^2 =  8.698905 p_value = 0.121693
+SUCCESS		x =  2 chi^2 =  4.206002 p_value = 0.520154
+SUCCESS		x =  3 chi^2 =  6.976321 p_value = 0.222407
+SUCCESS		x =  4 chi^2 =  4.746696 p_value = 0.447569
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0458
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1353
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.085026 p_value = 0.837259
+SUCCESS		x = -3 chi^2 =  3.940601 p_value = 0.557999
+SUCCESS		x = -2 chi^2 =  1.433769 p_value = 0.920584
+SUCCESS		x = -1 chi^2 =  2.733925 p_value = 0.740925
+SUCCESS		x =  1 chi^2 =  5.056171 p_value = 0.409064
+SUCCESS		x =  2 chi^2 = 11.877830 p_value = 0.036501
+SUCCESS		x =  3 chi^2 =  1.982911 p_value = 0.851505
+SUCCESS		x =  4 chi^2 = 11.778482 p_value = 0.037952
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0991
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.912028 p_value = 0.861179
+SUCCESS		x = -3 chi^2 =  1.696825 p_value = 0.889300
+SUCCESS		x = -2 chi^2 =  3.782524 p_value = 0.581132
+SUCCESS		x = -1 chi^2 =  4.578204 p_value = 0.469489
+SUCCESS		x =  1 chi^2 =  3.228052 p_value = 0.664874
+SUCCESS		x =  2 chi^2 =  1.089846 p_value = 0.954999
+SUCCESS		x =  3 chi^2 =  2.767540 p_value = 0.735771
+SUCCESS		x =  4 chi^2 =  7.501348 p_value = 0.185943
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0849
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.748564 p_value = 0.738681
+SUCCESS		x = -3 chi^2 =  2.510151 p_value = 0.774966
+SUCCESS		x = -2 chi^2 =  2.138565 p_value = 0.829659
+SUCCESS		x = -1 chi^2 =  1.473498 p_value = 0.916108
+SUCCESS		x =  1 chi^2 =  1.852768 p_value = 0.869119
+SUCCESS		x =  2 chi^2 =  2.949221 p_value = 0.707814
+SUCCESS		x =  3 chi^2 =  3.911763 p_value = 0.562189
+SUCCESS		x =  4 chi^2 =  9.717176 p_value = 0.083657
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1589
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.190702 p_value = 0.522299
+SUCCESS		x = -3 chi^2 =  1.468364 p_value = 0.916691
+SUCCESS		x = -2 chi^2 =  8.228943 p_value = 0.144061
+SUCCESS		x = -1 chi^2 =  8.679043 p_value = 0.122571
+SUCCESS		x =  1 chi^2 =  2.726872 p_value = 0.742005
+SUCCESS		x =  2 chi^2 =  2.002712 p_value = 0.848770
+SUCCESS		x =  3 chi^2 =  6.234682 p_value = 0.284048
+SUCCESS		x =  4 chi^2 =  1.693192 p_value = 0.889756
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0713
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.159763 p_value = 0.826626
+SUCCESS		x = -3 chi^2 =  1.569147 p_value = 0.904955
+SUCCESS		x = -2 chi^2 =  2.725798 p_value = 0.742170
+SUCCESS		x = -1 chi^2 =  1.816269 p_value = 0.873938
+SUCCESS		x =  1 chi^2 =  8.063114 p_value = 0.152791
+SUCCESS		x =  2 chi^2 =  2.596904 p_value = 0.761836
+SUCCESS		x =  3 chi^2 =  3.176103 p_value = 0.672857
+SUCCESS		x =  4 chi^2 =  1.102789 p_value = 0.953857
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0859
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.030171 p_value = 0.545080
+SUCCESS		x = -3 chi^2 =  1.802116 p_value = 0.875792
+SUCCESS		x = -2 chi^2 =  2.237500 p_value = 0.815401
+SUCCESS		x = -1 chi^2 =  5.775320 p_value = 0.328699
+SUCCESS		x =  1 chi^2 =  3.291036 p_value = 0.655214
+SUCCESS		x =  2 chi^2 =  3.542549 p_value = 0.616959
+SUCCESS		x =  3 chi^2 =  9.114131 p_value = 0.104598
+SUCCESS		x =  4 chi^2 =  1.083820 p_value = 0.955526
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0558
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 13.828542 p_value = 0.016736
+SUCCESS		x = -3 chi^2 = 12.151157 p_value = 0.032774
+SUCCESS		x = -2 chi^2 = 11.679632 p_value = 0.039451
+SUCCESS		x = -1 chi^2 =  8.487455 p_value = 0.131339
+SUCCESS		x =  1 chi^2 =  3.412186 p_value = 0.636715
+SUCCESS		x =  2 chi^2 =  3.921766 p_value = 0.560734
+SUCCESS		x =  3 chi^2 =  1.643028 p_value = 0.895998
+SUCCESS		x =  4 chi^2 =  4.414000 p_value = 0.491472
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1281
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.019589 p_value = 0.546599
+SUCCESS		x = -3 chi^2 =  4.627211 p_value = 0.463045
+SUCCESS		x = -2 chi^2 =  9.955022 p_value = 0.076520
+SUCCESS		x = -1 chi^2 = 11.262295 p_value = 0.046420
+SUCCESS		x =  1 chi^2 =  2.555035 p_value = 0.768185
+SUCCESS		x =  2 chi^2 =  5.306454 p_value = 0.379636
+SUCCESS		x =  3 chi^2 =  5.666949 p_value = 0.339986
+SUCCESS		x =  4 chi^2 =  1.769762 p_value = 0.879996
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1424
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.532040 p_value = 0.909343
+SUCCESS		x = -3 chi^2 =  3.520169 p_value = 0.620338
+SUCCESS		x = -2 chi^2 =  1.623942 p_value = 0.898339
+SUCCESS		x = -1 chi^2 =  0.258427 p_value = 0.998353
+SUCCESS		x =  1 chi^2 =  0.682584 p_value = 0.983911
+SUCCESS		x =  2 chi^2 =  5.905257 p_value = 0.315547
+SUCCESS		x =  3 chi^2 =  7.440164 p_value = 0.189908
+SUCCESS		x =  4 chi^2 =  7.106468 p_value = 0.212842
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0846
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.805613 p_value = 0.325596
+SUCCESS		x = -3 chi^2 =  6.416329 p_value = 0.267789
+SUCCESS		x = -2 chi^2 =  6.186148 p_value = 0.288525
+SUCCESS		x = -1 chi^2 =  5.312057 p_value = 0.378995
+SUCCESS		x =  1 chi^2 =  6.806147 p_value = 0.235461
+SUCCESS		x =  2 chi^2 =  3.321951 p_value = 0.650483
+SUCCESS		x =  3 chi^2 =  7.398082 p_value = 0.192677
+SUCCESS		x =  4 chi^2 =  2.682312 p_value = 0.748822
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 2162
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.256528 p_value = 0.939341
+SUCCESS		x = -3 chi^2 =  2.004958 p_value = 0.848459
+SUCCESS		x = -2 chi^2 =  2.046619 p_value = 0.842658
+SUCCESS		x = -1 chi^2 =  3.484736 p_value = 0.625698
+SUCCESS		x =  1 chi^2 =  7.482886 p_value = 0.187132
+SUCCESS		x =  2 chi^2 =  8.734985 p_value = 0.120113
+SUCCESS		x =  3 chi^2 =  9.400111 p_value = 0.094131
+SUCCESS		x =  4 chi^2 =  5.943473 p_value = 0.311758
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0100
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0178
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0348
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0605
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.210217 p_value = 0.100967
+SUCCESS		x = -3 chi^2 =  2.250460 p_value = 0.813515
+SUCCESS		x = -2 chi^2 =  3.145291 p_value = 0.677598
+SUCCESS		x = -1 chi^2 =  4.411570 p_value = 0.491801
+SUCCESS		x =  1 chi^2 =  4.018182 p_value = 0.546801
+SUCCESS		x =  2 chi^2 =  4.989348 p_value = 0.417182
+SUCCESS		x =  3 chi^2 =  1.690787 p_value = 0.890058
+SUCCESS		x =  4 chi^2 =  5.822025 p_value = 0.323924
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0422
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0145
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0019
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1290
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.831277 p_value = 0.871964
+SUCCESS		x = -3 chi^2 =  1.817674 p_value = 0.873754
+SUCCESS		x = -2 chi^2 =  3.318901 p_value = 0.650949
+SUCCESS		x = -1 chi^2 =  1.984496 p_value = 0.851286
+SUCCESS		x =  1 chi^2 =  4.117829 p_value = 0.532579
+SUCCESS		x =  2 chi^2 =  8.019217 p_value = 0.155180
+SUCCESS		x =  3 chi^2 =  7.227416 p_value = 0.204269
+SUCCESS		x =  4 chi^2 = 10.087421 p_value = 0.072796
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0441
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0211
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0032
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0287
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0196
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0359
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1112
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.582977 p_value = 0.180766
+SUCCESS		x = -3 chi^2 =  7.505718 p_value = 0.185663
+SUCCESS		x = -2 chi^2 =  9.969624 p_value = 0.076101
+SUCCESS		x = -1 chi^2 = 10.264388 p_value = 0.068081
+SUCCESS		x =  1 chi^2 = 12.678058 p_value = 0.026590
+SUCCESS		x =  2 chi^2 =  7.441691 p_value = 0.189808
+SUCCESS		x =  3 chi^2 =  5.772081 p_value = 0.329032
+SUCCESS		x =  4 chi^2 =  2.309985 p_value = 0.804799
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1039
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.724803 p_value = 0.450380
+SUCCESS		x = -3 chi^2 =  1.183293 p_value = 0.946470
+SUCCESS		x = -2 chi^2 =  2.500351 p_value = 0.776442
+SUCCESS		x = -1 chi^2 =  3.829644 p_value = 0.574195
+SUCCESS		x =  1 chi^2 =  0.613090 p_value = 0.987396
+SUCCESS		x =  2 chi^2 =  2.338609 p_value = 0.800580
+SUCCESS		x =  3 chi^2 =  1.404564 p_value = 0.923813
+SUCCESS		x =  4 chi^2 =  2.519617 p_value = 0.773538
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0274
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1480
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.288571 p_value = 0.508660
+SUCCESS		x = -3 chi^2 =  4.154130 p_value = 0.527445
+SUCCESS		x = -2 chi^2 =  3.666200 p_value = 0.598402
+SUCCESS		x = -1 chi^2 = 13.647297 p_value = 0.018012
+SUCCESS		x =  1 chi^2 = 11.031081 p_value = 0.050767
+SUCCESS		x =  2 chi^2 = 10.875409 p_value = 0.053907
+SUCCESS		x =  3 chi^2 =  9.066573 p_value = 0.106438
+FAILURE		x =  4 chi^2 = 21.188845 p_value = 0.000746
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1030
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.867034 p_value = 0.720476
+SUCCESS		x = -3 chi^2 =  3.228231 p_value = 0.664846
+SUCCESS		x = -2 chi^2 =  3.155268 p_value = 0.676062
+SUCCESS		x = -1 chi^2 =  2.805825 p_value = 0.729891
+SUCCESS		x =  1 chi^2 =  3.128155 p_value = 0.680236
+SUCCESS		x =  2 chi^2 =  4.573079 p_value = 0.470166
+SUCCESS		x =  3 chi^2 =  1.510969 p_value = 0.911801
+SUCCESS		x =  4 chi^2 =  2.863566 p_value = 0.721010
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0139
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0149
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0728
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.502597 p_value = 0.260337
+SUCCESS		x = -3 chi^2 =  5.016321 p_value = 0.413892
+SUCCESS		x = -2 chi^2 = 12.524691 p_value = 0.028264
+SUCCESS		x = -1 chi^2 =  6.379121 p_value = 0.271056
+SUCCESS		x =  1 chi^2 =  1.296703 p_value = 0.935271
+SUCCESS		x =  2 chi^2 =  0.905983 p_value = 0.969787
+SUCCESS		x =  3 chi^2 =  1.073582 p_value = 0.956415
+SUCCESS		x =  4 chi^2 =  3.091345 p_value = 0.685905
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0880
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.605888 p_value = 0.179335
+SUCCESS		x = -3 chi^2 = 14.766375 p_value = 0.011409
+SUCCESS		x = -2 chi^2 = 10.216554 p_value = 0.069327
+SUCCESS		x = -1 chi^2 = 14.038636 p_value = 0.015366
+SUCCESS		x =  1 chi^2 =  2.402273 p_value = 0.791136
+SUCCESS		x =  2 chi^2 =  3.876936 p_value = 0.567267
+SUCCESS		x =  3 chi^2 =  2.854607 p_value = 0.722389
+SUCCESS		x =  4 chi^2 =  1.522214 p_value = 0.910492
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0328
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1071
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.770654 p_value = 0.582886
+SUCCESS		x = -3 chi^2 =  2.405894 p_value = 0.790596
+SUCCESS		x = -2 chi^2 =  3.641076 p_value = 0.602157
+SUCCESS		x = -1 chi^2 =  1.233427 p_value = 0.941631
+SUCCESS		x =  1 chi^2 =  6.411765 p_value = 0.268188
+SUCCESS		x =  2 chi^2 =  4.284758 p_value = 0.509188
+SUCCESS		x =  3 chi^2 =  5.472255 p_value = 0.360998
+SUCCESS		x =  4 chi^2 =  8.643681 p_value = 0.124149
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0746
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.182105 p_value = 0.288901
+SUCCESS		x = -3 chi^2 =  4.240180 p_value = 0.515379
+SUCCESS		x = -2 chi^2 =  3.926919 p_value = 0.559985
+SUCCESS		x = -1 chi^2 =  7.965147 p_value = 0.158167
+SUCCESS		x =  1 chi^2 =  4.367292 p_value = 0.497833
+SUCCESS		x =  2 chi^2 =  2.773773 p_value = 0.734814
+SUCCESS		x =  3 chi^2 =  2.825158 p_value = 0.726919
+SUCCESS		x =  4 chi^2 =  9.393095 p_value = 0.094375
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0494
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0885
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.817909 p_value = 0.080562
+SUCCESS		x = -3 chi^2 =  8.685467 p_value = 0.122287
+SUCCESS		x = -2 chi^2 =  6.401381 p_value = 0.269098
+SUCCESS		x = -1 chi^2 =  5.246328 p_value = 0.386564
+SUCCESS		x =  1 chi^2 =  5.447458 p_value = 0.363742
+SUCCESS		x =  2 chi^2 =  4.063207 p_value = 0.540352
+SUCCESS		x =  3 chi^2 =  3.302796 p_value = 0.653414
+SUCCESS		x =  4 chi^2 =  5.807979 p_value = 0.325354
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0311
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0761
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.175974 p_value = 0.824299
+SUCCESS		x = -3 chi^2 =  5.829027 p_value = 0.323212
+SUCCESS		x = -2 chi^2 =  4.724826 p_value = 0.450377
+SUCCESS		x = -1 chi^2 =  5.357424 p_value = 0.373833
+SUCCESS		x =  1 chi^2 =  2.180026 p_value = 0.823716
+SUCCESS		x =  2 chi^2 =  1.586655 p_value = 0.902858
+SUCCESS		x =  3 chi^2 =  2.273343 p_value = 0.810174
+SUCCESS		x =  4 chi^2 =  3.667946 p_value = 0.598141
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0765
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.368311 p_value = 0.796184
+SUCCESS		x = -3 chi^2 =  4.852536 p_value = 0.434141
+SUCCESS		x = -2 chi^2 =  5.440862 p_value = 0.364474
+SUCCESS		x = -1 chi^2 =  1.734641 p_value = 0.884507
+SUCCESS		x =  1 chi^2 =  5.690196 p_value = 0.337540
+SUCCESS		x =  2 chi^2 =  5.372888 p_value = 0.372086
+SUCCESS		x =  3 chi^2 =  5.467075 p_value = 0.361570
+SUCCESS		x =  4 chi^2 =  2.202372 p_value = 0.820493
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1036
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.502767 p_value = 0.260322
+SUCCESS		x = -3 chi^2 = 13.317149 p_value = 0.020581
+SUCCESS		x = -2 chi^2 =  9.731446 p_value = 0.083212
+SUCCESS		x = -1 chi^2 =  4.951737 p_value = 0.421799
+SUCCESS		x =  1 chi^2 =  2.974903 p_value = 0.703855
+SUCCESS		x =  2 chi^2 =  5.052243 p_value = 0.409538
+SUCCESS		x =  3 chi^2 =  5.582348 p_value = 0.349001
+SUCCESS		x =  4 chi^2 =  2.133210 p_value = 0.830423
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1325
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.617579 p_value = 0.605676
+SUCCESS		x = -3 chi^2 =  3.042264 p_value = 0.693470
+FAILURE		x = -2 chi^2 = 17.236087 p_value = 0.004073
+SUCCESS		x = -1 chi^2 = 12.550189 p_value = 0.027979
+SUCCESS		x =  1 chi^2 =  4.379623 p_value = 0.496149
+SUCCESS		x =  2 chi^2 =  1.777060 p_value = 0.879052
+SUCCESS		x =  3 chi^2 =  3.324330 p_value = 0.650119
+SUCCESS		x =  4 chi^2 =  4.669800 p_value = 0.457491
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1058
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.193070 p_value = 0.287883
+SUCCESS		x = -3 chi^2 =  2.249125 p_value = 0.813709
+SUCCESS		x = -2 chi^2 =  3.117319 p_value = 0.681904
+SUCCESS		x = -1 chi^2 =  9.540643 p_value = 0.089348
+SUCCESS		x =  1 chi^2 =  2.701323 p_value = 0.745916
+SUCCESS		x =  2 chi^2 =  9.827954 p_value = 0.080259
+SUCCESS		x =  3 chi^2 = 10.087825 p_value = 0.072785
+SUCCESS		x =  4 chi^2 =  0.853959 p_value = 0.973465
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0449
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0821
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.953527 p_value = 0.707151
+SUCCESS		x = -3 chi^2 =  2.881062 p_value = 0.718316
+SUCCESS		x = -2 chi^2 =  8.895430 p_value = 0.113308
+SUCCESS		x = -1 chi^2 =  3.577345 p_value = 0.611718
+SUCCESS		x =  1 chi^2 =  2.196102 p_value = 0.821399
+SUCCESS		x =  2 chi^2 =  2.433452 p_value = 0.786482
+SUCCESS		x =  3 chi^2 =  2.421010 p_value = 0.788341
+SUCCESS		x =  4 chi^2 =  0.847722 p_value = 0.973890
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0134
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1273
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.350737 p_value = 0.273571
+SUCCESS		x = -3 chi^2 =  1.927465 p_value = 0.859088
+SUCCESS		x = -2 chi^2 =  3.829575 p_value = 0.574205
+SUCCESS		x = -1 chi^2 =  6.358995 p_value = 0.272837
+SUCCESS		x =  1 chi^2 =  2.093480 p_value = 0.836065
+SUCCESS		x =  2 chi^2 =  5.053049 p_value = 0.409440
+SUCCESS		x =  3 chi^2 =  1.413454 p_value = 0.922836
+SUCCESS		x =  4 chi^2 =  2.108715 p_value = 0.833907
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1183
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.256980 p_value = 0.660434
+SUCCESS		x = -3 chi^2 =  1.780746 p_value = 0.878574
+SUCCESS		x = -2 chi^2 =  1.071131 p_value = 0.956627
+SUCCESS		x = -1 chi^2 =  3.622147 p_value = 0.604991
+SUCCESS		x =  1 chi^2 =  8.648352 p_value = 0.123939
+SUCCESS		x =  2 chi^2 =  9.322845 p_value = 0.096859
+SUCCESS		x =  3 chi^2 =  8.729482 p_value = 0.120353
+SUCCESS		x =  4 chi^2 =  8.071415 p_value = 0.152343
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0332
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1067
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.365157 p_value = 0.095356
+SUCCESS		x = -3 chi^2 = 11.749121 p_value = 0.038392
+SUCCESS		x = -2 chi^2 =  5.565703 p_value = 0.350795
+SUCCESS		x = -1 chi^2 =  7.566073 p_value = 0.181827
+SUCCESS		x =  1 chi^2 =  3.500469 p_value = 0.623317
+SUCCESS		x =  2 chi^2 =  3.911081 p_value = 0.562288
+SUCCESS		x =  3 chi^2 =  2.248639 p_value = 0.813780
+SUCCESS		x =  4 chi^2 =  1.825281 p_value = 0.872754
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1622
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.178603 p_value = 0.523999
+SUCCESS		x = -3 chi^2 =  7.317380 p_value = 0.198086
+SUCCESS		x = -2 chi^2 =  2.995418 p_value = 0.700692
+SUCCESS		x = -1 chi^2 = 12.468557 p_value = 0.028902
+SUCCESS		x =  1 chi^2 =  1.926017 p_value = 0.859284
+FAILURE		x =  2 chi^2 = 15.542068 p_value = 0.008281
+SUCCESS		x =  3 chi^2 =  4.619999 p_value = 0.463990
+SUCCESS		x =  4 chi^2 =  5.062787 p_value = 0.408266
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0764
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  8.186140 p_value = 0.146271
+SUCCESS		x = -3 chi^2 = 12.130735 p_value = 0.033040
+SUCCESS		x = -2 chi^2 =  3.568418 p_value = 0.613061
+SUCCESS		x = -1 chi^2 =  1.625654 p_value = 0.898130
+SUCCESS		x =  1 chi^2 =  9.243455 p_value = 0.099739
+SUCCESS		x =  2 chi^2 =  7.826256 p_value = 0.166075
+SUCCESS		x =  3 chi^2 =  5.715610 p_value = 0.334882
+SUCCESS		x =  4 chi^2 = 10.916891 p_value = 0.053053
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0379
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1704
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.070082 p_value = 0.299459
+SUCCESS		x = -3 chi^2 =  5.538473 p_value = 0.353746
+SUCCESS		x = -2 chi^2 =  4.017041 p_value = 0.546965
+SUCCESS		x = -1 chi^2 =  2.294601 p_value = 0.807060
+SUCCESS		x =  1 chi^2 =  8.151408 p_value = 0.148086
+SUCCESS		x =  2 chi^2 =  3.422477 p_value = 0.635149
+SUCCESS		x =  3 chi^2 =  1.920147 p_value = 0.860080
+SUCCESS		x =  4 chi^2 =  6.094088 p_value = 0.297171
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0964
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.805512 p_value = 0.440074
+SUCCESS		x = -3 chi^2 =  4.212621 p_value = 0.519228
+SUCCESS		x = -2 chi^2 =  4.037088 p_value = 0.544089
+SUCCESS		x = -1 chi^2 =  5.410788 p_value = 0.367827
+SUCCESS		x =  1 chi^2 =  2.107884 p_value = 0.834025
+SUCCESS		x =  2 chi^2 = 10.429384 p_value = 0.063944
+SUCCESS		x =  3 chi^2 = 12.912541 p_value = 0.024212
+SUCCESS		x =  4 chi^2 =  6.575193 p_value = 0.254198
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0614
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.504977 p_value = 0.479218
+SUCCESS		x = -3 chi^2 = 10.739622 p_value = 0.056794
+SUCCESS		x = -2 chi^2 =  7.822254 p_value = 0.166307
+SUCCESS		x = -1 chi^2 =  5.521173 p_value = 0.355630
+SUCCESS		x =  1 chi^2 =  7.905537 p_value = 0.161519
+SUCCESS		x =  2 chi^2 =  4.822375 p_value = 0.437940
+SUCCESS		x =  3 chi^2 =  6.865600 p_value = 0.230829
+SUCCESS		x =  4 chi^2 =  2.240475 p_value = 0.814968
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0020
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0068
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0232
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0434
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1413
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.995603 p_value = 0.220967
+SUCCESS		x = -3 chi^2 =  3.171244 p_value = 0.673604
+SUCCESS		x = -2 chi^2 =  6.930277 p_value = 0.225878
+SUCCESS		x = -1 chi^2 =  9.079264 p_value = 0.105944
+SUCCESS		x =  1 chi^2 =  1.771408 p_value = 0.879784
+SUCCESS		x =  2 chi^2 =  9.957965 p_value = 0.076435
+SUCCESS		x =  3 chi^2 =  7.608775 p_value = 0.179156
+SUCCESS		x =  4 chi^2 =  7.253029 p_value = 0.202492
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0172
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0094
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0824
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.550260 p_value = 0.768907
+SUCCESS		x = -3 chi^2 =  2.680221 p_value = 0.749142
+SUCCESS		x = -2 chi^2 =  1.521994 p_value = 0.910518
+SUCCESS		x = -1 chi^2 =  3.652913 p_value = 0.600387
+SUCCESS		x =  1 chi^2 =  6.711165 p_value = 0.243023
+SUCCESS		x =  2 chi^2 =  7.443785 p_value = 0.189671
+SUCCESS		x =  3 chi^2 =  4.704505 p_value = 0.452996
+SUCCESS		x =  4 chi^2 =  2.669034 p_value = 0.750850
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1011
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 = 10.099395 p_value = 0.072467
+SUCCESS		x = -3 chi^2 =  4.594531 p_value = 0.467336
+SUCCESS		x = -2 chi^2 =  6.949225 p_value = 0.224444
+SUCCESS		x = -1 chi^2 =  2.341246 p_value = 0.800190
+SUCCESS		x =  1 chi^2 =  2.628091 p_value = 0.757093
+SUCCESS		x =  2 chi^2 =  2.756286 p_value = 0.737497
+SUCCESS		x =  3 chi^2 =  6.090175 p_value = 0.297543
+SUCCESS		x =  4 chi^2 =  5.429844 p_value = 0.365700
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0843
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.114173 p_value = 0.952841
+SUCCESS		x = -3 chi^2 =  6.403627 p_value = 0.268901
+SUCCESS		x = -2 chi^2 =  2.777251 p_value = 0.734280
+SUCCESS		x = -1 chi^2 =  0.836299 p_value = 0.974661
+SUCCESS		x =  1 chi^2 =  4.269276 p_value = 0.511333
+SUCCESS		x =  2 chi^2 =  4.773179 p_value = 0.444184
+SUCCESS		x =  3 chi^2 =  3.667855 p_value = 0.598155
+SUCCESS		x =  4 chi^2 =  1.526402 p_value = 0.910003
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1448
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.932866 p_value = 0.225681
+SUCCESS		x = -3 chi^2 =  3.608601 p_value = 0.607022
+SUCCESS		x = -2 chi^2 =  2.530796 p_value = 0.771850
+SUCCESS		x = -1 chi^2 =  5.099448 p_value = 0.403865
+SUCCESS		x =  1 chi^2 =  4.027624 p_value = 0.545446
+SUCCESS		x =  2 chi^2 =  2.343871 p_value = 0.799802
+SUCCESS		x =  3 chi^2 =  1.371927 p_value = 0.927359
+SUCCESS		x =  4 chi^2 = 10.940025 p_value = 0.052582
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1682
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.610342 p_value = 0.759793
+SUCCESS		x = -3 chi^2 =  2.136824 p_value = 0.829907
+SUCCESS		x = -2 chi^2 =  4.423247 p_value = 0.490218
+SUCCESS		x = -1 chi^2 =  3.390012 p_value = 0.640092
+SUCCESS		x =  1 chi^2 =  2.871581 p_value = 0.719776
+SUCCESS		x =  2 chi^2 =  4.985423 p_value = 0.417662
+SUCCESS		x =  3 chi^2 =  3.084895 p_value = 0.686899
+SUCCESS		x =  4 chi^2 =  6.566662 p_value = 0.254913
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1586
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.167801 p_value = 0.674134
+SUCCESS		x = -3 chi^2 =  0.651507 p_value = 0.985524
+SUCCESS		x = -2 chi^2 =  5.592203 p_value = 0.347941
+SUCCESS		x = -1 chi^2 =  3.767970 p_value = 0.583282
+SUCCESS		x =  1 chi^2 =  9.477932 p_value = 0.091454
+SUCCESS		x =  2 chi^2 =  4.274750 p_value = 0.510574
+SUCCESS		x =  3 chi^2 =  3.471395 p_value = 0.627720
+SUCCESS		x =  4 chi^2 =  4.577341 p_value = 0.469603
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0308
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1087
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.425584 p_value = 0.190864
+SUCCESS		x = -3 chi^2 =  5.369746 p_value = 0.372440
+SUCCESS		x = -2 chi^2 =  6.784865 p_value = 0.237138
+SUCCESS		x = -1 chi^2 =  4.052438 p_value = 0.541891
+SUCCESS		x =  1 chi^2 =  4.819687 p_value = 0.438280
+SUCCESS		x =  2 chi^2 =  6.240656 p_value = 0.283501
+SUCCESS		x =  3 chi^2 =  3.231648 p_value = 0.664321
+SUCCESS		x =  4 chi^2 =  2.461197 p_value = 0.782327
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0291
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1305
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.547482 p_value = 0.616215
+SUCCESS		x = -3 chi^2 =  3.899171 p_value = 0.564022
+SUCCESS		x = -2 chi^2 =  6.112246 p_value = 0.295450
+SUCCESS		x = -1 chi^2 =  6.213793 p_value = 0.285968
+SUCCESS		x =  1 chi^2 =  5.504215 p_value = 0.357484
+SUCCESS		x =  2 chi^2 =  9.651114 p_value = 0.085746
+SUCCESS		x =  3 chi^2 = 11.656743 p_value = 0.039806
+SUCCESS		x =  4 chi^2 =  5.230732 p_value = 0.388375
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0114
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0156
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0432
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1109
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.531597 p_value = 0.618612
+SUCCESS		x = -3 chi^2 =  3.257420 p_value = 0.660367
+SUCCESS		x = -2 chi^2 =  1.907168 p_value = 0.861835
+SUCCESS		x = -1 chi^2 =  1.788097 p_value = 0.877619
+SUCCESS		x =  1 chi^2 =  3.412985 p_value = 0.636593
+SUCCESS		x =  2 chi^2 =  4.908203 p_value = 0.427186
+SUCCESS		x =  3 chi^2 =  6.719791 p_value = 0.242328
+SUCCESS		x =  4 chi^2 =  4.919994 p_value = 0.425722
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1036
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.337205 p_value = 0.501956
+SUCCESS		x = -3 chi^2 =  3.467114 p_value = 0.628370
+SUCCESS		x = -2 chi^2 =  5.291196 p_value = 0.381385
+SUCCESS		x = -1 chi^2 =  7.984556 p_value = 0.157089
+SUCCESS		x =  1 chi^2 =  5.420849 p_value = 0.366703
+SUCCESS		x =  2 chi^2 =  3.920111 p_value = 0.560975
+SUCCESS		x =  3 chi^2 =  2.173384 p_value = 0.824671
+SUCCESS		x =  4 chi^2 =  4.013016 p_value = 0.547544
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0002
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0532
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.091895 p_value = 0.213895
+SUCCESS		x = -3 chi^2 =  2.176481 p_value = 0.824226
+SUCCESS		x = -2 chi^2 =  3.672050 p_value = 0.597529
+SUCCESS		x = -1 chi^2 =  3.898496 p_value = 0.564121
+SUCCESS		x =  1 chi^2 =  4.469925 p_value = 0.483917
+SUCCESS		x =  2 chi^2 =  8.029611 p_value = 0.154611
+SUCCESS		x =  3 chi^2 =  8.112042 p_value = 0.150168
+SUCCESS		x =  4 chi^2 =  4.184052 p_value = 0.523233
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0065
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1622
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  1.781540 p_value = 0.878471
+SUCCESS		x = -3 chi^2 =  3.026535 p_value = 0.695895
+SUCCESS		x = -2 chi^2 =  2.092889 p_value = 0.836148
+SUCCESS		x = -1 chi^2 =  5.351418 p_value = 0.374514
+SUCCESS		x =  1 chi^2 =  7.311961 p_value = 0.198454
+SUCCESS		x =  2 chi^2 = 12.802941 p_value = 0.025297
+SUCCESS		x =  3 chi^2 =  5.438763 p_value = 0.364707
+SUCCESS		x =  4 chi^2 =  3.383832 p_value = 0.641034
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0402
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1294
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  7.933445 p_value = 0.159942
+SUCCESS		x = -3 chi^2 =  5.868718 p_value = 0.319204
+SUCCESS		x = -2 chi^2 =  1.859103 p_value = 0.868277
+SUCCESS		x = -1 chi^2 =  3.089645 p_value = 0.686167
+SUCCESS		x =  1 chi^2 =  1.553323 p_value = 0.906836
+SUCCESS		x =  2 chi^2 =  0.672086 p_value = 0.984465
+SUCCESS		x =  3 chi^2 =  3.892699 p_value = 0.564966
+SUCCESS		x =  4 chi^2 =  2.448991 p_value = 0.784157
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0436
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0607
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  5.082489 p_value = 0.405896
+SUCCESS		x = -3 chi^2 =  8.499160 p_value = 0.130787
+SUCCESS		x = -2 chi^2 =  4.599813 p_value = 0.466641
+SUCCESS		x = -1 chi^2 =  8.680395 p_value = 0.122511
+SUCCESS		x =  1 chi^2 = 12.169687 p_value = 0.032535
+SUCCESS		x =  2 chi^2 = 12.141701 p_value = 0.032897
+FAILURE		x =  3 chi^2 = 16.220376 p_value = 0.006242
+SUCCESS		x =  4 chi^2 =  5.672337 p_value = 0.339418
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0509
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.889243 p_value = 0.565470
+SUCCESS		x = -3 chi^2 =  3.952028 p_value = 0.556343
+SUCCESS		x = -2 chi^2 =  7.956511 p_value = 0.158649
+SUCCESS		x = -1 chi^2 =  5.950884 p_value = 0.311027
+SUCCESS		x =  1 chi^2 =  7.565815 p_value = 0.181844
+SUCCESS		x =  2 chi^2 =  6.309418 p_value = 0.277265
+SUCCESS		x =  3 chi^2 =  4.118038 p_value = 0.532550
+SUCCESS		x =  4 chi^2 =  9.574019 p_value = 0.088245
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0913
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.958861 p_value = 0.555354
+SUCCESS		x = -3 chi^2 =  3.352711 p_value = 0.645782
+SUCCESS		x = -2 chi^2 =  1.369289 p_value = 0.927643
+SUCCESS		x = -1 chi^2 =  3.435926 p_value = 0.633104
+SUCCESS		x =  1 chi^2 =  3.753560 p_value = 0.585414
+SUCCESS		x =  2 chi^2 =  6.376956 p_value = 0.271247
+SUCCESS		x =  3 chi^2 =  3.278456 p_value = 0.657142
+SUCCESS		x =  4 chi^2 =  9.772766 p_value = 0.081936
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0106
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1425
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.874114 p_value = 0.431436
+SUCCESS		x = -3 chi^2 =  3.156524 p_value = 0.675869
+SUCCESS		x = -2 chi^2 =  5.003933 p_value = 0.415400
+SUCCESS		x = -1 chi^2 =  2.876491 p_value = 0.719020
+SUCCESS		x =  1 chi^2 =  1.277895 p_value = 0.937190
+SUCCESS		x =  2 chi^2 =  4.282322 p_value = 0.509525
+SUCCESS		x =  3 chi^2 =  2.930166 p_value = 0.710751
+SUCCESS		x =  4 chi^2 =  3.953356 p_value = 0.556151
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0121
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0556
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  4.351221 p_value = 0.500033
+SUCCESS		x = -3 chi^2 =  2.085709 p_value = 0.837163
+SUCCESS		x = -2 chi^2 =  0.779732 p_value = 0.978308
+SUCCESS		x = -1 chi^2 =  5.974820 p_value = 0.308677
+FAILURE		x =  1 chi^2 = 15.413669 p_value = 0.008734
+FAILURE		x =  2 chi^2 = 15.895905 p_value = 0.007148
+SUCCESS		x =  3 chi^2 =  9.243183 p_value = 0.099749
+SUCCESS		x =  4 chi^2 =  2.599840 p_value = 0.761390
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0049
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0025
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0132
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 1079
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  9.069415 p_value = 0.106327
+SUCCESS		x = -3 chi^2 = 11.546610 p_value = 0.041557
+SUCCESS		x = -2 chi^2 =  7.412247 p_value = 0.191741
+SUCCESS		x = -1 chi^2 =  5.626506 p_value = 0.344273
+SUCCESS		x =  1 chi^2 =  6.321594 p_value = 0.276172
+SUCCESS		x =  2 chi^2 =  7.390462 p_value = 0.193183
+SUCCESS		x =  3 chi^2 =  7.354381 p_value = 0.195590
+SUCCESS		x =  4 chi^2 =  2.603370 p_value = 0.760853
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0169
+		(b) Sequence Length (n)  = 1000000
+		---------------------------------------------
+		WARNING:  TEST NOT APPLICABLE.  THERE ARE AN
+			  INSUFFICIENT NUMBER OF CYCLES.
+		---------------------------------------------
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 3353
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  2.045782 p_value = 0.842775
+SUCCESS		x = -3 chi^2 =  3.508701 p_value = 0.622072
+SUCCESS		x = -2 chi^2 =  1.147301 p_value = 0.949832
+SUCCESS		x = -1 chi^2 =  5.577393 p_value = 0.349534
+SUCCESS		x =  1 chi^2 =  9.252311 p_value = 0.099414
+SUCCESS		x =  2 chi^2 = 10.419175 p_value = 0.064193
+SUCCESS		x =  3 chi^2 =  5.719363 p_value = 0.334491
+SUCCESS		x =  4 chi^2 =  3.820881 p_value = 0.575482
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0622
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  6.506263 p_value = 0.260024
+SUCCESS		x = -3 chi^2 =  3.590405 p_value = 0.609754
+SUCCESS		x = -2 chi^2 =  4.175618 p_value = 0.524418
+SUCCESS		x = -1 chi^2 =  2.254019 p_value = 0.812996
+SUCCESS		x =  1 chi^2 =  1.450161 p_value = 0.918749
+SUCCESS		x =  2 chi^2 =  3.574451 p_value = 0.612153
+SUCCESS		x =  3 chi^2 =  3.783347 p_value = 0.581011
+SUCCESS		x =  4 chi^2 =  4.028630 p_value = 0.545301
+
+			  RANDOM EXCURSIONS TEST
+		--------------------------------------------
+		COMPUTATIONAL INFORMATION:
+		--------------------------------------------
+		(a) Number Of Cycles (J) = 0964
+		(b) Sequence Length (n)  = 1000000
+		(c) Rejection Constraint = 500.000000
+		-------------------------------------------
+SUCCESS		x = -4 chi^2 =  3.377051 p_value = 0.642067
+SUCCESS		x = -3 chi^2 =  1.412707 p_value = 0.922918
+SUCCESS		x = -2 chi^2 =  4.649506 p_value = 0.460133
+SUCCESS		x = -1 chi^2 =  5.089212 p_value = 0.405090
+SUCCESS		x =  1 chi^2 =  6.367220 p_value = 0.272108
+SUCCESS		x =  2 chi^2 =  2.719123 p_value = 0.743192
+SUCCESS		x =  3 chi^2 =  3.220903 p_value = 0.665971
+SUCCESS		x =  4 chi^2 =  3.456160 p_value = 0.630031
+

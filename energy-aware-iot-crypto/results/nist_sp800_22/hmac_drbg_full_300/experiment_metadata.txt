@@ -1,0 +1,13 @@
+Experiment: NIST SP 800-22 input sequence generation
+Generator: HMAC-DRBG
+Hash: SHA-256
+Sequence bits: 1000000
+Sequence bytes: 125000
+Seed start: 1001
+Seed end: 1300
+Number of sequences: 300
+Instantiation: deterministic domain-separated test inputs
+Generation: consecutive requests from one DRBG instance
+Auxiliary generator: excluded
+AES-CTR whitening: excluded
+Purpose: statistical evaluation of raw HMAC-DRBG output

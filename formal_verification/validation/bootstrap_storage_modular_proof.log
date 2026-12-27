@@ -1,0 +1,528 @@
+Running scope as unit: eac-storage-modular-1797583897.scope
+maude tool: 'maude'
+ checking version: 3.2.1. OK.
+ checking installation: [Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 1/5
+[Open Chains] Too many chain goals, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2/5
+[Saturating Sources] Step 3/5
+OK.
+theory EAC_Bootstrap_Storage_Modular begin
+
+// Function signature and definition of the equational theory E
+
+functions: aead_dec/4, aead_enc/4, fst/1, h/1, hkdf/3, pair/2, snd/1
+equations:
+    aead_dec(aead_enc(m, k, n, a), k, n, a) = m,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+
+
+
+
+
+
+rule (modulo E) Establish_Abstract_Session:
+   [ Fr( ~d ), Fr( ~master ), Fr( ~sd ), Fr( ~sc ), Fr( ~context ), Fr( ~z )
+   ]
+  --[
+  DeviceSessionEstablished( ~d, 'controller', ~sd, ~sc,
+                            h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), ~z,
+                            hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                                 <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+  )
+  ]->
+   [
+   !Master( ~d, 'controller', ~master ),
+   BootstrapPersistPending( ~d, 'controller', ~sd, ~sc,
+                            h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), ~z,
+                            hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                                 <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>),
+                            hkdf(~master, h(~d), <'EA_IOT_V1', ~d, 'MASTER_REKEY'>)
+   ),
+   !RetainedBootstrap( ~d, 'controller', ~sd, ~sc,
+                       h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), ~z,
+                       hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                            <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+   ),
+   Out( <~d, 'controller', ~sd, ~sc, 
+         h(<~d, 'controller', ~sd, ~sc, ~context>), 
+         h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Master:
+   [ !Master( d, c, master ) ]
+  --[ MasterReveal( d, c, master ) ]->
+   [ Out( master ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Persist_Bootstrap:
+   [
+   BootstrapPersistPending( d, c, sd, sc, binding, z, seed, krekey ),
+   !Master( d, c, master ), Fr( ~sid ), Fr( ~sn )
+   ]
+  --[ BootstrapPersisted( d, c, sd, sc, binding, ~sid ) ]->
+   [
+   !BootstrapEnvelope( d, c, sd, sc, binding, ~sid, ~sn,
+                       aead_enc(<d, c, sd, sc, binding, z, seed, krekey>,
+                                hkdf(master, 'ZERO_SALT', <'BOOTSTRAP_RESUMPTION_V1', d, ~sid>), ~sn,
+                                <'BOOTSTRAP_RESUMPTION_V1', d, ~sid>)
+   ),
+   Out( ~sid )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Bootstrap_Storage:
+   [ !BootstrapEnvelope( d, c, sd, sc, binding, sid, sn, envelope ) ]
+  --[ BootstrapStorageReveal( d, c, sd, sc, binding, sid ) ]->
+   [ Out( <sid, sn, envelope> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Retained_DH_Secret:
+   [ !RetainedBootstrap( d, c, sd, sc, binding, z, seed ) ]
+  --[ RetainedDHReveal( d, c, sd, sc, binding, z ) ]->
+   [ Out( z ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Retained_Bootstrap_Seed:
+   [ !RetainedBootstrap( d, c, sd, sc, binding, z, seed ) ]
+  --[ RetainedSeedReveal( d, c, sd, sc, binding, seed ) ]->
+   [ Out( seed ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma bootstrap_storage_executable:
+  exists-trace
+  "∃ d c sd sc binding z seed sid #i #p.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (BootstrapPersisted( d, c, sd, sc, binding, sid ) @ #p)) ∧
+    (#i < #p)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed sid #i #p.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (BootstrapPersisted( d, c, sd, sc, binding, sid ) @ #p)
+ ∧
+  #i < #p"
+*/
+simplify
+solve( BootstrapPersistPending( ~d, 'controller', ~sd, ~sc,
+                                h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), z.1,
+                                seed, krekey
+       ) ▶₀ #p )
+  case Establish_Abstract_Session
+  solve( !Master( ~d, 'controller', master.1 ) ▶₁ #p )
+    case Establish_Abstract_Session
+    SOLVED // trace found
+  qed
+qed
+
+lemma storage_only_exposure_executable:
+  exists-trace
+  "∃ d c sd sc binding z seed sid #i #s.
+    (((((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+        (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)) ∧
+       (#i < #s)) ∧
+      (¬(∃ master #r. MasterReveal( d, c, master ) @ #r))) ∧
+     (¬(∃ value #r. RetainedDHReveal( d, c, sd, sc, binding, value ) @ #r))) ∧
+    (¬(∃ value #r. RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed sid #i #s.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)
+ ∧
+  (#i < #s) ∧
+  (∀ master #r. (MasterReveal( d, c, master ) @ #r) ⇒ ⊥) ∧
+  (∀ value #r.
+    (RetainedDHReveal( d, c, sd, sc, binding, value ) @ #r) ⇒ ⊥) ∧
+  (∀ value #r.
+    (RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( !BootstrapEnvelope( ~d, 'controller', ~sd, ~sc,
+                           h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), sid, sn,
+                           envelope
+       ) ▶₀ #s )
+  case Persist_Bootstrap
+  SOLVED // trace found
+qed
+
+lemma master_only_with_storage_executable:
+  exists-trace
+  "∃ d c sd sc binding z seed sid master #i #p #r #j.
+    ((((((((((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed
+              ) @ #i) ∧
+             (BootstrapPersisted( d, c, sd, sc, binding, sid ) @ #p)) ∧
+            (MasterReveal( d, c, master ) @ #r)) ∧
+           (K( master ) @ #j)) ∧
+          (#i < #p)) ∧
+         (#p < #r)) ∧
+        (#r < #j)) ∧
+       (¬(∃ m #q. (MasterReveal( d, c, m ) @ #q) ∧ (#q < #i)))) ∧
+      (¬(∃ s #q. BootstrapStorageReveal( d, c, sd, sc, binding, s ) @ #q))) ∧
+     (¬(∃ value #q. RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q))) ∧
+    (¬(∃ value #q. RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed sid master #i #p #r #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (BootstrapPersisted( d, c, sd, sc, binding, sid ) @ #p) ∧
+  (MasterReveal( d, c, master ) @ #r) ∧
+  (K( master ) @ #j)
+ ∧
+  (#i < #p) ∧
+  (#p < #r) ∧
+  (#r < #j) ∧
+  (∀ m #q. (MasterReveal( d, c, m ) @ #q) ⇒ ¬(#q < #i)) ∧
+  (∀ s #q. (BootstrapStorageReveal( d, c, sd, sc, binding, s ) @ #q) ⇒ ⊥) ∧
+  (∀ value #q.
+    (RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥) ∧
+  (∀ value #q.
+    (RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥)"
+*/
+simplify
+solve( BootstrapPersistPending( ~d, 'controller', ~sd, ~sc,
+                                h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), z.1,
+                                seed, krekey
+       ) ▶₀ #p )
+  case Establish_Abstract_Session
+  solve( !Master( ~d, 'controller', master.2 ) ▶₁ #p )
+    case Establish_Abstract_Session
+    solve( !Master( ~d, 'controller', master.1 ) ▶₀ #r )
+      case Establish_Abstract_Session
+      solve( !KU( ~master ) @ #vk )
+        case Reveal_Master
+        SOLVED // trace found
+      qed
+    qed
+  qed
+qed
+
+lemma negative_master_and_storage_compromise:
+  exists-trace
+  "∃ d c sd sc binding z seed sid master #i #r #s #j #k.
+    (((((((((((((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed
+                 ) @ #i) ∧
+                (MasterReveal( d, c, master ) @ #r)) ∧
+               (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)) ∧
+              (K( z ) @ #j)) ∧
+             (K( seed ) @ #k)) ∧
+            (#i < #r)) ∧
+           (#i < #s)) ∧
+          (#r < #j)) ∧
+         (#s < #j)) ∧
+        (#r < #k)) ∧
+       (#s < #k)) ∧
+      (¬(∃ m #q. (MasterReveal( d, c, m ) @ #q) ∧ (#q < #i)))) ∧
+     (¬(∃ value #q. RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q))) ∧
+    (¬(∃ value #q. RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed sid master #i #r #s #j #k.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (MasterReveal( d, c, master ) @ #r) ∧
+  (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s) ∧
+  (K( z ) @ #j) ∧
+  (K( seed ) @ #k)
+ ∧
+  (#i < #r) ∧
+  (#i < #s) ∧
+  (#r < #j) ∧
+  (#s < #j) ∧
+  (#r < #k) ∧
+  (#s < #k) ∧
+  (∀ m #q. (MasterReveal( d, c, m ) @ #q) ⇒ ¬(#q < #i)) ∧
+  (∀ value #q.
+    (RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥) ∧
+  (∀ value #q.
+    (RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥)"
+*/
+simplify
+solve( !Master( ~d, 'controller', master.1 ) ▶₀ #r )
+  case Establish_Abstract_Session
+  solve( !BootstrapEnvelope( ~d, 'controller', ~sd, ~sc,
+                             h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), sid, sn,
+                             envelope
+         ) ▶₀ #s )
+    case Persist_Bootstrap
+    solve( !KU( ~z ) @ #vk )
+      case Reveal_Bootstrap_Storage
+      solve( !KU( hkdf(~master, 'ZERO_SALT',
+                       <'BOOTSTRAP_RESUMPTION_V1', ~d, ~sid>)
+             ) @ #vk.2 )
+        case c_hkdf
+        solve( !KU( ~sn ) @ #vk.3 )
+          case Reveal_Bootstrap_Storage
+          solve( !KU( ~d ) @ #vk.7 )
+            case Establish_Abstract_Session
+            solve( !KU( ~sid ) @ #vk.8 )
+              case Persist_Bootstrap
+              solve( !KU( ~master ) @ #vk.9 )
+                case Reveal_Master
+                solve( !KU( hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                                 <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+                       ) @ #vk.8 )
+                  case Reveal_Bootstrap_Storage
+                  SOLVED // trace found
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma negative_retained_dh_compromise:
+  exists-trace
+  "∃ d c sd sc binding z seed #i #r #j.
+    (((((((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+          (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r)) ∧
+         (K( z ) @ #j)) ∧
+        (#i < #r)) ∧
+       (#r < #j)) ∧
+      (¬(∃ master #q. MasterReveal( d, c, master ) @ #q))) ∧
+     (¬(∃ sid #q.
+         BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #q))) ∧
+    (¬(∃ value #q. RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed #i #r #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r) ∧
+  (K( z ) @ #j)
+ ∧
+  (#i < #r) ∧
+  (#r < #j) ∧
+  (∀ master #q. (MasterReveal( d, c, master ) @ #q) ⇒ ⊥) ∧
+  (∀ sid #q.
+    (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #q) ⇒ ⊥) ∧
+  (∀ value #q.
+    (RetainedSeedReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥)"
+*/
+simplify
+solve( !RetainedBootstrap( ~d, 'controller', ~sd, ~sc,
+                           h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), ~z, seed
+       ) ▶₀ #r )
+  case Establish_Abstract_Session
+  solve( !KU( ~z ) @ #vk )
+    case Reveal_Retained_DH_Secret
+    SOLVED // trace found
+  qed
+qed
+
+lemma negative_retained_seed_compromise:
+  exists-trace
+  "∃ d c sd sc binding z seed #i #r #j.
+    (((((((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+          (RetainedSeedReveal( d, c, sd, sc, binding, seed ) @ #r)) ∧
+         (K( seed ) @ #j)) ∧
+        (#i < #r)) ∧
+       (#r < #j)) ∧
+      (¬(∃ master #q. MasterReveal( d, c, master ) @ #q))) ∧
+     (¬(∃ sid #q.
+         BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #q))) ∧
+    (¬(∃ value #q. RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ d c sd sc binding z seed #i #r #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (RetainedSeedReveal( d, c, sd, sc, binding, seed ) @ #r) ∧
+  (K( seed ) @ #j)
+ ∧
+  (#i < #r) ∧
+  (#r < #j) ∧
+  (∀ master #q. (MasterReveal( d, c, master ) @ #q) ⇒ ⊥) ∧
+  (∀ sid #q.
+    (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #q) ⇒ ⊥) ∧
+  (∀ value #q.
+    (RetainedDHReveal( d, c, sd, sc, binding, value ) @ #q) ⇒ ⊥)"
+*/
+simplify
+solve( !RetainedBootstrap( ~d, 'controller', ~sd, ~sc,
+                           h(<h(<~d, 'controller', ~sd, ~sc, ~context>), 'SESSION_BIND'>), z.1,
+                           hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                                <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+       ) ▶₀ #r )
+  case Establish_Abstract_Session
+  solve( !KU( hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                   <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+         ) @ #vk )
+    case Reveal_Retained_Bootstrap_Seed
+    SOLVED // trace found
+  qed
+qed
+
+lemma modular_dh_secret_confidentiality:
+  all-traces
+  "∀ d c sd sc binding z seed #i #j.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (K( z ) @ #j)) ⇒
+    ((∃ #r.
+       (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r) ∧ (#r < #j)) ∨
+     (∃ master sid #r #s.
+       (((MasterReveal( d, c, master ) @ #r) ∧
+         (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)) ∧
+        (#r < #j)) ∧
+       (#s < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (K( z ) @ #j)
+ ∧
+  (∀ #r.
+    (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (∀ master sid #r #s.
+    (MasterReveal( d, c, master ) @ #r) ∧
+    (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)
+   ⇒
+    ((¬(#r < #j)) ∨ (¬(#s < #j))))"
+*/
+simplify
+solve( !KU( ~z ) @ #vk )
+  case Reveal_Bootstrap_Storage
+  solve( !KU( hkdf(~master, 'ZERO_SALT',
+                   <'BOOTSTRAP_RESUMPTION_V1', ~d, ~sid>)
+         ) @ #vk.1 )
+    case c_hkdf
+    solve( !KU( ~master ) @ #vk.8 )
+      case Reveal_Master
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case Reveal_Retained_DH_Secret
+  by contradiction /* from formulas */
+qed
+
+lemma modular_bootstrap_seed_confidentiality:
+  all-traces
+  "∀ d c sd sc binding z seed #i #j.
+    ((DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+     (K( seed ) @ #j)) ⇒
+    (((∃ #r.
+        (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r) ∧ (#r < #j)) ∨
+      (∃ #r.
+        (RetainedSeedReveal( d, c, sd, sc, binding, seed ) @ #r) ∧ (#r < #j))) ∨
+     (∃ master sid #r #s.
+       (((MasterReveal( d, c, master ) @ #r) ∧
+         (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)) ∧
+        (#r < #j)) ∧
+       (#s < #j)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ d c sd sc binding z seed #i #j.
+  (DeviceSessionEstablished( d, c, sd, sc, binding, z, seed ) @ #i) ∧
+  (K( seed ) @ #j)
+ ∧
+  (∀ #r.
+    (RetainedDHReveal( d, c, sd, sc, binding, z ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (∀ #r.
+    (RetainedSeedReveal( d, c, sd, sc, binding, seed ) @ #r) ⇒ ¬(#r < #j)) ∧
+  (∀ master sid #r #s.
+    (MasterReveal( d, c, master ) @ #r) ∧
+    (BootstrapStorageReveal( d, c, sd, sc, binding, sid ) @ #s)
+   ⇒
+    ((¬(#r < #j)) ∨ (¬(#s < #j))))"
+*/
+simplify
+solve( !KU( hkdf(~z, h(<~d, 'controller', ~sd, ~sc, ~context>),
+                 <'EA_IOT_V1', ~d, 'controller', 'BOOTSTRAP'>)
+       ) @ #vk )
+  case Reveal_Bootstrap_Storage
+  solve( !KU( hkdf(~master, 'ZERO_SALT',
+                   <'BOOTSTRAP_RESUMPTION_V1', ~d, ~sid>)
+         ) @ #vk.1 )
+    case c_hkdf
+    solve( !KU( ~master ) @ #vk.8 )
+      case Reveal_Master
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case Reveal_Retained_Bootstrap_Seed
+  by contradiction /* from formulas */
+next
+  case c_hkdf
+  solve( !KU( ~z ) @ #vk.1 )
+    case Reveal_Bootstrap_Storage
+    solve( !KU( hkdf(~master, 'ZERO_SALT',
+                     <'BOOTSTRAP_RESUMPTION_V1', ~d, ~sid>)
+           ) @ #vk.11 )
+      case c_hkdf
+      solve( !KU( ~master ) @ #vk.16 )
+        case Reveal_Master
+        by contradiction /* from formulas */
+      qed
+    qed
+  next
+    case Reveal_Retained_DH_Secret
+    by contradiction /* from formulas */
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.8.0
+Maude version 3.2.1
+Git revision: f172d7f00b1485446a1e7a42dc14623c2189cc42, branch: master
+Compiled at: 2023-09-01 08:49:23.916032222 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal_verification/validation/bootstrap_storage_modular.spthy
+
+  processing time: 2.10s
+  
+  bootstrap_storage_executable (exists-trace): verified (4 steps)
+  storage_only_exposure_executable (exists-trace): verified (3 steps)
+  master_only_with_storage_executable (exists-trace): verified (6 steps)
+  negative_master_and_storage_compromise (exists-trace): verified (11 steps)
+  negative_retained_dh_compromise (exists-trace): verified (4 steps)
+  negative_retained_seed_compromise (exists-trace): verified (4 steps)
+  modular_dh_secret_confidentiality (all-traces): verified (6 steps)
+  modular_bootstrap_seed_confidentiality (all-traces): verified (11 steps)
+
+==============================================================================

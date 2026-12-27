@@ -1,0 +1,10 @@
+{
+  "ack_loss_probability": 0.3,
+  "case_id": "data_0p4_ack_0p3",
+  "data_loss_probability": 0.4,
+  "energy_cost_multiplier": 1.0,
+  "energy_sensitivity": "nominal_cost",
+  "initial_normalized_energy": 1.0,
+  "offered_load_packets_per_second_per_device": 2.0,
+  "payload_bytes": 128
+}

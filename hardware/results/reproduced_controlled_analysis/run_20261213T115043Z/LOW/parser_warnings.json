@@ -1,0 +1,4 @@
+[
+  "quarantined_firmware_segment: line=1388 segment=1 tag=IV_G_OPERATION_MEASUREMENT reason=duplicate_fields",
+  "quarantined_firmware_segment: line=4507 segment=1 tag=IV_G_OPERATION_MEASUREMENT reason=duplicate_fields"
+]

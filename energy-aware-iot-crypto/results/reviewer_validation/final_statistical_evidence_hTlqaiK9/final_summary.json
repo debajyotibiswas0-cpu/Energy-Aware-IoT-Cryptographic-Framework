@@ -1,0 +1,85 @@
+{
+  "statistical_verification": "PASS",
+  "datasets": 7,
+  "trial_records": 3300,
+  "statistical_summary_records": 5190,
+  "statistical_comparisons": 48150,
+  "statistical_mismatches": 0,
+  "statistical_agreement_percentage": 100.0,
+  "historical_source_comparisons": 532,
+  "source_comparison_counts": {
+    "MATCH": 532
+  },
+  "recorded_source_hashes_all_match": true,
+  "dataset_source_results": [
+    {
+      "dataset": "results/monte_carlo/energy_cost_sensitivity/run_20261204T074010_375946Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/initial_energy_sensitivity/run_20261204T045746_963789Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/loss_sensitivity/run_20261203T044000_951644Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/offered_load_sensitivity/run_20261202T123157_090304Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/payload_sensitivity/run_20261202T153748_481611Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/recovery_energy/run_20261204T043634_317529Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    },
+    {
+      "dataset": "results/monte_carlo/runtime_energy/run_20261202T115711_422379Z",
+      "source_comparisons": 76,
+      "matched": 76,
+      "different": 0,
+      "missing": 0,
+      "status": "MATCH"
+    }
+  ],
+  "historical_output_checks": 441,
+  "output_integrity_counts": {
+    "MATCH": 441
+  },
+  "historical_output_integrity": "PASS",
+  "simulation_experiments_repeated": false,
+  "physical_energy_calibration_verified": false,
+  "limitations": [
+    "Source comparison covers recorded source files only.",
+    "Hash agreement does not independently reproduce experiments.",
+    "Statistical verification covers seven evaluated datasets.",
+    "Mode-conditioned, trajectory and security-game summaries are outside this statistical recalculation."
+  ]
+}
