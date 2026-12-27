@@ -224,3 +224,12 @@ incorporate subsequent validated source changes. Consequently,
 historical source-equivalence statements must not be interpreted
 as byte-level equivalence between the original and revised releases.
 <!-- FINAL_REVISION_NOTE_END -->
+
+## Historical and Public Artifact Integrity
+
+Historical checksum manifests are retained for experimental
+provenance. Some original artifacts were sanitized or excluded
+from the public distribution. Exact binary-level provenance
+could not be verified for three historical fixed-mode firmware
+experiments. The integrity of the current public artifacts can
+be verified using `PUBLIC_SHA256SUMS.txt`.

@@ -53,3 +53,6 @@ EAS_Private_*/
 
 # Local firmware configuration backups
 sdkconfig.old.*
+
+# Generated registration runtime lock
+iv_a_init_counter_state.json.lock
